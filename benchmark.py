@@ -17,13 +17,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+from harness import workload_catalog
+
 ROOT = Path(__file__).resolve().parent
 HARNESS_DIR = ROOT / "harness"
 RESULTS = ROOT / "results"
 CONTAINER_ROOT = "/workspaces/protos-benchmarks"
 CONTAINER_PRODUCT = "/workspaces/protos"
 
-LANGUAGES = ("protos", "js", "python", "ruby")
+LANGUAGES = workload_catalog.LANGUAGES
 DEFAULT_PROTOS_IMAGE = "localhost/protos-bench-runner:protos-graal25.6.5.1-standalone"
 DEFAULT_RUBY_IMAGE = "localhost/protos-bench-runner:ruby-40.0.0-graal25.3.4.1"
 DEFAULT_IMAGE = (
@@ -58,47 +60,29 @@ class HarnessError(Exception):
 
 
 def load_catalog():
-    path = ROOT / "cases" / "catalog.json"
-    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        cases = workload_catalog.catalog()
+    except RuntimeError as error:
+        raise HarnessError(str(error)) from error
 
-    if data.get("schema") != 1:
-        raise HarnessError("Unsupported workload catalog schema")
+    return {
+        "schema": 1,
+        "workloads": [
+            {
+                "id": name,
+                "expected": case["expected"],
+                "jvm_sample_calls": case["jvm_sample_calls"],
+                "sources": {
+                    language: str(path.relative_to(
+                        workload_catalog.CASES_ROOT.resolve()
+                    ))
+                    for language, path in case["sources"].items()
+                },
+            }
+            for name, case in cases.items()
+        ],
+    }
 
-    workloads = data.get("workloads")
-    if not isinstance(workloads, list) or not workloads:
-        raise HarnessError("Empty or invalid workload catalog")
-
-    seen = set()
-
-    for case in workloads:
-        identifier = case.get("id")
-        if not isinstance(identifier, str) or not identifier:
-            raise HarnessError("Workload without identifier")
-        if identifier in seen:
-            raise HarnessError(f"Duplicate workload: {identifier}")
-
-        seen.add(identifier)
-
-        expected = case.get("expected")
-        if not isinstance(expected, str):
-            raise HarnessError(f"Invalid expected result: {identifier}")
-
-        sources = case.get("sources")
-        if not isinstance(sources, dict):
-            raise HarnessError(f"Invalid sources: {identifier}")
-        if set(sources) != set(LANGUAGES):
-            raise HarnessError(
-                f"{identifier}: exactly protos, js, python and ruby required"
-            )
-
-        for language, relative in sources.items():
-            path = ROOT / "cases" / relative
-            if not path.is_file():
-                raise HarnessError(
-                    f"Missing {language} source for {identifier}: {relative}"
-                )
-
-    return data
 
 
 def validate():
@@ -151,12 +135,13 @@ def validate():
 
 
 def selected_cases(selector):
-    ids = [item["id"] for item in load_catalog()["workloads"]]
-    if selector == "all":
-        return ids
-    if selector not in ids:
-        raise HarnessError(f"Unknown workload: {selector}")
-    return [selector]
+    try:
+        return list(
+            workload_catalog.select_workloads(selector)
+        )
+    except (RuntimeError, ValueError) as error:
+        raise HarnessError(str(error)) from error
+
 
 
 def selected_languages(selector):
@@ -194,6 +179,28 @@ def runtime_image(args, language):
     if language == "ruby":
         return args.ruby_image
     return args.image
+
+
+def selected_runtime_images(args):
+    """Unique runtime images and their actual build recipes."""
+    selected = {}
+
+    for language in selected_languages(args.language):
+        image = runtime_image(args, language)
+
+        containerfile = {
+            "protos": "Containerfile.protos",
+            "ruby": "Containerfile.ruby",
+        }.get(language, "Containerfile")
+
+        previous = selected.setdefault(image, containerfile)
+
+        if previous != containerfile:
+            raise HarnessError(
+                f"Conflicting runtime recipes for image: {image}"
+            )
+
+    return tuple(selected.items())
 
 
 def podman_binary():
@@ -400,9 +407,6 @@ def run_bytecode_prepare(args):
 
     version = args.bytecode_version
 
-    if version is None and args.language == "ruby":
-        version = "25.3.4.1"
-
     if version is None:
         pom = ET.parse(HARNESS_DIR / "pom.xml").getroot()
 
@@ -433,7 +437,7 @@ def run_bytecode_prepare(args):
         )
 
     binary = podman_binary()
-    selected_image = runtime_image(args, "ruby" if args.language == "ruby" else "js")
+    selected_image = runtime_image(args, "js")
     require_image(binary, selected_image)
 
     prepare_arguments = [
@@ -688,13 +692,18 @@ def run_cold(args):
         else "cold-summarize"
     )
 
+    command = [
+        sys.executable,
+        str(HARNESS_DIR / "measure_graphs.py"),
+        operation,
+        "--output", str(output),
+    ]
+
+    if operation == "analyze" and args.keep_graphs:
+        command.append("--keep-graphs")
+
     return subprocess.run(
-        [
-            sys.executable,
-            str(HARNESS_DIR / "measure_graphs.py"),
-            operation,
-            "--output", str(output),
-        ],
+        command,
         cwd=ROOT,
         check=False,
     ).returncode
@@ -797,6 +806,9 @@ def run_graphs(args):
         str(output),
     ]
 
+    if action == "analyze" and args.keep_graphs:
+        command.append("--keep-graphs")
+
     return subprocess.run(
         command, cwd=ROOT, check=False
     ).returncode
@@ -835,6 +847,7 @@ def parse_args(argv=None):
     parser.add_argument("--cpu", type=int)
     parser.add_argument("--output")
     parser.add_argument("--remeasure", action="store_true")
+    parser.add_argument("--keep-graphs", action="store_true")
     parser.add_argument(
         "--product",
         default=str(ROOT.parent / "protos"),
@@ -870,43 +883,47 @@ def main(argv=None):
 
         if args.command == "image-status":
             binary = podman_binary()
-            selected_image = runtime_image(
-                args,
-                args.language if args.language != "all" else "js",
-            )
-            if image_present(binary, selected_image):
-                print(f"IMAGE_AVAILABLE=YES")
-                print(f"IMAGE={selected_image}")
-                return 0
-            print(f"IMAGE_AVAILABLE=NO")
-            print(f"IMAGE={selected_image}")
-            print(
-                "Build explicitly with make image-build "
-                "when authorized."
-            )
-            return 3
+            missing = False
+
+            for image, _ in selected_runtime_images(args):
+                available = image_present(binary, image)
+
+                print(
+                    "IMAGE_AVAILABLE="
+                    + ("YES" if available else "NO")
+                )
+                print(f"IMAGE={image}")
+
+                missing |= not available
+
+            if missing:
+                print(
+                    "Build explicitly with make image-build "
+                    "when authorized."
+                )
+
+            return 3 if missing else 0
 
         if args.command == "image-build":
             binary = podman_binary()
-            language = (
-                args.language if args.language != "all" else "js"
-            )
-            selected_image = runtime_image(args, language)
-            containerfile = {
-                "protos": "Containerfile.protos",
-                "ruby": "Containerfile.ruby",
-            }.get(language, "Containerfile")
-            return subprocess.run(
-                [
-                    binary, "build",
-                    "--pull=missing",
-                    "--file", str(HARNESS_DIR / containerfile),
-                    "--tag", selected_image,
-                    str(HARNESS_DIR),
-                ],
-                cwd=ROOT,
-                check=False,
-            ).returncode
+
+            for image, containerfile in selected_runtime_images(args):
+                code = subprocess.run(
+                    [
+                        binary, "build",
+                        "--pull=missing",
+                        "--file", str(HARNESS_DIR / containerfile),
+                        "--tag", image,
+                        str(HARNESS_DIR),
+                    ],
+                    cwd=ROOT,
+                    check=False,
+                ).returncode
+
+                if code:
+                    return code
+
+            return 0
 
         if args.command == "peer-prepare":
             return run_peer_prepare(args)

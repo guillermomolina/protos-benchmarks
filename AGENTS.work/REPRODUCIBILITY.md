@@ -18,7 +18,18 @@ identity, CPU/architecture, kernel, resource/CPU affinity, and the declared
 warmup and measurement policy.
 
 Raw measurements MUST be retained. Human-readable tables and reports are
-derived views, not replacements for raw evidence.
+derived views, not replacements for raw numerical evidence.
+
+Compiler graph dumps (BGV and filtered graph JSON) are transient diagnostic
+inputs, not permanent measurement records. Before discarding them, retain
+and validate the detailed structural metrics (including complete available
+node-class histograms, selected phase, root and tier attribution, compilation
+identity and original checksums). Do not treat unavailable metrics as zero or
+promote incomplete diagnostics to valid reference results. A graph may be
+retained explicitly for local diagnosis, but must not be committed. Retain
+raw timing samples, correctness and reproducibility metadata, and the
+non-graph inputs still required by evidence validation. Historical producer
+identities must not be rewritten to claim a different measurement origin.
 
 ## Container, CPU, and diagnostic boundaries
 

@@ -359,6 +359,69 @@ class PodmanContractTest(unittest.TestCase):
         command = run.call_args.args[0]
         self.assertEqual(command[:2], ["podman", "build"])
 
+    def test_all_runtime_images_are_unique_and_protos_first(self):
+        args = h.parse_args(["image-status", "--language", "all"])
+
+        self.assertEqual(
+            h.selected_runtime_images(args),
+            (
+                (h.DEFAULT_PROTOS_IMAGE, "Containerfile.protos"),
+                (h.DEFAULT_IMAGE, "Containerfile"),
+                (h.DEFAULT_RUBY_IMAGE, "Containerfile.ruby"),
+            ),
+        )
+
+    def test_image_status_all_checks_every_runtime(self):
+        with (
+            mock.patch.object(
+                h, "podman_binary", return_value="podman"
+            ),
+            mock.patch.object(
+                h, "image_present",
+                side_effect=[True, False, True],
+            ) as present,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            code = h.main(["image-status", "--language", "all"])
+
+        self.assertEqual(code, 3)
+
+        self.assertEqual(
+            [call.args[1] for call in present.call_args_list],
+            [
+                h.DEFAULT_PROTOS_IMAGE,
+                h.DEFAULT_IMAGE,
+                h.DEFAULT_RUBY_IMAGE,
+            ],
+        )
+
+    def test_image_build_all_builds_each_runtime_once(self):
+        with (
+            mock.patch.object(
+                h, "podman_binary", return_value="podman"
+            ),
+            mock.patch.object(
+                h.subprocess, "run",
+                return_value=subprocess.CompletedProcess([], 0),
+            ) as run,
+        ):
+            code = h.main(["image-build", "--language", "all"])
+
+        self.assertEqual(code, 0)
+        self.assertEqual(run.call_count, 3)
+
+        self.assertEqual(
+            [
+                call.args[0][call.args[0].index("--tag") + 1]
+                for call in run.call_args_list
+            ],
+            [
+                h.DEFAULT_PROTOS_IMAGE,
+                h.DEFAULT_IMAGE,
+                h.DEFAULT_RUBY_IMAGE,
+            ],
+        )
+
     def test_explicit_peer_container_can_use_network(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.CompletedProcess([], 0)

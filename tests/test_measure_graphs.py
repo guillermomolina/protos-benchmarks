@@ -737,7 +737,14 @@ def write_case(output, workload, language, units_by_budget, docs, stable=True):
             with gzip.open(packed, "wb") as stream:
                 stream.write(json.dumps(docs[(budget, unit["label"])]).encode())  # fake BGV payload
             retained.append(str(packed.relative_to(directory)))
-            inventory.append({"name": name, "bytes": 1, "sha256": "0" * 64})
+            with gzip.open(packed, "rb") as stream:
+                raw = stream.read()
+
+            inventory.append({
+                "name": name,
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            })
         runs.append({
             "budget": budget, "trace_log": f"budget-{budget}/trace.log.gz", "retained_bgv": retained,
             "dump_inventory": inventory,
@@ -822,7 +829,9 @@ class AnalyzeSummarizeTest(unittest.TestCase):
                 packed.name[:-len(".bgv.gz")] + ".filter.json.gz"
             )
             with gzip.open(result, "wb") as stream:
-                stream.write(b"{}")
+                stream.write(json.dumps(
+                    igv_doc(["A"] * 3)
+                ).encode("utf-8"))
 
         with (
             patch.object(mg.shutil, "which", return_value=None),
@@ -864,6 +873,75 @@ class AnalyzeSummarizeTest(unittest.TestCase):
         self.assertEqual(["helper"], [u["label"] for u in unit["summary"]["additional_language_owned_compiled_units"]])
         self.assertTrue(unit["stabilization"]["after_truffle_tier_confirmed"])
         self.assertEqual("After TruffleTier", unit["units"][0]["graph"]["phase"])
+
+    def test_compacted_graphs_remain_summarizable(self):
+        self.single(
+            "primitive-return-literal", "protos", ["A"] * 3
+        )
+
+        code, out = self.run_cmd(
+            "analyze", "--output", str(self.output)
+        )
+
+        self.assertEqual(mp.EXIT_OK, code, out)
+        self.assertEqual(
+            len(list(self.output.rglob("*.metrics.json.gz"))),
+            2,
+        )
+        self.assertFalse(
+            list(self.output.rglob("*.bgv.gz"))
+        )
+        self.assertFalse(
+            list(self.output.rglob("*.filter.json.gz"))
+        )
+
+        with patch.object(
+            mg.shutil, "which", return_value=None
+        ):
+            code, out = self.run_cmd(
+                "analyze", "--output", str(self.output)
+            )
+
+        self.assertEqual(mp.EXIT_OK, code, out)
+
+        code, out = self.run_cmd(
+            "summarize", "--output", str(self.output)
+        )
+
+        self.assertEqual(mp.EXIT_OK, code, out)
+
+        unit = json.loads((
+            self.output / "primitive-return-literal"
+            / "protos" / "unit.json"
+        ).read_text())
+
+        self.assertTrue(unit["evidence_valid"])
+        self.assertEqual(
+            unit["summary"][
+                "relevant_graph_nodes_total_after_truffle_tier"
+            ],
+            3,
+        )
+
+    def test_keep_graphs_is_explicit(self):
+        self.single(
+            "primitive-return-literal", "protos", ["A"]
+        )
+
+        code, out = self.run_cmd(
+            "analyze",
+            "--output", str(self.output),
+            "--keep-graphs",
+        )
+
+        self.assertEqual(mp.EXIT_OK, code, out)
+        self.assertEqual(
+            len(list(self.output.rglob("*.bgv.gz"))), 2
+        )
+        self.assertEqual(
+            len(list(self.output.rglob("*.filter.json.gz"))),
+            2,
+        )
 
     def test_pair_that_differs_in_bgv_is_not_stable(self):
         units = {b: [unit_record("primary", "run", 10 + i)] for i, b in enumerate((4000, 16000))}
@@ -1034,6 +1112,7 @@ class RecompiledTierDiagnosticsTest(unittest.TestCase):
             argparse.Namespace(
                 output=self.output,
                 reanalyze=False,
+                keep_graphs=True,
             )
         )
 
@@ -1095,6 +1174,68 @@ class RecompiledTierDiagnosticsTest(unittest.TestCase):
             "TIER_COMPILATION_AMBIGUOUS",
         )
         self.assertEqual(summary["timing_evidence"], "NONE")
+
+    def test_compacted_structural_evidence_integrity(self):
+        code = mg.analyze(
+            argparse.Namespace(
+                output=self.output,
+                reanalyze=False,
+                keep_graphs=False,
+            )
+        )
+
+        self.assertEqual(code, mp.EXIT_OK)
+        self.assertEqual(self.summarize(), mp.EXIT_OK)
+
+        self.assertFalse(
+            list(self.directory.rglob("*.bgv.gz"))
+        )
+
+        self.assertFalse(
+            list(self.directory.rglob("*.filter.json.gz"))
+        )
+
+        _, summary, info = mg.read_structural_input(
+            self.directory, "fibonacci", "protos", 2
+        )
+
+        self.assertEqual(info["status"], "AVAILABLE")
+        self.assertIsNotNone(summary)
+
+        unit = summary["units"][0]
+        packed = self.directory / unit["bgv"]
+        _, compact = mg.graph_paths(packed)
+
+        self.assertEqual(
+            unit["metrics_sha256"],
+            mp.sha256_file(compact),
+        )
+
+        with gzip.open(
+            compact, "rt", encoding="utf-8"
+        ) as stream:
+            record = json.load(stream)
+
+        record["phase_node_counts"].append({
+            "phase": "corrupted",
+            "node_count": 123,
+        })
+
+        with gzip.open(
+            compact, "wt", encoding="utf-8"
+        ) as stream:
+            json.dump(record, stream)
+
+        _, summary, info = mg.read_structural_input(
+            self.directory, "fibonacci", "protos", 2
+        )
+
+        self.assertIsNone(summary)
+
+        self.assertEqual(
+            info["reason"],
+            "GRAPH_METRICS_SHA256_MISMATCH",
+        )
 
     def test_missing_retained_bgv_is_rejected(self):
         self.assertEqual(self.analyze(), mp.EXIT_OK)

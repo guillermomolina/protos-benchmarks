@@ -6,6 +6,19 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- Replaced retained compilation graphs with compact, validated structural
+  metrics. Migrated 936 graph pairs, preserving 1,195 original JSON reports
+  byte-for-byte and verifying 916 graph references. Recovered metrics for
+  338 additional historical graphs, 820 compilation traces and 1,192
+  historical document versions. Preserved original measurement identities,
+  raw timing samples and diagnostic evidence without remeasurement.
+- Graph analysis now retains metrics by default and removes the original
+  BGV and filtered graph JSON after verification. Explicit diagnostic
+  retention remains available with `KEEP_GRAPHS=1`. Consolidated workload
+  catalog validation and corrected all-runtime image selection to process
+  each distinct runtime once, with Protos first. Validated all 329 harness
+  tests and the retained evidence inventory.
+
 - Aligned the dedicated Protos runner and shared GraalJS/GraalPy runner
   with GraalVM CE 25.6.5.1 and JDK 25.0.5.1 using the same digest-pinned
   base image. Updated peer dependencies and default image selectors,

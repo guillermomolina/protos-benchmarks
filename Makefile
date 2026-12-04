@@ -29,6 +29,7 @@ TEMPERATURE ?= hot
 TIER ?= 2
 COMPILATION_ROOT ?= primary
 RETAIN_RECOMPILED_TIERS ?= 0
+KEEP_GRAPHS ?= 0
 WARMUP_CALLS ?= 0
 INVOCATIONS ?= 2000
 BYTECODE_CALLS ?= 100
@@ -78,7 +79,7 @@ graphs-capture:
 	@$(PYTHON) $(HARNESS) graphs-capture $(ARGS)
 
 graphs-analyze:
-	@$(PYTHON) $(HARNESS) graphs-analyze $(ARGS)
+	@$(PYTHON) $(HARNESS) graphs-analyze $(ARGS) $(if $(filter 1,$(KEEP_GRAPHS)),--keep-graphs,)
 
 graphs-summarize:
 	@$(PYTHON) $(HARNESS) graphs-summarize $(ARGS)
@@ -132,7 +133,7 @@ cold-capture:
 	@$(PYTHON) $(HARNESS) cold-capture $(ARGS) $(COLD_ARGS)
 
 cold-analyze:
-	@$(PYTHON) $(HARNESS) cold-analyze $(ARGS) $(COLD_ARGS)
+	@$(PYTHON) $(HARNESS) cold-analyze $(ARGS) $(COLD_ARGS) $(if $(filter 1,$(KEEP_GRAPHS)),--keep-graphs,)
 
 cold-summarize:
 	@$(PYTHON) $(HARNESS) cold-summarize $(ARGS) $(COLD_ARGS)

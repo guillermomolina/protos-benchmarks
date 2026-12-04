@@ -147,6 +147,26 @@ instrumentation does not produce timing results and must be evaluated
 separately. Captures, analyses and derived summaries retain their producer
 identities so that different revisions cannot be silently compared as one.
 
+BGV and filtered graph JSON are transient diagnostic inputs. The analyzer
+checks the original BGV identity and produces a compact metrics record
+containing the selected phase's full node-class histogram, node families,
+invocation targets, phase node counts and original artifact checksums.
+Successful compaction deletes the graph inputs by default; failures leave
+inputs available for diagnosis. `KEEP_GRAPHS=1` (`--keep-graphs` at the
+Python entry point) explicitly retains them locally. Already compacted
+captures require a new capture if their original graphs are needed.
+
+The existing unit, cold and structural reports retain per-root and per-tier
+metrics, compilation and bytecode attribution, correctness and producer
+identity. Reports created from compact records also carry their metrics
+checksum. Historical migration preserves original reports unchanged and
+records the replacement identities in `results/history/graph-migration.json.gz`.
+Verification of compact evidence checks retained metrics and recorded
+identities; it cannot re-inspect a discarded graph. Timing samples and
+other non-graph verification inputs remain separate and are retained.
+Historical records must not be reclassified as fresh measurements merely
+because storage or producer code changed.
+
 ## Binding rules
 
 For required correctness gates and defensible performance interpretation,

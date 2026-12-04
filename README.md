@@ -103,10 +103,24 @@ with the 25.6 peers.
 
 ## Retained evidence
 
-`results/peer-baselines/` preserves the current GraalJS and GraalPy baseline
-archive and its manifest. Historical PERF and graph experiment outputs have
-been removed from the working tree; their committed history remains available
-in Git. Local and newly generated results are not affected by that cleanup.
+Retained results are measurements, detailed structural metrics and their
+provenance, not compiler graphs. Existing reports remain at their original
+paths under `results/reference/` and `results/peer-baselines/`.
+`results/current-case-index.json.gz` indexes the migrated cases and
+`results/history/` contains recovered historical metrics and the migration
+manifest, including original producer revisions and artifact digests.
+
+Use `graphs-analyze` or `cold-analyze` to turn temporary BGV captures into
+compact `*.metrics.json.gz` records. Successful compaction removes the BGV
+and filtered graph JSON by default. For an explicit local diagnostic,
+use `KEEP_GRAPHS=1` with those Make targets (or `--keep-graphs` with
+`benchmark.py`). Raw graphs must not be committed. To inspect a graph after
+compaction, capture it again using the appropriate original toolchain and
+workload; a new capture is not the original measurement.
+
+Historical results are not current-version measurements. Original producer
+commit IDs remain provenance identifiers even if a separately authorized
+history cleanup changes their reachability.
 
 ## License
 

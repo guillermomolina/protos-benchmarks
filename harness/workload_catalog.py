@@ -74,6 +74,11 @@ def catalog() -> dict[str, dict[str, object]]:
         if not isinstance(sources, dict):
             raise RuntimeError(f"{name}: sources must be an object")
 
+        if set(sources) != set(LANGUAGES):
+            raise RuntimeError(
+                f"{name}: exactly protos, js, python and ruby required"
+            )
+
         resolved: dict[str, Path] = {}
 
         for language in LANGUAGES:

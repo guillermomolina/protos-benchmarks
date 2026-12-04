@@ -583,62 +583,452 @@ def require_analysis_container_runtime() -> None:
         )
 
 
+def graph_paths(packed: Path) -> tuple[Path, Path]:
+    if not packed.name.endswith(".bgv.gz"):
+        raise ge.EvidenceError(
+            "UNEXPECTED_ARTIFACT_FORMAT", str(packed)
+        )
+
+    stem = packed.name.removesuffix(".bgv.gz")
+
+    return (
+        packed.with_name(stem + ".filter.json.gz"),
+        packed.with_name(stem + ".metrics.json.gz"),
+    )
+
+
+def expected_graph_digest(run, relative):
+    name = Path(relative).name.removesuffix(".gz")
+
+    matches = [
+        item for item in run.get("dump_inventory", [])
+        if item["name"] == name
+    ]
+
+    if len(matches) != 1:
+        raise ge.EvidenceError(
+            "BGV_INVENTORY_NOT_UNIQUE", relative
+        )
+
+    return matches[0]["sha256"]
+
+
+def validate_graph_metrics(graph, phase):
+    if (
+        not isinstance(graph, dict)
+        or graph.get("phase") != phase
+        or type(graph.get("node_count")) is not int
+        or graph["node_count"] < 0
+    ):
+        raise ge.EvidenceError("GRAPH_METRICS_INVALID")
+
+    histogram = graph.get("node_class_histogram")
+
+    if (
+        not isinstance(histogram, dict)
+        or any(
+            type(count) is not int or count < 0
+            for count in histogram.values()
+        )
+        or sum(histogram.values()) != graph["node_count"]
+    ):
+        raise ge.EvidenceError("GRAPH_HISTOGRAM_INVALID")
+
+    families = {family: 0 for family in ge.FAMILIES}
+
+    for node_class, count in histogram.items():
+        family = ge.family_of(node_class)
+
+        if family is not None:
+            families[family] += count
+
+    if any(
+        graph.get(family) != count
+        for family, count in families.items()
+    ):
+        raise ge.EvidenceError("GRAPH_FAMILY_COUNTS_INVALID")
+
+    if graph.get("histogram_available") != ("?" not in histogram):
+        raise ge.EvidenceError("GRAPH_HISTOGRAM_AVAILABILITY_INVALID")
+
+    targets = graph.get("invoke_targets")
+
+    if (
+        not isinstance(targets, dict)
+        or any(
+            type(count) is not int or count < 0
+            for count in targets.values()
+        )
+        or sum(targets.values()) > families["invokes"]
+    ):
+        raise ge.EvidenceError("GRAPH_INVOKE_TARGETS_INVALID")
+
+
+def read_graph_pair(
+    directory: Path,
+    packed: Path,
+    phase: str,
+    expected_bgv: str,
+    expected_analysis: str | None = None,
+):
+    analysis, compact = graph_paths(packed)
+
+    for path in (packed, analysis, compact):
+        if not path.resolve().is_relative_to(
+            directory.resolve()
+        ):
+            raise ge.EvidenceError(
+                "ARTIFACT_OUTSIDE_CAPTURE", str(path)
+            )
+
+    if compact.is_file():
+        record = json.loads(read_gzip_text(compact))
+
+        if (
+            record.get("schema") != 1
+            or record.get("kind") != "graph-metrics"
+            or record.get("bgv") != packed.name
+            or record.get("analysis") != analysis.name
+            or record.get("bgv_sha256") != expected_bgv
+        ):
+            raise ge.EvidenceError(
+                "GRAPH_METRICS_IDENTITY_MISMATCH"
+            )
+
+        digest = record.get("analysis_sha256")
+
+        if (
+            not isinstance(digest, str)
+            or len(digest) != 64
+            or any(c not in "0123456789abcdef" for c in digest)
+        ):
+            raise ge.EvidenceError(
+                "ANALYSIS_SHA256_INVALID"
+            )
+
+        if (
+            expected_analysis is not None
+            and expected_analysis != digest
+        ):
+            raise ge.EvidenceError(
+                "ANALYSIS_SHA256_MISMATCH"
+            )
+
+        graph = record.get("graph")
+        validate_graph_metrics(graph, phase)
+
+        if (
+            packed.is_file()
+            and structural_bgv_digest(packed)
+            != expected_bgv
+        ):
+            raise ge.EvidenceError(
+                "BGV_SHA256_MISMATCH"
+            )
+
+        if analysis.is_file():
+            if mp.sha256_file(analysis) != digest:
+                raise ge.EvidenceError(
+                    "ANALYSIS_SHA256_MISMATCH"
+                )
+
+            actual = ge.select_unit_graph(
+                json.loads(read_gzip_text(analysis)),
+                phase,
+            )
+
+            if actual != graph:
+                raise ge.EvidenceError(
+                    "GRAPH_METRICS_DIFFER_FROM_ANALYSIS"
+                )
+
+        return graph, digest
+
+    if not packed.is_file():
+        raise ge.EvidenceError(
+            "BGV_NOT_RETAINED", str(packed)
+        )
+
+    if not analysis.is_file():
+        raise ge.EvidenceError(
+            "BGV_NOT_ANALYZED", str(packed)
+        )
+
+    if structural_bgv_digest(packed) != expected_bgv:
+        raise ge.EvidenceError(
+            "BGV_SHA256_MISMATCH"
+        )
+
+    digest = mp.sha256_file(analysis)
+
+    if (
+        expected_analysis is not None
+        and digest != expected_analysis
+    ):
+        raise ge.EvidenceError(
+            "ANALYSIS_SHA256_MISMATCH"
+        )
+
+    graph = ge.select_unit_graph(
+        json.loads(read_gzip_text(analysis)),
+        phase,
+    )
+
+    validate_graph_metrics(graph, phase)
+
+    return graph, digest
+
+
+def compact_graph_pair(
+    directory: Path,
+    packed: Path,
+    phase: str,
+    expected_bgv: str,
+    *,
+    remove_originals: bool = True,
+):
+    analysis, compact = graph_paths(packed)
+
+    graph, digest = read_graph_pair(
+        directory,
+        packed,
+        phase,
+        expected_bgv,
+    )
+
+    if not compact.is_file():
+        document = json.loads(read_gzip_text(analysis))
+
+        record = {
+            "schema": 1,
+            "kind": "graph-metrics",
+            "bgv": packed.name,
+            "bgv_sha256": expected_bgv,
+            "analysis": analysis.name,
+            "analysis_sha256": digest,
+            "graph": graph,
+            "phase_node_counts": [
+                {
+                    "phase": ge.phase_name(item["name"]),
+                    "graph_type": item["graph_type"],
+                    "group_path": item["path"],
+                    "node_count": len(
+                        item["graph"]["nodes"]
+                    ),
+                }
+                for item in ge.iter_graphs(document)
+            ],
+            "compaction_producer": {
+                "measure_graphs_sha256": mp.sha256_file(
+                    Path(__file__)
+                ),
+                "graph_evidence_sha256": mp.sha256_file(
+                    Path(ge.__file__)
+                ),
+            },
+        }
+
+        data = gzip.compress(
+            json.dumps(
+                record,
+                sort_keys=True,
+                separators=(",", ":"),
+                allow_nan=False,
+            ).encode("utf-8"),
+            compresslevel=9,
+            mtime=0,
+        )
+
+        with tempfile.NamedTemporaryFile(
+            dir=compact.parent,
+            prefix=".metrics-",
+            delete=False,
+        ) as stream:
+            temporary = Path(stream.name)
+            stream.write(data)
+
+        temporary.replace(compact)
+
+    verified_graph, verified_digest = read_graph_pair(
+        directory,
+        packed,
+        phase,
+        expected_bgv,
+    )
+
+    if (
+        verified_graph != graph
+        or verified_digest != digest
+    ):
+        raise ge.EvidenceError(
+            "GRAPH_COMPACTION_VERIFICATION_FAILED"
+        )
+
+    if remove_originals:
+        analysis.unlink(missing_ok=True)
+        packed.unlink(missing_ok=True)
+
+    return compact
+
+
 def analyze(args: argparse.Namespace) -> int:
-    """IgvUtility ``filter`` (through harness/igv_analyzer.sh only) of every
-    retained BGV that has no analysis yet."""
+    """Analyze temporary BGVs and retain compact metrics."""
+
     output = args.output.expanduser().resolve()
     failures = 0
     runtime_checked = False
+    keep_graphs = getattr(args, "keep_graphs", False)
 
     for directory, metadata in iter_cases(output):
         if not directory.is_relative_to(output):
-            mp.emit("ANALYZE_REUSED", f"{metadata['workload']}/{metadata['language']}")
+            mp.emit(
+                "ANALYZE_REUSED",
+                f"{metadata['workload']}/{metadata['language']}",
+            )
             continue
+
+        phase = (
+            metadata.get("selected_phase")
+            or load_policy()["selected_phase"]
+        )
+
         for run in metadata.get("runs", []):
             for relative in run.get("retained_bgv", []):
                 packed = directory / relative
-                result = packed.with_name(packed.name[: -len(".bgv.gz")] + ".filter.json.gz")
-
-                if result.is_file() and not args.reanalyze:
-                    continue
-
-                if not runtime_checked:
-                    require_analysis_container_runtime()
-                    runtime_checked = True
-
-                with tempfile.TemporaryDirectory(prefix="graph-analyze-") as tmp:
-                    bgv = Path(tmp) / "input.bgv"
-                    with gzip.open(packed, "rb") as source, bgv.open("wb") as target:
-                        shutil.copyfileobj(source, target)
-                    completed = subprocess.run(
-                        [str(ANALYZER), "filter", "input.bgv"],
-                        cwd=tmp,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                    )
-
-                if completed.returncode != 0 or not completed.stdout.strip():
-                    failures += 1
-                    mp.emit("ANALYZE_FAILED", f"{relative} {completed.stderr.decode(errors='replace').strip()[:300]}")
-                    continue
 
                 try:
-                    json.loads(completed.stdout)
-                except json.JSONDecodeError:
-                    failures += 1
-                    mp.emit("ANALYZE_INVALID_JSON", relative)
-                    continue
+                    analysis, compact = graph_paths(packed)
 
-                with gzip.open(result, "wb", compresslevel=9) as stream:
-                    stream.write(completed.stdout)
-                mp.emit("ANALYZED", f"{directory.relative_to(output)}/{relative}")
+                    expected = expected_graph_digest(
+                        run, relative
+                    )
+
+                    for path in (packed, analysis, compact):
+                        if not path.resolve().is_relative_to(
+                            directory.resolve()
+                        ):
+                            raise ge.EvidenceError(
+                                "ARTIFACT_OUTSIDE_CAPTURE"
+                            )
+
+                    if compact.is_file():
+                        if args.reanalyze or keep_graphs:
+                            raise ge.EvidenceError(
+                                "GRAPH_RECAPTURE_REQUIRED",
+                                relative,
+                            )
+
+                        compact_graph_pair(
+                            directory, packed,
+                            phase, expected,
+                        )
+
+                        continue
+
+                    if not packed.is_file():
+                        raise ge.EvidenceError(
+                            "BGV_NOT_RETAINED", relative
+                        )
+
+                    if (
+                        structural_bgv_digest(packed)
+                        != expected
+                    ):
+                        raise ge.EvidenceError(
+                            "BGV_SHA256_MISMATCH",
+                            relative,
+                        )
+
+                    if (
+                        not analysis.is_file()
+                        or args.reanalyze
+                    ):
+                        if not runtime_checked:
+                            require_analysis_container_runtime()
+                            runtime_checked = True
+
+                        with tempfile.TemporaryDirectory(
+                            prefix="graph-analyze-"
+                        ) as tmp:
+                            bgv = Path(tmp) / "input.bgv"
+
+                            with gzip.open(
+                                packed, "rb"
+                            ) as source, bgv.open("wb") as target:
+                                shutil.copyfileobj(
+                                    source, target
+                                )
+
+                            completed = subprocess.run(
+                                [
+                                    str(ANALYZER),
+                                    "filter",
+                                    "input.bgv",
+                                ],
+                                cwd=tmp,
+                                stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE,
+                            )
+
+                        if (
+                            completed.returncode != 0
+                            or not completed.stdout.strip()
+                        ):
+                            raise ge.EvidenceError(
+                                "ANALYZER_FAILED",
+                                completed.stderr.decode(
+                                    errors="replace"
+                                ),
+                            )
+
+                        document = json.loads(
+                            completed.stdout
+                        )
+
+                        ge.select_unit_graph(document, phase)
+
+                        with gzip.open(
+                            analysis, "wb", compresslevel=9
+                        ) as stream:
+                            stream.write(completed.stdout)
+
+                    read_graph_pair(
+                        directory, packed,
+                        phase, expected,
+                    )
+
+                    if not keep_graphs:
+                        compact_graph_pair(
+                            directory, packed,
+                            phase, expected,
+                        )
+
+                    mp.emit(
+                        "ANALYZED",
+                        f"{directory.relative_to(output)}/{relative}",
+                    )
+
+                except (
+                    ge.EvidenceError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    EOFError,
+                ) as error:
+                    failures += 1
+                    mp.emit(
+                        "ANALYZE_FAILED",
+                        f"{relative} {error}",
+                    )
 
     mp.emit("ANALYZE_FAILURES", failures)
-    return mp.EXIT_OK if failures == 0 else mp.EXIT_INVALID
 
-
-# ---------------------------------------------------------------------------
-# summarize
+    return (
+        mp.EXIT_OK
+        if failures == 0
+        else mp.EXIT_INVALID
+    )
 
 
 def analyzer_identity() -> dict[str, str]:
@@ -669,15 +1059,15 @@ def unit_graphs(directory: Path, run: dict[str, Any], phase: str) -> list[dict[s
     for unit in run["resolution"]["units"]:
         name = unit["bgv"][0]
         packed = directory / f"budget-{run['budget']}" / "bgv" / (name + ".gz")
-        analysis = packed.with_name(name[: -len(".bgv")] + ".filter.json.gz")
+        analysis, compact = graph_paths(packed)
 
-        if not packed.is_file():
-            raise ge.EvidenceError("BGV_NOT_RETAINED", str(packed.relative_to(directory)))
+        expected = expected_graph_digest(
+            run, str(packed.relative_to(directory))
+        )
 
-        if not analysis.is_file():
-            raise ge.EvidenceError("BGV_NOT_ANALYZED", str(packed.relative_to(directory)))
-
-        graph = ge.select_unit_graph(json.loads(read_gzip_text(analysis)), phase)
+        graph, analysis_digest = read_graph_pair(
+            directory, packed, phase, expected
+        )
         units.append(
             {
                 **{k: unit[k] for k in ("role", "label", "via", "edge", "tier", "comp_id", "src",
@@ -693,11 +1083,13 @@ def unit_graphs(directory: Path, run: dict[str, Any], phase: str) -> list[dict[s
                     if key in unit
                 },
                 "bgv": str(packed.relative_to(directory)),
-                "bgv_sha256": next(
-                    item["sha256"] for item in run["dump_inventory"] if item["name"] == name
-                ),
+                "bgv_sha256": expected,
                 "analysis": str(analysis.relative_to(directory)),
-                "analysis_sha256": mp.sha256_file(analysis),
+                "analysis_sha256": analysis_digest,
+                **(
+                    {"metrics_sha256": mp.sha256_file(compact)}
+                    if compact.is_file() else {}
+                ),
                 "graph": graph,
             }
         )
@@ -804,39 +1196,13 @@ def diagnostic_recompiled_graphs(
                 )
 
             packed = directory / relative
+            analysis, compact = graph_paths(packed)
 
-            if (
-                not packed.resolve().is_relative_to(
-                    directory.resolve()
-                )
-                or not packed.is_file()
-            ):
-                raise ge.EvidenceError(
-                    "DIAGNOSTIC_BGV_NOT_RETAINED",
-                    relative,
-                )
-
-            digest = structural_bgv_digest(packed)
-
-            if digest != compilation["bgv_sha256"]:
-                raise ge.EvidenceError(
-                    "DIAGNOSTIC_BGV_SHA256_MISMATCH",
-                    comp_id,
-                )
-
-            analysis = packed.with_name(
-                name[:-len(".bgv")] + ".filter.json.gz"
-            )
-
-            if not analysis.is_file():
-                raise ge.EvidenceError(
-                    "DIAGNOSTIC_BGV_NOT_ANALYZED",
-                    comp_id,
-                )
-
-            graph = ge.select_unit_graph(
-                json.loads(read_gzip_text(analysis)),
+            graph, analysis_digest = read_graph_pair(
+                directory,
+                packed,
                 phase,
+                compilation["bgv_sha256"],
             )
 
             analyzed.append({
@@ -845,7 +1211,11 @@ def diagnostic_recompiled_graphs(
                 "analysis": str(
                     analysis.relative_to(directory)
                 ),
-                "analysis_sha256": mp.sha256_file(analysis),
+                "analysis_sha256": analysis_digest,
+                **(
+                    {"metrics_sha256": mp.sha256_file(compact)}
+                    if compact.is_file() else {}
+                ),
                 "graph": graph,
             })
 
@@ -2480,51 +2850,53 @@ def read_structural_input(
                     "SUMMARY_UNIT_NOT_OBJECT"
                 )
 
-            bgv = structural_artifact(
-                directory, unit.get("bgv")
-            )
-            analysis = structural_artifact(
-                directory, unit.get("analysis")
-            )
+            bgv_relative = unit.get("bgv")
+            analysis_relative = unit.get("analysis")
 
             if (
-                not bgv.name.endswith(".bgv.gz")
-                or not analysis.name.endswith(
-                    ".filter.json.gz"
-                )
+                not isinstance(bgv_relative, str)
+                or not bgv_relative
+                or not isinstance(analysis_relative, str)
+                or not analysis_relative
             ):
+                raise ge.EvidenceError(
+                    "INVALID_ARTIFACT_PATH"
+                )
+
+            bgv = directory / bgv_relative
+            analysis, compact = graph_paths(bgv)
+
+            if analysis != directory / analysis_relative:
                 raise ge.EvidenceError(
                     "UNEXPECTED_ARTIFACT_FORMAT"
                 )
 
             expected_bgv = unit.get("bgv_sha256")
+            expected_analysis = unit.get("analysis_sha256")
 
-            if (
-                not isinstance(expected_bgv, str)
-                or structural_bgv_digest(bgv)
-                != expected_bgv
-            ):
-                raise ge.EvidenceError(
-                    "BGV_SHA256_MISMATCH"
-                )
+            expected_metrics = unit.get("metrics_sha256")
 
-            expected_analysis = unit.get(
-                "analysis_sha256"
+            if expected_metrics is not None:
+                if (
+                    not compact.is_file()
+                    or mp.sha256_file(compact) != expected_metrics
+                ):
+                    raise ge.EvidenceError(
+                        "GRAPH_METRICS_SHA256_MISMATCH"
+                    )
+
+            actual_graph, digest = read_graph_pair(
+                directory,
+                bgv,
+                summary["phase"],
+                expected_bgv,
+                expected_analysis,
             )
 
-            if (
-                not isinstance(expected_analysis, str)
-                or mp.sha256_file(analysis)
-                != expected_analysis
-            ):
+            if expected_analysis != digest:
                 raise ge.EvidenceError(
                     "ANALYSIS_SHA256_MISMATCH"
                 )
-
-            actual_graph = ge.select_unit_graph(
-                json.loads(read_gzip_text(analysis)),
-                summary["phase"],
-            )
 
             if actual_graph != unit.get("graph"):
                 raise ge.EvidenceError(
@@ -2562,6 +2934,9 @@ def read_structural_input(
             summary_path
         ),
         "verified_graphs": len(units),
+        "verification_scope": (
+            "RETAINED_METRICS_OR_ORIGINAL_ARTIFACTS"
+        ),
     }
 
 
@@ -4024,6 +4399,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     ana = sub.add_parser("analyze", help="IgvUtility filter of retained BGVs (Podman host)")
     ana.add_argument("--output", type=Path, required=True)
     ana.add_argument("--reanalyze", action="store_true")
+    ana.add_argument(
+        "--keep-graphs",
+        action="store_true",
+        help="Retain original diagnostic BGV and filter JSON",
+    )
 
     summ = sub.add_parser("summarize", help="After-TruffleTier metrics and rung matrix")
     summ.add_argument("--output", type=Path, required=True)

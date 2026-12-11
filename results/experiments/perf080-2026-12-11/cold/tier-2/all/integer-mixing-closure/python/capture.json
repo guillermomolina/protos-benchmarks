@@ -1,0 +1,1098 @@
+{
+  "adapter_source_sha256": "25424f56219054532a677d5774519bb5b904d665d76bbdae7c879c6d71e6e41f",
+  "capture_finished": "2026-12-11T12:49:16.096043+00:00",
+  "capture_key": {
+    "budgets": [
+      16000
+    ],
+    "capture_mode": "cold-single-compilation-v1",
+    "expected_result": "124195751",
+    "extra_jvm_options": [],
+    "final_tier": 2,
+    "first_tier_threshold": 100,
+    "graph_jvm_options": [
+      "-Dpolyglot.engine.AllowExperimentalOptions=true",
+      "-Dpolyglot.engine.TraceCompilation=true",
+      "-Dpolyglot.engine.BackgroundCompilation=false",
+      "-Dpolyglot.compiler.TraceNodeExpansion=truffleTier",
+      "-Dpolyglot.compiler.TraceInlining=true",
+      "-Djdk.graal.Dump=Truffle:1"
+    ],
+    "invocations": 100,
+    "java_runtime_version": "25.0.5.1+2-jvmci-25.6-b29",
+    "language": "python",
+    "last_tier_threshold": 1000,
+    "requested_peer_version": null,
+    "requested_root": "all",
+    "requested_tier": 2,
+    "retain_recompiled_tiers": false,
+    "runtime": {
+      "graalvm_version": "25.6.5.1",
+      "peer_dependencies_sha256": "8f8b941a3aff02991245f8cd4360a3f509445d1e6c36b5c0ddb0ecd7f9dfae9b"
+    },
+    "selected_phase": "After TruffleTier",
+    "stage": "smoke",
+    "surface": "executable-value",
+    "warmup_calls": 0,
+    "workload": "integer-mixing-closure"
+  },
+  "capture_started": "2026-12-11T12:48:56.386001+00:00",
+  "capture_valid": true,
+  "compiled_driver_cache": {
+    "classes_sha256": "70b730c94df0571071bca53dc9e1b53f194f0c94a41c6a4f3dd841e2b7f5038d",
+    "identity": {
+      "dependency_classpath_sha256": "e1a9bf6fedbf7ea500eb72c0dd3599e1cac652b3cfc1dafa8a27d0b0a8dacb15",
+      "java_home": "/usr/lib64/graalvm/graalvm-community-java25i6",
+      "java_runtime_version": "25.0.5.1+2-jvmci-25.6-b29",
+      "peer_graalvm_version": "25.6.5.1",
+      "surface": "executable-value"
+    },
+    "identity_sha256": "b9ec44f0959ab772db2e7cf7263bfc4b048bb75f0a46b7253ac2cecd8134091b",
+    "is_evidence": false,
+    "path": "/workspaces/protos-benchmarks/.work/embedded/peer-25.6.5.1/executable-value/25424f56219054532a677d5774519bb5b904d665d76bbdae7c879c6d71e6e41f",
+    "status": "reused"
+  },
+  "correctness": {
+    "actual": "124195751",
+    "exit_code": 0,
+    "result": "PASS"
+  },
+  "correctness_uses_separate_jvm": true,
+  "expected_result": "124195751",
+  "fresh_jvm": true,
+  "graph_jvm_options": [
+    "-Dpolyglot.engine.AllowExperimentalOptions=true",
+    "-Dpolyglot.engine.TraceCompilation=true",
+    "-Dpolyglot.engine.BackgroundCompilation=false",
+    "-Dpolyglot.compiler.TraceNodeExpansion=truffleTier",
+    "-Dpolyglot.compiler.TraceInlining=true",
+    "-Djdk.graal.Dump=Truffle:1",
+    "-Dpolyglot.engine.MultiTier=true",
+    "-Dpolyglot.engine.DynamicCompilationThresholds=false",
+    "-Dpolyglot.engine.FirstTierMinInvokeThreshold=1",
+    "-Dpolyglot.engine.MinInvokeThreshold=1",
+    "-Dpolyglot.engine.OSR=false",
+    "-Dpolyglot.engine.FirstTierCompilationThreshold=100",
+    "-Dpolyglot.engine.LastTierCompilationThreshold=1000",
+    "-Djdk.graal.DumpPath=/workspaces/protos-benchmarks/results/local/perf080-integer-mixing-tier2/.staging/cold-capture-rpsv69b4/raw/cold-jvm/dumps"
+  ],
+  "harness": {
+    "dirty": false,
+    "git_head": "f3ba3c973b1ad465e29b0a0830ac1b816236d6e1",
+    "porcelain": "",
+    "source_sha256": {
+      "benchmark.py": "3b62080af51778ab611e2f349b48f8e01fdbac646cfaa9ddae21f0c32af69e39",
+      "cases/catalog.json": "182775457708b101ff565dd4336c4c4a5eb217f9bf879e4a1ed0264ba99e3d6e",
+      "cases/integer-mixing-closure/integer-mixing-closure.py": "bffa41a958a291aa7ac4e70565ef437d9c59ecced3005b8759e307a129e2c959",
+      "harness/bytecode_size_runtime.py": "6d4699a467267279f121ebadec175dc5ebe0520a0c7cdfcd36c675f28d1a84f7",
+      "harness/compiler_trace.py": "b7ec3d7d40c31de7214dd73b9e24159e678c0d93a42a489d8ba58bc15892853f",
+      "harness/graph_evidence.py": "131f204b8bcce4f2c1036668aed7bec118cdbaeb284b5ca403365082b1e73b7f",
+      "harness/igv_analyzer.sh": "3717bbda909afd3d61b9bd308efb66174bc63ec81fbd9de006a039b69e0a0d23",
+      "harness/instruments/BytecodeSizeInstrument.java": "dd94f8f5a1db8093464ce3af94f34fc9a97ab0d43da5ecf95d524de8ff3f6e4b",
+      "harness/measure/engine/com/guillermomolina/protos/benchmarks/measure/MeasurementEngine.java": "01dddf5c63a5ddd1ef226774b296be4a149957cfaac2e4b94425a55e165e2301",
+      "harness/measure/surfaces/peer/PeerExecutableSurface.java": "59b11007925da6594fccc235c92ed66a94e7a8e10e08f89f7271fc40179f6dab",
+      "harness/measure/surfaces/shared/PolyglotResultInvocation.java": "7b9163ad45a755ae14f09ae82291788172f990b7ecc99f2489c1050e417f4b0c",
+      "harness/measure_graphs.py": "3a2fdf90632cdaf395780e696c711600c35d5d813504f605ad9bd86d80c49669",
+      "harness/measure_protos.py": "fbd9bd1bcc83b7086068dc37b471b7635089c0f121b0ac6b6c4f5dbad32d666d",
+      "harness/measurement_support.py": "972fa0156bea0734ba94dd2fe8044262242209eb5746dcdf21291eb5d342ece8",
+      "harness/policy/cases.json": "44ab2bc57b5ee521a1c793ea2d0ad96b71401d098c89d4da1168904c340f26b6",
+      "harness/policy/graphs.json": "509ad4b095f36ed4aaa84a741a277479632133320212c6e03175a0dde7579477",
+      "harness/pom.xml": "01eeb8fe97261ff794d07c5b52c5e064b7b5f5a7a8cb55af909ebfa3f502cda4",
+      "harness/workload_catalog.py": "7b2aa048152c60bea0288a76957823c664ff01774c3f9723b6667522a4e1de7a"
+    }
+  },
+  "harness_after_source_sha256": {
+    "benchmark.py": "3b62080af51778ab611e2f349b48f8e01fdbac646cfaa9ddae21f0c32af69e39",
+    "cases/catalog.json": "182775457708b101ff565dd4336c4c4a5eb217f9bf879e4a1ed0264ba99e3d6e",
+    "cases/integer-mixing-closure/integer-mixing-closure.py": "bffa41a958a291aa7ac4e70565ef437d9c59ecced3005b8759e307a129e2c959",
+    "harness/bytecode_size_runtime.py": "6d4699a467267279f121ebadec175dc5ebe0520a0c7cdfcd36c675f28d1a84f7",
+    "harness/compiler_trace.py": "b7ec3d7d40c31de7214dd73b9e24159e678c0d93a42a489d8ba58bc15892853f",
+    "harness/graph_evidence.py": "131f204b8bcce4f2c1036668aed7bec118cdbaeb284b5ca403365082b1e73b7f",
+    "harness/igv_analyzer.sh": "3717bbda909afd3d61b9bd308efb66174bc63ec81fbd9de006a039b69e0a0d23",
+    "harness/instruments/BytecodeSizeInstrument.java": "dd94f8f5a1db8093464ce3af94f34fc9a97ab0d43da5ecf95d524de8ff3f6e4b",
+    "harness/measure/engine/com/guillermomolina/protos/benchmarks/measure/MeasurementEngine.java": "01dddf5c63a5ddd1ef226774b296be4a149957cfaac2e4b94425a55e165e2301",
+    "harness/measure/surfaces/peer/PeerExecutableSurface.java": "59b11007925da6594fccc235c92ed66a94e7a8e10e08f89f7271fc40179f6dab",
+    "harness/measure/surfaces/shared/PolyglotResultInvocation.java": "7b9163ad45a755ae14f09ae82291788172f990b7ecc99f2489c1050e417f4b0c",
+    "harness/measure_graphs.py": "3a2fdf90632cdaf395780e696c711600c35d5d813504f605ad9bd86d80c49669",
+    "harness/measure_protos.py": "fbd9bd1bcc83b7086068dc37b471b7635089c0f121b0ac6b6c4f5dbad32d666d",
+    "harness/measurement_support.py": "972fa0156bea0734ba94dd2fe8044262242209eb5746dcdf21291eb5d342ece8",
+    "harness/policy/cases.json": "44ab2bc57b5ee521a1c793ea2d0ad96b71401d098c89d4da1168904c340f26b6",
+    "harness/policy/graphs.json": "509ad4b095f36ed4aaa84a741a277479632133320212c6e03175a0dde7579477",
+    "harness/pom.xml": "01eeb8fe97261ff794d07c5b52c5e064b7b5f5a7a8cb55af909ebfa3f502cda4",
+    "harness/workload_catalog.py": "7b2aa048152c60bea0288a76957823c664ff01774c3f9723b6667522a4e1de7a"
+  },
+  "host": {
+    "affinity_policy": "taskset -c <cpu>",
+    "architecture": "x86_64",
+    "container": true,
+    "cpu": 0,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8362 CPU @ 2.80GHz",
+    "cpu_siblings": [
+      0
+    ],
+    "hostname": "2740a350f554",
+    "kernel": "7.3.7-arch1-1",
+    "os": "Linux",
+    "process_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "invocation_sequence": {
+    "cold_calls": 1,
+    "post_warmup_calls": 100,
+    "process": "fresh-jvm",
+    "setup": "before-cold-call",
+    "total_measured_invocations": 101,
+    "warmup_calls": 0
+  },
+  "java": {
+    "java.home": "/usr/lib64/graalvm/graalvm-community-java25i6",
+    "java.runtime.version": "25.0.5.1+2-jvmci-25.6-b29",
+    "java.vendor.version": "GraalVM CE 25.6.5.1+2.1",
+    "java.vm.name": "OpenJDK 64-Bit Server VM",
+    "java.vm.version": "25.0.5.1+2-jvmci-25.6-b29",
+    "version_output": "openjdk version \"25.0.5.1\" 2026-11-17\nOpenJDK Runtime Environment GraalVM CE 25.6.5.1+2.1 (build 25.0.5.1+2-jvmci-25.6-b29)\nOpenJDK 64-Bit Server VM GraalVM CE 25.6.5.1+2.1 (build 25.0.5.1+2-jvmci-25.6-b29, mixed mode, sharing)"
+  },
+  "language": "python",
+  "mode": "cold-compilation",
+  "peer_runtime": {
+    "dependency_classpath_sha256": "e1a9bf6fedbf7ea500eb72c0dd3599e1cac652b3cfc1dafa8a27d0b0a8dacb15",
+    "graalvm_version": "25.6.5.1",
+    "implementation_version": "25.6.5.1",
+    "protos_graalvm_version": "25.6.5.1"
+  },
+  "product_after": {
+    "clean": true,
+    "core_root": "/workspaces/protos/protos/lib/core",
+    "core_sha256": "0d63deb2d5b7b7f13178aec0cd6194a75cb1cd0ab375066a63bcf0a43938c299",
+    "directory": "/workspaces/protos",
+    "graalvm_version": "25.6.5.1",
+    "maven_compiler_release": "25",
+    "pom_sha256": "104eb79263a8f21d4b6a7418f53014d300de8eae3b3fbbc5bd9fc3e0a90c50ca",
+    "porcelain": "",
+    "revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+    "source_state_sha256": "ed6870fcacc5ad44eff3b6a4569ab71b383163ecaaecc56507edb35d2f04224e",
+    "version": "0.4.287-SNAPSHOT"
+  },
+  "product_before": {
+    "clean": true,
+    "core_root": "/workspaces/protos/protos/lib/core",
+    "core_sha256": "0d63deb2d5b7b7f13178aec0cd6194a75cb1cd0ab375066a63bcf0a43938c299",
+    "directory": "/workspaces/protos",
+    "graalvm_version": "25.6.5.1",
+    "maven_compiler_release": "25",
+    "pom_sha256": "104eb79263a8f21d4b6a7418f53014d300de8eae3b3fbbc5bd9fc3e0a90c50ca",
+    "porcelain": "",
+    "revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+    "source_state_sha256": "ed6870fcacc5ad44eff3b6a4569ab71b383163ecaaecc56507edb35d2f04224e",
+    "version": "0.4.287-SNAPSHOT"
+  },
+  "protos_revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+  "requested_root": "all",
+  "requested_tier": 2,
+  "retain_recompiled_tiers": false,
+  "root_inventory": {
+    "interpreted_roots_coverage": "NOT_ESTABLISHED",
+    "requested_tier": 2,
+    "roots": [
+      {
+        "compilation_ids": [
+          4600,
+          4642,
+          4678,
+          4704,
+          4735
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<builtin function BuiltinFunctions.__build_class__ at 52cd9275>",
+        "normalized_label": "<builtin function BuiltinFunctions.__build_class__ at *>",
+        "observed_tiers": [
+          1
+        ],
+        "reason": "REQUESTED_TIER_NOT_OBSERVED",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:3"
+      },
+      {
+        "compilation_ids": [
+          4460
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<builtin function ObjectBuiltins.__setattr__ at 6345101a>",
+        "normalized_label": "<builtin function ObjectBuiltins.__setattr__ at *>",
+        "observed_tiers": [
+          1
+        ],
+        "reason": "REQUESTED_TIER_NOT_OBSERVED",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:82"
+      },
+      {
+        "compilation_ids": [
+          4029,
+          4048
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<builtin function StringBuiltins.rpartition at 2d219584>",
+        "normalized_label": "<builtin function StringBuiltins.rpartition at *>",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": null,
+        "requested_tier": 2,
+        "status": "AVAILABLE",
+        "target": "1:86"
+      },
+      {
+        "compilation_ids": [
+          4115,
+          4170,
+          4501,
+          4514
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<bytecode ModuleSpec.parent at 4f29a3bc>",
+        "normalized_label": "<bytecode ModuleSpec.parent at *>",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": "TIER_COMPILATION_AMBIGUOUS",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:85"
+      },
+      {
+        "compilation_ids": [
+          5069,
+          5104,
+          5115
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<bytecode run at 51f77c85>",
+        "normalized_label": "<bytecode run at *>",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": null,
+        "requested_tier": 2,
+        "status": "AVAILABLE",
+        "target": "1:231"
+      },
+      {
+        "compilation_ids": [
+          4996,
+          5027,
+          5035
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<bytecode run.<locals>.rounds at 48988e1f>",
+        "normalized_label": "<bytecode run.<locals>.rounds at *>",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": null,
+        "requested_tier": 2,
+        "status": "AVAILABLE",
+        "target": "1:232"
+      },
+      {
+        "compilation_ids": [
+          5149
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "org.graalvm.polyglot.Value<PFunction>.execute",
+        "normalized_label": "org.graalvm.polyglot.Value<PFunction>.execute",
+        "observed_tiers": [
+          1
+        ],
+        "reason": "REQUESTED_TIER_NOT_OBSERVED",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:230"
+      }
+    ],
+    "scope": "observed-compiled-call-targets-only"
+  },
+  "runs": [
+    {
+      "budget": 100,
+      "calls": 101,
+      "compilation_count": 19,
+      "dump_inventory": [
+        {
+          "bytes": 928375,
+          "name": "TruffleHotSpotCompilation-4029[<builtin_function_StringBuiltins.rpartition_at_2d219584>].bgv",
+          "sha256": "b57a23bb121c7e4e62be0019ed2ab7a1662d65e65eb23db74540e6f7512521f8"
+        },
+        {
+          "bytes": 380039,
+          "name": "TruffleHotSpotCompilation-4048[<builtin_function_StringBuiltins.rpartition_at_2d219584>].bgv",
+          "sha256": "a5187e02ef605390a2165eb66562530405c6909c14c667e3f30101d8fe687003"
+        },
+        {
+          "bytes": 746996,
+          "name": "TruffleHotSpotCompilation-4115[<bytecode_ModuleSpec.parent_at_4f29a3bc>].bgv",
+          "sha256": "925d9401e2848dea4bf32979d52eb9d4040d3c109ea4f438b4b935cceeec3ef3"
+        },
+        {
+          "bytes": 328284,
+          "name": "TruffleHotSpotCompilation-4170[<bytecode_ModuleSpec.parent_at_4f29a3bc>].bgv",
+          "sha256": "18c72f3f6c903fe90b4eb2d034eff3ebe5fdd813bf3c7974f1975ba8f4f899d5"
+        },
+        {
+          "bytes": 1389249,
+          "name": "TruffleHotSpotCompilation-4460[<builtin_function_ObjectBuiltins.__setattr___at_6345101a>].bgv",
+          "sha256": "83cfa2c506efb6d863f1bdce458e8042c06e4018fc2feb71bc390508ba340ade"
+        },
+        {
+          "bytes": 365544,
+          "name": "TruffleHotSpotCompilation-4501[<bytecode_ModuleSpec.parent_at_4f29a3bc>].bgv",
+          "sha256": "2f1a8125467603d4ab091f01448bb6335483684c436b6393d9d578b067c53c12"
+        },
+        {
+          "bytes": 332091,
+          "name": "TruffleHotSpotCompilation-4514[<bytecode_ModuleSpec.parent_at_4f29a3bc>].bgv",
+          "sha256": "e674d9864ec005f9ba314a23f2ea116fad2775893a11c58307affcd1aa096549"
+        },
+        {
+          "bytes": 7541317,
+          "name": "TruffleHotSpotCompilation-4600[<builtin_function_BuiltinFunctions.__build_class___at_52cd9275>].bgv",
+          "sha256": "0d8a16a99b8b1d1b3dd742e06bada559f432999ccf9a9e05b202645fbe844499"
+        },
+        {
+          "bytes": 5501701,
+          "name": "TruffleHotSpotCompilation-4642[<builtin_function_BuiltinFunctions.__build_class___at_52cd9275>].bgv",
+          "sha256": "40adae21a1bb6ab5036b07166e851c1e71c4a55036a3afc9d7cc251e43e3c02f"
+        },
+        {
+          "bytes": 5513385,
+          "name": "TruffleHotSpotCompilation-4678[<builtin_function_BuiltinFunctions.__build_class___at_52cd9275>].bgv",
+          "sha256": "736a9e5a49bb223f6489878371d68f23e590674cb3de28e9dc4bee97c19a9b9f"
+        },
+        {
+          "bytes": 5432667,
+          "name": "TruffleHotSpotCompilation-4704[<builtin_function_BuiltinFunctions.__build_class___at_52cd9275>].bgv",
+          "sha256": "4b82328762bdd79220a7efa2712dd3737edad6c2b0e39d3392d951cfd39979ce"
+        },
+        {
+          "bytes": 5436403,
+          "name": "TruffleHotSpotCompilation-4735[<builtin_function_BuiltinFunctions.__build_class___at_52cd9275>].bgv",
+          "sha256": "69c8071833d22d85ef384d35043fe4bd0e62ca4c80d56dc1a886d31353d698d9"
+        },
+        {
+          "bytes": 1019870,
+          "name": "TruffleHotSpotCompilation-4996[<bytecode_run.<locals>.rounds_at_48988e1f>].bgv",
+          "sha256": "0414d92d511be2ef0fd841faf2959395025f1cf88889c6c67090d57c9ad18c68"
+        },
+        {
+          "bytes": 634655,
+          "name": "TruffleHotSpotCompilation-5027[<bytecode_run.<locals>.rounds_at_48988e1f>].bgv",
+          "sha256": "03d46ca0997529574f70efe308aa4159938ade7177f72366ee861371c8d50d50"
+        },
+        {
+          "bytes": 580306,
+          "name": "TruffleHotSpotCompilation-5035[<bytecode_run.<locals>.rounds_at_48988e1f>].bgv",
+          "sha256": "3a1bd8367703c3f4fea0dc7b9aed553416f63d924040a8efdf1dd27b06224636"
+        },
+        {
+          "bytes": 174338,
+          "name": "TruffleHotSpotCompilation-5069[<bytecode_run_at_51f77c85>].bgv",
+          "sha256": "95fadca2610ebf87f38d306b57f1bfa1166cf6fde3a8f0afead8eaa47b1c60c0"
+        },
+        {
+          "bytes": 845852,
+          "name": "TruffleHotSpotCompilation-5104[<bytecode_run_at_51f77c85>].bgv",
+          "sha256": "1fa28d090ef7ec5fca7bc12ec1231f233b6d91fc396e025d54fd6d0618b44a89"
+        },
+        {
+          "bytes": 1239181,
+          "name": "TruffleHotSpotCompilation-5115[<bytecode_run_at_51f77c85>].bgv",
+          "sha256": "7f489c979a8a6a6cd092570a3d6319bca85519a822be56017c388205100f0835"
+        },
+        {
+          "bytes": 767839,
+          "name": "TruffleHotSpotCompilation-5149[org.graalvm.polyglot.Value<PFunction>.execute].bgv",
+          "sha256": "f50579f6cd93116cf0946ca8dc920b0f32e7ed85afecf2ad7b9d2c75b4b64446"
+        }
+      ],
+      "exit_code": 0,
+      "failure_count": 0,
+      "invalidation_count": 9,
+      "resolution": {
+        "units": [
+          {
+            "ast_nodes": 10,
+            "attribution": [
+              {
+                "location": "null:-1:-1--1",
+                "name": "TruffleStringFactory$LastIndexOfStringNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 110,
+                  "cycles": 111,
+                  "ifs": 9,
+                  "invokes": 0,
+                  "loops": 1,
+                  "size": 126
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "StringBuiltinsFactory$RPartitionNodeFactory$RPartitionNodeGen",
+                "self": {
+                  "allocs": 1,
+                  "count": 16,
+                  "cycles": 8,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 14
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TruffleStringFactory$CodePointLengthNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 12,
+                  "cycles": 13,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 15
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TStringOpsNodesFactory$RawLastIndexOfStringNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 4,
+                  "cycles": 7,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 7
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TStringInternalNodesFactory$GetCodePointLengthWithMaterializationNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 3,
+                  "cycles": 5,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 4
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TStringInternalNodesFactory$LastIndexOfStringNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 3,
+                  "cycles": 4,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 4
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ExecutionContext$CalleeContext",
+                "self": {
+                  "allocs": 0,
+                  "count": 1,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 0
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TStringOpsNodesFactory$RawLastIndexOfStringNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 1,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 1
+                }
+              }
+            ],
+            "bgv": [
+              "TruffleHotSpotCompilation-4048[<builtin_function_StringBuiltins.rpartition_at_2d219584>].bgv"
+            ],
+            "comp_id": 4048,
+            "compilation_time_ms": 92,
+            "cross_run_identity": "UNIQUE",
+            "edge": null,
+            "expansion_truffle_tier": {
+              "allocs": 2,
+              "count": 221,
+              "cycles": 246,
+              "ifs": 9,
+              "invokes": 0,
+              "loops": 1,
+              "size": 297
+            },
+            "graal_compilation_ms": 68,
+            "inlined": [],
+            "ir_after_truffle_tier": 221,
+            "ir_final": 887,
+            "label": "<builtin function StringBuiltins.rpartition at 2d219584>",
+            "machine_code_bytes": 3663,
+            "normalized_label": "<builtin function StringBuiltins.rpartition at *>",
+            "other_compilation_ids": [
+              4029
+            ],
+            "role": "selected",
+            "src": "n/a",
+            "superseded_comp_ids": [],
+            "target": "1:86",
+            "tier": 2,
+            "truffle_compilation_ms": 24,
+            "via": null
+          },
+          {
+            "ast_nodes": 4,
+            "attribution": [
+              {
+                "location": "python:16:1012-1774",
+                "name": "PBytecodeDSLRootNodeGen$CachedBytecodeNode",
+                "self": {
+                  "allocs": 10,
+                  "count": 111,
+                  "cycles": 108,
+                  "ifs": 3,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 207
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$CachedBytecodeNode",
+                "self": {
+                  "allocs": 0,
+                  "count": 78,
+                  "cycles": 114,
+                  "ifs": 3,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 122
+                }
+              },
+              {
+                "location": "python:16:1012-1774",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberAdd_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 21,
+                  "cycles": 44,
+                  "ifs": 1,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 88
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$BinarySubscript_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 14,
+                  "cycles": 31,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 28
+                }
+              },
+              {
+                "location": "python:16:1012-1774",
+                "name": "PBytecodeDSLRootNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 13,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 13
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$BinarySubscript_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 11,
+                  "cycles": 15,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 12
+                }
+              },
+              {
+                "location": "python:16:1012-1774",
+                "name": "PBytecodeDSLRootNodeGen$BinarySubscript_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 9,
+                  "cycles": 14,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 12
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberAdd_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 7,
+                  "cycles": 17,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 31
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberAnd_Node",
+                "self": {
+                  "allocs": 1,
+                  "count": 7,
+                  "cycles": 19,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 33
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "SequenceStorageNodesFactory$SetItemScalarNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 7,
+                  "cycles": 18,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 20
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "OptimizedDirectCallNode",
+                "self": {
+                  "allocs": 0,
+                  "count": 6,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 1
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberAdd_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 6,
+                  "cycles": 16,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 30
+                }
+              }
+            ],
+            "bgv": [
+              "TruffleHotSpotCompilation-5115[<bytecode_run_at_51f77c85>].bgv"
+            ],
+            "comp_id": 5115,
+            "compilation_time_ms": 200,
+            "cross_run_identity": "UNIQUE",
+            "edge": null,
+            "expansion_truffle_tier": {
+              "allocs": 22,
+              "count": 598,
+              "cycles": 949,
+              "ifs": 7,
+              "invokes": 0,
+              "loops": 2,
+              "size": 1238
+            },
+            "graal_compilation_ms": 102,
+            "inlined": [
+              "<bytecode run.<locals>.rounds at 48988e1f>"
+            ],
+            "ir_after_truffle_tier": 601,
+            "ir_final": 1982,
+            "label": "<bytecode run at 51f77c85>",
+            "machine_code_bytes": 9560,
+            "normalized_label": "<bytecode run at *>",
+            "other_compilation_ids": [
+              5069,
+              5104
+            ],
+            "role": "selected",
+            "src": "/workspaces/protos-benchmarks/cases/integer-mixing-closure/integer-mixing-closure.py:16 0x6888e647",
+            "superseded_comp_ids": [],
+            "target": "1:231",
+            "tier": 2,
+            "truffle_compilation_ms": 98,
+            "via": null
+          },
+          {
+            "ast_nodes": 4,
+            "attribution": [
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$CachedBytecodeNode",
+                "self": {
+                  "allocs": 0,
+                  "count": 109,
+                  "cycles": 158,
+                  "ifs": 3,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 151
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "SequenceStorageNodesFactory$SetItemScalarNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 17,
+                  "cycles": 52,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 67
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$BinarySubscript_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 13,
+                  "cycles": 25,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 24
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$BinarySubscript_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 13,
+                  "cycles": 25,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 22
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberAdd_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 8,
+                  "cycles": 19,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 33
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "PyObjectSetItemNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 8,
+                  "cycles": 15,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 16
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberAdd_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 7,
+                  "cycles": 18,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 32
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberAnd_Node",
+                "self": {
+                  "allocs": 1,
+                  "count": 7,
+                  "cycles": 21,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 35
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberXor_Node",
+                "self": {
+                  "allocs": 1,
+                  "count": 7,
+                  "cycles": 21,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 35
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberAnd_Node",
+                "self": {
+                  "allocs": 1,
+                  "count": 6,
+                  "cycles": 21,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 35
+                }
+              },
+              {
+                "location": "python:24:1190-1667",
+                "name": "PBytecodeDSLRootNodeGen$PyNumberAnd_Node",
+                "self": {
+                  "allocs": 1,
+                  "count": 6,
+                  "cycles": 21,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 35
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "SequenceStorageNodesFactory$GetItemScalarNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 6,
+                  "cycles": 28,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 27
+                }
+              }
+            ],
+            "bgv": [
+              "TruffleHotSpotCompilation-5035[<bytecode_run.<locals>.rounds_at_48988e1f>].bgv"
+            ],
+            "comp_id": 5035,
+            "compilation_time_ms": 99,
+            "cross_run_identity": "UNIQUE",
+            "edge": null,
+            "expansion_truffle_tier": {
+              "allocs": 4,
+              "count": 357,
+              "cycles": 551,
+              "ifs": 3,
+              "invokes": 0,
+              "loops": 1,
+              "size": 752
+            },
+            "graal_compilation_ms": 49,
+            "inlined": [],
+            "ir_after_truffle_tier": 361,
+            "ir_final": 880,
+            "label": "<bytecode run.<locals>.rounds at 48988e1f>",
+            "machine_code_bytes": 5720,
+            "normalized_label": "<bytecode run.<locals>.rounds at *>",
+            "other_compilation_ids": [
+              4996,
+              5027
+            ],
+            "role": "selected",
+            "src": "/workspaces/protos-benchmarks/cases/integer-mixing-closure/integer-mixing-closure.py:24 0x6888e647",
+            "superseded_comp_ids": [],
+            "target": "1:232",
+            "tier": 2,
+            "truffle_compilation_ms": 50,
+            "via": null
+          }
+        ]
+      },
+      "result": "124195751",
+      "retained_bgv": [
+        "budget-100/bgv/TruffleHotSpotCompilation-4048[<builtin_function_StringBuiltins.rpartition_at_2d219584>].bgv.gz",
+        "budget-100/bgv/TruffleHotSpotCompilation-5115[<bytecode_run_at_51f77c85>].bgv.gz",
+        "budget-100/bgv/TruffleHotSpotCompilation-5035[<bytecode_run.<locals>.rounds_at_48988e1f>].bgv.gz"
+      ],
+      "trace_log": "budget-100/trace.log.gz",
+      "trace_log_sha256": "3e82155ce2d4c8d885e9e99fe7d7401e0538a319a11874d8c5a3887fada0cddb"
+    }
+  ],
+  "schema_version": 1,
+  "selected_compilations": [
+    {
+      "bgv": "TruffleHotSpotCompilation-4048[<builtin_function_StringBuiltins.rpartition_at_2d219584>].bgv",
+      "comp_id": 4048,
+      "ir_final": 887,
+      "ir_initial": 221,
+      "machine_code_bytes": 3663,
+      "normalized_root": "<builtin function StringBuiltins.rpartition at *>",
+      "root": "<builtin function StringBuiltins.rpartition at 2d219584>",
+      "tier": 2
+    },
+    {
+      "bgv": "TruffleHotSpotCompilation-5115[<bytecode_run_at_51f77c85>].bgv",
+      "comp_id": 5115,
+      "ir_final": 1982,
+      "ir_initial": 601,
+      "machine_code_bytes": 9560,
+      "normalized_root": "<bytecode run at *>",
+      "root": "<bytecode run at 51f77c85>",
+      "tier": 2
+    },
+    {
+      "bgv": "TruffleHotSpotCompilation-5035[<bytecode_run.<locals>.rounds_at_48988e1f>].bgv",
+      "comp_id": 5035,
+      "ir_final": 880,
+      "ir_initial": 361,
+      "machine_code_bytes": 5720,
+      "normalized_root": "<bytecode run.<locals>.rounds at *>",
+      "root": "<bytecode run.<locals>.rounds at 48988e1f>",
+      "tier": 2
+    }
+  ],
+  "selected_phase": "After TruffleTier",
+  "surface": "executable-value",
+  "timing_evidence": "NONE",
+  "timing_explanation": "Compilation instrumentation changes execution cost; sample timings are not benchmark measurements.",
+  "unavailable_roots": [
+    {
+      "compilation_ids": [
+        4600,
+        4642,
+        4678,
+        4704,
+        4735
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "<builtin function BuiltinFunctions.__build_class__ at 52cd9275>",
+      "normalized_label": "<builtin function BuiltinFunctions.__build_class__ at *>",
+      "observed_tiers": [
+        1
+      ],
+      "reason": "REQUESTED_TIER_NOT_OBSERVED",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:3"
+    },
+    {
+      "compilation_ids": [
+        4460
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "<builtin function ObjectBuiltins.__setattr__ at 6345101a>",
+      "normalized_label": "<builtin function ObjectBuiltins.__setattr__ at *>",
+      "observed_tiers": [
+        1
+      ],
+      "reason": "REQUESTED_TIER_NOT_OBSERVED",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:82"
+    },
+    {
+      "compilation_ids": [
+        4115,
+        4170,
+        4501,
+        4514
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "<bytecode ModuleSpec.parent at 4f29a3bc>",
+      "normalized_label": "<bytecode ModuleSpec.parent at *>",
+      "observed_tiers": [
+        1,
+        2
+      ],
+      "reason": "TIER_COMPILATION_AMBIGUOUS",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:85"
+    },
+    {
+      "compilation_ids": [
+        5149
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "org.graalvm.polyglot.Value<PFunction>.execute",
+      "normalized_label": "org.graalvm.polyglot.Value<PFunction>.execute",
+      "observed_tiers": [
+        1
+      ],
+      "reason": "REQUESTED_TIER_NOT_OBSERVED",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:230"
+    }
+  ],
+  "workload": "integer-mixing-closure"
+}

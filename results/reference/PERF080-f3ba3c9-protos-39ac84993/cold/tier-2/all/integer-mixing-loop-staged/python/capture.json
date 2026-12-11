@@ -1,0 +1,832 @@
+{
+  "adapter_source_sha256": "25424f56219054532a677d5774519bb5b904d665d76bbdae7c879c6d71e6e41f",
+  "capture_finished": "2026-12-11T13:18:33.769388+00:00",
+  "capture_key": {
+    "budgets": [
+      16000
+    ],
+    "capture_mode": "cold-single-compilation-v1",
+    "expected_result": "124195751",
+    "extra_jvm_options": [],
+    "final_tier": 2,
+    "first_tier_threshold": 100,
+    "graph_jvm_options": [
+      "-Dpolyglot.engine.AllowExperimentalOptions=true",
+      "-Dpolyglot.engine.TraceCompilation=true",
+      "-Dpolyglot.engine.BackgroundCompilation=false",
+      "-Dpolyglot.compiler.TraceNodeExpansion=truffleTier",
+      "-Dpolyglot.compiler.TraceInlining=true",
+      "-Djdk.graal.Dump=Truffle:1"
+    ],
+    "invocations": 100,
+    "java_runtime_version": "25.0.5.1+2-jvmci-25.6-b29",
+    "language": "python",
+    "last_tier_threshold": 1000,
+    "requested_peer_version": null,
+    "requested_root": "all",
+    "requested_tier": 2,
+    "retain_recompiled_tiers": true,
+    "runtime": {
+      "graalvm_version": "25.6.5.1",
+      "peer_dependencies_sha256": "8f8b941a3aff02991245f8cd4360a3f509445d1e6c36b5c0ddb0ecd7f9dfae9b"
+    },
+    "selected_phase": "After TruffleTier",
+    "stage": "smoke",
+    "surface": "executable-value",
+    "warmup_calls": 0,
+    "workload": "integer-mixing-loop-staged"
+  },
+  "capture_started": "2026-12-11T13:18:12.002933+00:00",
+  "capture_valid": true,
+  "compiled_driver_cache": {
+    "classes_sha256": "70b730c94df0571071bca53dc9e1b53f194f0c94a41c6a4f3dd841e2b7f5038d",
+    "identity": {
+      "dependency_classpath_sha256": "e1a9bf6fedbf7ea500eb72c0dd3599e1cac652b3cfc1dafa8a27d0b0a8dacb15",
+      "java_home": "/usr/lib64/graalvm/graalvm-community-java25i6",
+      "java_runtime_version": "25.0.5.1+2-jvmci-25.6-b29",
+      "peer_graalvm_version": "25.6.5.1",
+      "surface": "executable-value"
+    },
+    "identity_sha256": "b9ec44f0959ab772db2e7cf7263bfc4b048bb75f0a46b7253ac2cecd8134091b",
+    "is_evidence": false,
+    "path": "/workspaces/protos-benchmarks/.work/embedded/peer-25.6.5.1/executable-value/25424f56219054532a677d5774519bb5b904d665d76bbdae7c879c6d71e6e41f",
+    "status": "reused"
+  },
+  "correctness": {
+    "actual": "124195751",
+    "exit_code": 0,
+    "result": "PASS"
+  },
+  "correctness_uses_separate_jvm": true,
+  "diagnostic_recompiled_tiers": [
+    {
+      "compilations": [
+        {
+          "bgv": "TruffleHotSpotCompilation-4238[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv",
+          "bgv_bytes": 328298,
+          "bgv_sha256": "6e95a9cddd6e49bbefdc6f375c7e9b954f78c50931278f0c3e9e6f55ff0a3bd0",
+          "comp_id": 4238,
+          "ir_after_truffle_tier": 189,
+          "ir_final": 264,
+          "machine_code_bytes": 918,
+          "ordinal": 1,
+          "tier": 2,
+          "trace_sequence": 25
+        },
+        {
+          "bgv": "TruffleHotSpotCompilation-4585[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv",
+          "bgv_bytes": 332105,
+          "bgv_sha256": "51e6cf8e6a98708cd7e2dfd51087fc33925bcf771e1e9e5a687450e67ebee439",
+          "comp_id": 4585,
+          "ir_after_truffle_tier": 191,
+          "ir_final": 273,
+          "machine_code_bytes": 963,
+          "ordinal": 2,
+          "tier": 2,
+          "trace_sequence": 40
+        }
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "<bytecode ModuleSpec.parent at 16c8cccc>",
+      "last_observed_compilation_id": 4585,
+      "normalized_label": "<bytecode ModuleSpec.parent at *>",
+      "reason": "TIER_COMPILATION_AMBIGUOUS",
+      "requested_tier": 2,
+      "stability": "LAST_OBSERVED_NOT_STABILITY_PROOF",
+      "status": "DIAGNOSTIC_ONLY",
+      "target": "1:85"
+    },
+    {
+      "compilations": [
+        {
+          "bgv": "TruffleHotSpotCompilation-5233[<bytecode_run_at_1db6e180>].bgv",
+          "bgv_bytes": 119810,
+          "bgv_sha256": "20bdb5dd9a8996c13ed80e1e63999f62741f8d5299b31d98ddffafd51ab15583",
+          "comp_id": 5233,
+          "ir_after_truffle_tier": 48,
+          "ir_final": 46,
+          "machine_code_bytes": 176,
+          "ordinal": 1,
+          "tier": 2,
+          "trace_sequence": 89
+        },
+        {
+          "bgv": "TruffleHotSpotCompilation-5278[<bytecode_run_at_1db6e180>].bgv",
+          "bgv_bytes": 784302,
+          "bgv_sha256": "1c9ee0af12dfb18490a9f19805c48268a796e635aa8b51d068ae282593014024",
+          "comp_id": 5278,
+          "ir_after_truffle_tier": 418,
+          "ir_final": 2183,
+          "machine_code_bytes": 14683,
+          "ordinal": 2,
+          "tier": 2,
+          "trace_sequence": 99
+        }
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "<bytecode run at 1db6e180>",
+      "last_observed_compilation_id": 5278,
+      "normalized_label": "<bytecode run at *>",
+      "reason": "TIER_COMPILATION_AMBIGUOUS",
+      "requested_tier": 2,
+      "stability": "LAST_OBSERVED_NOT_STABILITY_PROOF",
+      "status": "DIAGNOSTIC_ONLY",
+      "target": "1:231"
+    }
+  ],
+  "expected_result": "124195751",
+  "fresh_jvm": true,
+  "graph_jvm_options": [
+    "-Dpolyglot.engine.AllowExperimentalOptions=true",
+    "-Dpolyglot.engine.TraceCompilation=true",
+    "-Dpolyglot.engine.BackgroundCompilation=false",
+    "-Dpolyglot.compiler.TraceNodeExpansion=truffleTier",
+    "-Dpolyglot.compiler.TraceInlining=true",
+    "-Djdk.graal.Dump=Truffle:1",
+    "-Dpolyglot.engine.MultiTier=true",
+    "-Dpolyglot.engine.DynamicCompilationThresholds=false",
+    "-Dpolyglot.engine.FirstTierMinInvokeThreshold=1",
+    "-Dpolyglot.engine.MinInvokeThreshold=1",
+    "-Dpolyglot.engine.OSR=false",
+    "-Dpolyglot.engine.FirstTierCompilationThreshold=100",
+    "-Dpolyglot.engine.LastTierCompilationThreshold=1000",
+    "-Djdk.graal.DumpPath=/workspaces/protos-benchmarks/results/local/perf080-integer-mixing-recompiled-tier2/.staging/cold-capture-u5agd6ts/raw/cold-jvm/dumps"
+  ],
+  "harness": {
+    "dirty": false,
+    "git_head": "f3ba3c973b1ad465e29b0a0830ac1b816236d6e1",
+    "porcelain": "",
+    "source_sha256": {
+      "benchmark.py": "3b62080af51778ab611e2f349b48f8e01fdbac646cfaa9ddae21f0c32af69e39",
+      "cases/catalog.json": "182775457708b101ff565dd4336c4c4a5eb217f9bf879e4a1ed0264ba99e3d6e",
+      "cases/integer-mixing-loop-staged/integer-mixing-loop-staged.py": "7824a59d4856fcb301233e329673fdead52447bcca4d196538a2846fa3251b40",
+      "harness/bytecode_size_runtime.py": "6d4699a467267279f121ebadec175dc5ebe0520a0c7cdfcd36c675f28d1a84f7",
+      "harness/compiler_trace.py": "b7ec3d7d40c31de7214dd73b9e24159e678c0d93a42a489d8ba58bc15892853f",
+      "harness/graph_evidence.py": "131f204b8bcce4f2c1036668aed7bec118cdbaeb284b5ca403365082b1e73b7f",
+      "harness/igv_analyzer.sh": "3717bbda909afd3d61b9bd308efb66174bc63ec81fbd9de006a039b69e0a0d23",
+      "harness/instruments/BytecodeSizeInstrument.java": "dd94f8f5a1db8093464ce3af94f34fc9a97ab0d43da5ecf95d524de8ff3f6e4b",
+      "harness/measure/engine/com/guillermomolina/protos/benchmarks/measure/MeasurementEngine.java": "01dddf5c63a5ddd1ef226774b296be4a149957cfaac2e4b94425a55e165e2301",
+      "harness/measure/surfaces/peer/PeerExecutableSurface.java": "59b11007925da6594fccc235c92ed66a94e7a8e10e08f89f7271fc40179f6dab",
+      "harness/measure/surfaces/shared/PolyglotResultInvocation.java": "7b9163ad45a755ae14f09ae82291788172f990b7ecc99f2489c1050e417f4b0c",
+      "harness/measure_graphs.py": "3a2fdf90632cdaf395780e696c711600c35d5d813504f605ad9bd86d80c49669",
+      "harness/measure_protos.py": "fbd9bd1bcc83b7086068dc37b471b7635089c0f121b0ac6b6c4f5dbad32d666d",
+      "harness/measurement_support.py": "972fa0156bea0734ba94dd2fe8044262242209eb5746dcdf21291eb5d342ece8",
+      "harness/policy/cases.json": "44ab2bc57b5ee521a1c793ea2d0ad96b71401d098c89d4da1168904c340f26b6",
+      "harness/policy/graphs.json": "509ad4b095f36ed4aaa84a741a277479632133320212c6e03175a0dde7579477",
+      "harness/pom.xml": "01eeb8fe97261ff794d07c5b52c5e064b7b5f5a7a8cb55af909ebfa3f502cda4",
+      "harness/workload_catalog.py": "7b2aa048152c60bea0288a76957823c664ff01774c3f9723b6667522a4e1de7a"
+    }
+  },
+  "harness_after_source_sha256": {
+    "benchmark.py": "3b62080af51778ab611e2f349b48f8e01fdbac646cfaa9ddae21f0c32af69e39",
+    "cases/catalog.json": "182775457708b101ff565dd4336c4c4a5eb217f9bf879e4a1ed0264ba99e3d6e",
+    "cases/integer-mixing-loop-staged/integer-mixing-loop-staged.py": "7824a59d4856fcb301233e329673fdead52447bcca4d196538a2846fa3251b40",
+    "harness/bytecode_size_runtime.py": "6d4699a467267279f121ebadec175dc5ebe0520a0c7cdfcd36c675f28d1a84f7",
+    "harness/compiler_trace.py": "b7ec3d7d40c31de7214dd73b9e24159e678c0d93a42a489d8ba58bc15892853f",
+    "harness/graph_evidence.py": "131f204b8bcce4f2c1036668aed7bec118cdbaeb284b5ca403365082b1e73b7f",
+    "harness/igv_analyzer.sh": "3717bbda909afd3d61b9bd308efb66174bc63ec81fbd9de006a039b69e0a0d23",
+    "harness/instruments/BytecodeSizeInstrument.java": "dd94f8f5a1db8093464ce3af94f34fc9a97ab0d43da5ecf95d524de8ff3f6e4b",
+    "harness/measure/engine/com/guillermomolina/protos/benchmarks/measure/MeasurementEngine.java": "01dddf5c63a5ddd1ef226774b296be4a149957cfaac2e4b94425a55e165e2301",
+    "harness/measure/surfaces/peer/PeerExecutableSurface.java": "59b11007925da6594fccc235c92ed66a94e7a8e10e08f89f7271fc40179f6dab",
+    "harness/measure/surfaces/shared/PolyglotResultInvocation.java": "7b9163ad45a755ae14f09ae82291788172f990b7ecc99f2489c1050e417f4b0c",
+    "harness/measure_graphs.py": "3a2fdf90632cdaf395780e696c711600c35d5d813504f605ad9bd86d80c49669",
+    "harness/measure_protos.py": "fbd9bd1bcc83b7086068dc37b471b7635089c0f121b0ac6b6c4f5dbad32d666d",
+    "harness/measurement_support.py": "972fa0156bea0734ba94dd2fe8044262242209eb5746dcdf21291eb5d342ece8",
+    "harness/policy/cases.json": "44ab2bc57b5ee521a1c793ea2d0ad96b71401d098c89d4da1168904c340f26b6",
+    "harness/policy/graphs.json": "509ad4b095f36ed4aaa84a741a277479632133320212c6e03175a0dde7579477",
+    "harness/pom.xml": "01eeb8fe97261ff794d07c5b52c5e064b7b5f5a7a8cb55af909ebfa3f502cda4",
+    "harness/workload_catalog.py": "7b2aa048152c60bea0288a76957823c664ff01774c3f9723b6667522a4e1de7a"
+  },
+  "host": {
+    "affinity_policy": "taskset -c <cpu>",
+    "architecture": "x86_64",
+    "container": true,
+    "cpu": 0,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8362 CPU @ 2.80GHz",
+    "cpu_siblings": [
+      0
+    ],
+    "hostname": "e8a792dd90ca",
+    "kernel": "7.3.7-arch1-1",
+    "os": "Linux",
+    "process_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "invocation_sequence": {
+    "cold_calls": 1,
+    "post_warmup_calls": 100,
+    "process": "fresh-jvm",
+    "setup": "before-cold-call",
+    "total_measured_invocations": 101,
+    "warmup_calls": 0
+  },
+  "java": {
+    "java.home": "/usr/lib64/graalvm/graalvm-community-java25i6",
+    "java.runtime.version": "25.0.5.1+2-jvmci-25.6-b29",
+    "java.vendor.version": "GraalVM CE 25.6.5.1+2.1",
+    "java.vm.name": "OpenJDK 64-Bit Server VM",
+    "java.vm.version": "25.0.5.1+2-jvmci-25.6-b29",
+    "version_output": "openjdk version \"25.0.5.1\" 2026-11-17\nOpenJDK Runtime Environment GraalVM CE 25.6.5.1+2.1 (build 25.0.5.1+2-jvmci-25.6-b29)\nOpenJDK 64-Bit Server VM GraalVM CE 25.6.5.1+2.1 (build 25.0.5.1+2-jvmci-25.6-b29, mixed mode, sharing)"
+  },
+  "language": "python",
+  "mode": "cold-compilation",
+  "peer_runtime": {
+    "dependency_classpath_sha256": "e1a9bf6fedbf7ea500eb72c0dd3599e1cac652b3cfc1dafa8a27d0b0a8dacb15",
+    "graalvm_version": "25.6.5.1",
+    "implementation_version": "25.6.5.1",
+    "protos_graalvm_version": "25.6.5.1"
+  },
+  "product_after": {
+    "clean": true,
+    "core_root": "/workspaces/protos/protos/lib/core",
+    "core_sha256": "0d63deb2d5b7b7f13178aec0cd6194a75cb1cd0ab375066a63bcf0a43938c299",
+    "directory": "/workspaces/protos",
+    "graalvm_version": "25.6.5.1",
+    "maven_compiler_release": "25",
+    "pom_sha256": "104eb79263a8f21d4b6a7418f53014d300de8eae3b3fbbc5bd9fc3e0a90c50ca",
+    "porcelain": "",
+    "revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+    "source_state_sha256": "ed6870fcacc5ad44eff3b6a4569ab71b383163ecaaecc56507edb35d2f04224e",
+    "version": "0.4.287-SNAPSHOT"
+  },
+  "product_before": {
+    "clean": true,
+    "core_root": "/workspaces/protos/protos/lib/core",
+    "core_sha256": "0d63deb2d5b7b7f13178aec0cd6194a75cb1cd0ab375066a63bcf0a43938c299",
+    "directory": "/workspaces/protos",
+    "graalvm_version": "25.6.5.1",
+    "maven_compiler_release": "25",
+    "pom_sha256": "104eb79263a8f21d4b6a7418f53014d300de8eae3b3fbbc5bd9fc3e0a90c50ca",
+    "porcelain": "",
+    "revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+    "source_state_sha256": "ed6870fcacc5ad44eff3b6a4569ab71b383163ecaaecc56507edb35d2f04224e",
+    "version": "0.4.287-SNAPSHOT"
+  },
+  "protos_revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+  "requested_root": "all",
+  "requested_tier": 2,
+  "retain_recompiled_tiers": true,
+  "root_inventory": {
+    "interpreted_roots_coverage": "NOT_ESTABLISHED",
+    "requested_tier": 2,
+    "roots": [
+      {
+        "compilation_ids": [
+          4678,
+          4716,
+          4762,
+          4786,
+          4810
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<builtin function BuiltinFunctions.__build_class__ at 78b4d822>",
+        "normalized_label": "<builtin function BuiltinFunctions.__build_class__ at *>",
+        "observed_tiers": [
+          1
+        ],
+        "reason": "REQUESTED_TIER_NOT_OBSERVED",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:3"
+      },
+      {
+        "compilation_ids": [
+          4541
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<builtin function ObjectBuiltins.__setattr__ at 1f84be55>",
+        "normalized_label": "<builtin function ObjectBuiltins.__setattr__ at *>",
+        "observed_tiers": [
+          1
+        ],
+        "reason": "REQUESTED_TIER_NOT_OBSERVED",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:82"
+      },
+      {
+        "compilation_ids": [
+          4085,
+          4108
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<builtin function StringBuiltins.rpartition at 64d562f5>",
+        "normalized_label": "<builtin function StringBuiltins.rpartition at *>",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": null,
+        "requested_tier": 2,
+        "status": "AVAILABLE",
+        "target": "1:86"
+      },
+      {
+        "compilation_ids": [
+          4174,
+          4238,
+          4577,
+          4585
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<bytecode ModuleSpec.parent at 16c8cccc>",
+        "normalized_label": "<bytecode ModuleSpec.parent at *>",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": "TIER_COMPILATION_AMBIGUOUS",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:85"
+      },
+      {
+        "compilation_ids": [
+          5225,
+          5233,
+          5255,
+          5278
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "<bytecode run at 1db6e180>",
+        "normalized_label": "<bytecode run at *>",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": "TIER_COMPILATION_AMBIGUOUS",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:231"
+      },
+      {
+        "compilation_ids": [
+          5320
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "org.graalvm.polyglot.Value<PFunction>.execute",
+        "normalized_label": "org.graalvm.polyglot.Value<PFunction>.execute",
+        "observed_tiers": [
+          1
+        ],
+        "reason": "REQUESTED_TIER_NOT_OBSERVED",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:230"
+      }
+    ],
+    "scope": "observed-compiled-call-targets-only"
+  },
+  "runs": [
+    {
+      "budget": 100,
+      "calls": 101,
+      "compilation_count": 17,
+      "diagnostic_recompiled_tiers": [
+        {
+          "compilations": [
+            {
+              "bgv": "TruffleHotSpotCompilation-4238[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv",
+              "bgv_bytes": 328298,
+              "bgv_sha256": "6e95a9cddd6e49bbefdc6f375c7e9b954f78c50931278f0c3e9e6f55ff0a3bd0",
+              "comp_id": 4238,
+              "ir_after_truffle_tier": 189,
+              "ir_final": 264,
+              "machine_code_bytes": 918,
+              "ordinal": 1,
+              "tier": 2,
+              "trace_sequence": 25
+            },
+            {
+              "bgv": "TruffleHotSpotCompilation-4585[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv",
+              "bgv_bytes": 332105,
+              "bgv_sha256": "51e6cf8e6a98708cd7e2dfd51087fc33925bcf771e1e9e5a687450e67ebee439",
+              "comp_id": 4585,
+              "ir_after_truffle_tier": 191,
+              "ir_final": 273,
+              "machine_code_bytes": 963,
+              "ordinal": 2,
+              "tier": 2,
+              "trace_sequence": 40
+            }
+          ],
+          "cross_run_identity": "UNIQUE",
+          "label": "<bytecode ModuleSpec.parent at 16c8cccc>",
+          "last_observed_compilation_id": 4585,
+          "normalized_label": "<bytecode ModuleSpec.parent at *>",
+          "reason": "TIER_COMPILATION_AMBIGUOUS",
+          "requested_tier": 2,
+          "stability": "LAST_OBSERVED_NOT_STABILITY_PROOF",
+          "status": "DIAGNOSTIC_ONLY",
+          "target": "1:85"
+        },
+        {
+          "compilations": [
+            {
+              "bgv": "TruffleHotSpotCompilation-5233[<bytecode_run_at_1db6e180>].bgv",
+              "bgv_bytes": 119810,
+              "bgv_sha256": "20bdb5dd9a8996c13ed80e1e63999f62741f8d5299b31d98ddffafd51ab15583",
+              "comp_id": 5233,
+              "ir_after_truffle_tier": 48,
+              "ir_final": 46,
+              "machine_code_bytes": 176,
+              "ordinal": 1,
+              "tier": 2,
+              "trace_sequence": 89
+            },
+            {
+              "bgv": "TruffleHotSpotCompilation-5278[<bytecode_run_at_1db6e180>].bgv",
+              "bgv_bytes": 784302,
+              "bgv_sha256": "1c9ee0af12dfb18490a9f19805c48268a796e635aa8b51d068ae282593014024",
+              "comp_id": 5278,
+              "ir_after_truffle_tier": 418,
+              "ir_final": 2183,
+              "machine_code_bytes": 14683,
+              "ordinal": 2,
+              "tier": 2,
+              "trace_sequence": 99
+            }
+          ],
+          "cross_run_identity": "UNIQUE",
+          "label": "<bytecode run at 1db6e180>",
+          "last_observed_compilation_id": 5278,
+          "normalized_label": "<bytecode run at *>",
+          "reason": "TIER_COMPILATION_AMBIGUOUS",
+          "requested_tier": 2,
+          "stability": "LAST_OBSERVED_NOT_STABILITY_PROOF",
+          "status": "DIAGNOSTIC_ONLY",
+          "target": "1:231"
+        }
+      ],
+      "dump_inventory": [
+        {
+          "bytes": 928389,
+          "name": "TruffleHotSpotCompilation-4085[<builtin_function_StringBuiltins.rpartition_at_64d562f5>].bgv",
+          "sha256": "6eccb595476d1c927dcd3bf5dc4595e9cb3f69a5ed438fa73a59b8db7d2fca23"
+        },
+        {
+          "bytes": 380047,
+          "name": "TruffleHotSpotCompilation-4108[<builtin_function_StringBuiltins.rpartition_at_64d562f5>].bgv",
+          "sha256": "d0f150371609d03ec8c74c3c101fa7b739bd0c532dfe274abfcaaa976bb49874"
+        },
+        {
+          "bytes": 747010,
+          "name": "TruffleHotSpotCompilation-4174[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv",
+          "sha256": "238608e2ce3ab85f0b440aa82dd7363b1c91210b453cf193c7546dbaae78b2fc"
+        },
+        {
+          "bytes": 328298,
+          "name": "TruffleHotSpotCompilation-4238[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv",
+          "sha256": "6e95a9cddd6e49bbefdc6f375c7e9b954f78c50931278f0c3e9e6f55ff0a3bd0"
+        },
+        {
+          "bytes": 1388140,
+          "name": "TruffleHotSpotCompilation-4541[<builtin_function_ObjectBuiltins.__setattr___at_1f84be55>].bgv",
+          "sha256": "7267be05650821f9e0e8c91dad15a80f47c5546d535d3edec08858cacd4a2a32"
+        },
+        {
+          "bytes": 365558,
+          "name": "TruffleHotSpotCompilation-4577[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv",
+          "sha256": "46feabe762c5bd5a0c20af22acbb7daa24e04b71cc5ac121bcd4b8a6ac2bf178"
+        },
+        {
+          "bytes": 332105,
+          "name": "TruffleHotSpotCompilation-4585[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv",
+          "sha256": "51e6cf8e6a98708cd7e2dfd51087fc33925bcf771e1e9e5a687450e67ebee439"
+        },
+        {
+          "bytes": 7537980,
+          "name": "TruffleHotSpotCompilation-4678[<builtin_function_BuiltinFunctions.__build_class___at_78b4d822>].bgv",
+          "sha256": "09d7880e52d440a8bbd47ad34ad066e70aa69f6745a72c85b0a7ca209fcda774"
+        },
+        {
+          "bytes": 5498363,
+          "name": "TruffleHotSpotCompilation-4716[<builtin_function_BuiltinFunctions.__build_class___at_78b4d822>].bgv",
+          "sha256": "8e3a00e927fea2cf3a4d26ea36726d5dea5189682e6550107c58c3669a0418ac"
+        },
+        {
+          "bytes": 5510041,
+          "name": "TruffleHotSpotCompilation-4762[<builtin_function_BuiltinFunctions.__build_class___at_78b4d822>].bgv",
+          "sha256": "998c1a118b15b123e4d4fcf387380d676223d7410bdaefb43dcc63c90f72be35"
+        },
+        {
+          "bytes": 5429323,
+          "name": "TruffleHotSpotCompilation-4786[<builtin_function_BuiltinFunctions.__build_class___at_78b4d822>].bgv",
+          "sha256": "d7361ecfded1668a97bd35c604e8a84663031c966cca2519c47a3f390c3a7807"
+        },
+        {
+          "bytes": 5433059,
+          "name": "TruffleHotSpotCompilation-4810[<builtin_function_BuiltinFunctions.__build_class___at_78b4d822>].bgv",
+          "sha256": "bf7e0f14e7332da8bf79fc29801196d5ba6eb4ffb6179b3f83b4e8491a454df3"
+        },
+        {
+          "bytes": 151574,
+          "name": "TruffleHotSpotCompilation-5225[<bytecode_run_at_1db6e180>].bgv",
+          "sha256": "fce5fbcb4e89ac6f74cebcda52cc2432e11ed194bb62c67cff1a53dbeaaf4440"
+        },
+        {
+          "bytes": 119810,
+          "name": "TruffleHotSpotCompilation-5233[<bytecode_run_at_1db6e180>].bgv",
+          "sha256": "20bdb5dd9a8996c13ed80e1e63999f62741f8d5299b31d98ddffafd51ab15583"
+        },
+        {
+          "bytes": 1151951,
+          "name": "TruffleHotSpotCompilation-5255[<bytecode_run_at_1db6e180>].bgv",
+          "sha256": "1bdd81f4b8443727b93c64030b912d57f72cd042f16190ce0f830d61f1fec6f2"
+        },
+        {
+          "bytes": 784302,
+          "name": "TruffleHotSpotCompilation-5278[<bytecode_run_at_1db6e180>].bgv",
+          "sha256": "1c9ee0af12dfb18490a9f19805c48268a796e635aa8b51d068ae282593014024"
+        },
+        {
+          "bytes": 774676,
+          "name": "TruffleHotSpotCompilation-5320[org.graalvm.polyglot.Value<PFunction>.execute].bgv",
+          "sha256": "bc6d5059cb2203a2b294705e5a0a3fadd066c37744560273f839766bca64c89f"
+        }
+      ],
+      "exit_code": 0,
+      "failure_count": 0,
+      "invalidation_count": 8,
+      "resolution": {
+        "units": [
+          {
+            "ast_nodes": 10,
+            "attribution": [
+              {
+                "location": "null:-1:-1--1",
+                "name": "TruffleStringFactory$LastIndexOfStringNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 110,
+                  "cycles": 111,
+                  "ifs": 9,
+                  "invokes": 0,
+                  "loops": 1,
+                  "size": 126
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "StringBuiltinsFactory$RPartitionNodeFactory$RPartitionNodeGen",
+                "self": {
+                  "allocs": 1,
+                  "count": 16,
+                  "cycles": 8,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 14
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TruffleStringFactory$CodePointLengthNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 12,
+                  "cycles": 13,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 15
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TStringOpsNodesFactory$RawLastIndexOfStringNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 4,
+                  "cycles": 7,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 7
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TStringInternalNodesFactory$GetCodePointLengthWithMaterializationNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 3,
+                  "cycles": 5,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 4
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TStringInternalNodesFactory$LastIndexOfStringNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 3,
+                  "cycles": 4,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 4
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ExecutionContext$CalleeContext",
+                "self": {
+                  "allocs": 0,
+                  "count": 1,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 0
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "TStringOpsNodesFactory$RawLastIndexOfStringNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 1,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 1
+                }
+              }
+            ],
+            "bgv": [
+              "TruffleHotSpotCompilation-4108[<builtin_function_StringBuiltins.rpartition_at_64d562f5>].bgv"
+            ],
+            "comp_id": 4108,
+            "compilation_time_ms": 82,
+            "cross_run_identity": "UNIQUE",
+            "edge": null,
+            "expansion_truffle_tier": {
+              "allocs": 2,
+              "count": 221,
+              "cycles": 246,
+              "ifs": 9,
+              "invokes": 0,
+              "loops": 1,
+              "size": 297
+            },
+            "graal_compilation_ms": 61,
+            "inlined": [],
+            "ir_after_truffle_tier": 221,
+            "ir_final": 887,
+            "label": "<builtin function StringBuiltins.rpartition at 64d562f5>",
+            "machine_code_bytes": 3663,
+            "normalized_label": "<builtin function StringBuiltins.rpartition at *>",
+            "other_compilation_ids": [
+              4085
+            ],
+            "role": "selected",
+            "src": "n/a",
+            "superseded_comp_ids": [],
+            "target": "1:86",
+            "tier": 2,
+            "truffle_compilation_ms": 21,
+            "via": null
+          }
+        ]
+      },
+      "result": "124195751",
+      "retained_bgv": [
+        "budget-100/bgv/TruffleHotSpotCompilation-4108[<builtin_function_StringBuiltins.rpartition_at_64d562f5>].bgv.gz",
+        "budget-100/bgv/TruffleHotSpotCompilation-4238[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv.gz",
+        "budget-100/bgv/TruffleHotSpotCompilation-4585[<bytecode_ModuleSpec.parent_at_16c8cccc>].bgv.gz",
+        "budget-100/bgv/TruffleHotSpotCompilation-5233[<bytecode_run_at_1db6e180>].bgv.gz",
+        "budget-100/bgv/TruffleHotSpotCompilation-5278[<bytecode_run_at_1db6e180>].bgv.gz"
+      ],
+      "trace_log": "budget-100/trace.log.gz",
+      "trace_log_sha256": "d23b64ee927f6a3b9a106e06879f35a00cae9278e985161924295233da37ebcb"
+    }
+  ],
+  "schema_version": 1,
+  "selected_compilations": [
+    {
+      "bgv": "TruffleHotSpotCompilation-4108[<builtin_function_StringBuiltins.rpartition_at_64d562f5>].bgv",
+      "comp_id": 4108,
+      "ir_final": 887,
+      "ir_initial": 221,
+      "machine_code_bytes": 3663,
+      "normalized_root": "<builtin function StringBuiltins.rpartition at *>",
+      "root": "<builtin function StringBuiltins.rpartition at 64d562f5>",
+      "tier": 2
+    }
+  ],
+  "selected_phase": "After TruffleTier",
+  "surface": "executable-value",
+  "timing_evidence": "NONE",
+  "timing_explanation": "Compilation instrumentation changes execution cost; sample timings are not benchmark measurements.",
+  "unavailable_roots": [
+    {
+      "compilation_ids": [
+        4678,
+        4716,
+        4762,
+        4786,
+        4810
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "<builtin function BuiltinFunctions.__build_class__ at 78b4d822>",
+      "normalized_label": "<builtin function BuiltinFunctions.__build_class__ at *>",
+      "observed_tiers": [
+        1
+      ],
+      "reason": "REQUESTED_TIER_NOT_OBSERVED",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:3"
+    },
+    {
+      "compilation_ids": [
+        4541
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "<builtin function ObjectBuiltins.__setattr__ at 1f84be55>",
+      "normalized_label": "<builtin function ObjectBuiltins.__setattr__ at *>",
+      "observed_tiers": [
+        1
+      ],
+      "reason": "REQUESTED_TIER_NOT_OBSERVED",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:82"
+    },
+    {
+      "compilation_ids": [
+        4174,
+        4238,
+        4577,
+        4585
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "<bytecode ModuleSpec.parent at 16c8cccc>",
+      "normalized_label": "<bytecode ModuleSpec.parent at *>",
+      "observed_tiers": [
+        1,
+        2
+      ],
+      "reason": "TIER_COMPILATION_AMBIGUOUS",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:85"
+    },
+    {
+      "compilation_ids": [
+        5225,
+        5233,
+        5255,
+        5278
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "<bytecode run at 1db6e180>",
+      "normalized_label": "<bytecode run at *>",
+      "observed_tiers": [
+        1,
+        2
+      ],
+      "reason": "TIER_COMPILATION_AMBIGUOUS",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:231"
+    },
+    {
+      "compilation_ids": [
+        5320
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "org.graalvm.polyglot.Value<PFunction>.execute",
+      "normalized_label": "org.graalvm.polyglot.Value<PFunction>.execute",
+      "observed_tiers": [
+        1
+      ],
+      "reason": "REQUESTED_TIER_NOT_OBSERVED",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:230"
+    }
+  ],
+  "workload": "integer-mixing-loop-staged"
+}

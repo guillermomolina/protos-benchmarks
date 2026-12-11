@@ -1,0 +1,3149 @@
+{
+  "adapter_source_sha256": "328fa1ab6301eebb3494d6bc151289737c9a32d33027496b5be64cfb647a287e",
+  "capture_finished": "2026-12-11T12:46:40.549661+00:00",
+  "capture_key": {
+    "budgets": [
+      16000
+    ],
+    "capture_mode": "cold-single-compilation-v1",
+    "expected_result": "124195751",
+    "extra_jvm_options": [],
+    "final_tier": 2,
+    "first_tier_threshold": 100,
+    "graph_jvm_options": [
+      "-Dpolyglot.engine.AllowExperimentalOptions=true",
+      "-Dpolyglot.engine.TraceCompilation=true",
+      "-Dpolyglot.engine.BackgroundCompilation=false",
+      "-Dpolyglot.compiler.TraceNodeExpansion=truffleTier",
+      "-Dpolyglot.compiler.TraceInlining=true",
+      "-Djdk.graal.Dump=Truffle:1"
+    ],
+    "invocations": 100,
+    "java_runtime_version": "25.0.5.1+2-jvmci-25.6-b29",
+    "language": "protos",
+    "last_tier_threshold": 1000,
+    "requested_peer_version": null,
+    "requested_root": "all",
+    "requested_tier": 2,
+    "retain_recompiled_tiers": false,
+    "runtime": {
+      "revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+      "source_state_sha256": "ed6870fcacc5ad44eff3b6a4569ab71b383163ecaaecc56507edb35d2f04224e"
+    },
+    "selected_phase": "After TruffleTier",
+    "stage": "smoke",
+    "surface": "canonical",
+    "warmup_calls": 0,
+    "workload": "integer-mixing-loop"
+  },
+  "capture_started": "2026-12-11T12:45:52.803143+00:00",
+  "capture_valid": true,
+  "compiled_driver_cache": {
+    "classes_sha256": "d2de930aeda2cf54f3d0da529f00b282b7eefdd7805a6cb14c5bdb65ecee676a",
+    "identity": {
+      "dependency_classpath_sha256": "da0cead5b6a689f346572a6f89e6beb930aee4cf16a53bef8254efbb7dcbf4cd",
+      "java_home": "/usr/lib64/graalvm/graalvm-community-java25i6",
+      "java_runtime_version": "25.0.5.1+2-jvmci-25.6-b29",
+      "product_classes_sha256": "a95217cee32b8b22462844ddde749bac0b34ff8f8afdac3ecc6e9d5d24e475c5",
+      "protos_revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+      "protos_source_state_sha256": "ed6870fcacc5ad44eff3b6a4569ab71b383163ecaaecc56507edb35d2f04224e",
+      "surface": "canonical"
+    },
+    "identity_sha256": "679b0f3dcd13fd405191a167a5dbd959e5527a696631e24ad8480efe5504e3b6",
+    "is_evidence": false,
+    "path": "/workspaces/protos-benchmarks/.work/embedded/39ac84993e81eec7df8391a293b27286ac407c63/canonical/328fa1ab6301eebb3494d6bc151289737c9a32d33027496b5be64cfb647a287e",
+    "status": "reused"
+  },
+  "correctness": {
+    "actual": "124195751",
+    "exit_code": 0,
+    "result": "PASS"
+  },
+  "correctness_uses_separate_jvm": true,
+  "dependency_classpath_sha256": "da0cead5b6a689f346572a6f89e6beb930aee4cf16a53bef8254efbb7dcbf4cd",
+  "expected_result": "124195751",
+  "fresh_jvm": true,
+  "graph_jvm_options": [
+    "-Dpolyglot.engine.AllowExperimentalOptions=true",
+    "-Dpolyglot.engine.TraceCompilation=true",
+    "-Dpolyglot.engine.BackgroundCompilation=false",
+    "-Dpolyglot.compiler.TraceNodeExpansion=truffleTier",
+    "-Dpolyglot.compiler.TraceInlining=true",
+    "-Djdk.graal.Dump=Truffle:1",
+    "-Dpolyglot.engine.MultiTier=true",
+    "-Dpolyglot.engine.DynamicCompilationThresholds=false",
+    "-Dpolyglot.engine.FirstTierMinInvokeThreshold=1",
+    "-Dpolyglot.engine.MinInvokeThreshold=1",
+    "-Dpolyglot.engine.OSR=false",
+    "-Dpolyglot.engine.FirstTierCompilationThreshold=100",
+    "-Dpolyglot.engine.LastTierCompilationThreshold=1000",
+    "-Djdk.graal.DumpPath=/workspaces/protos-benchmarks/results/local/perf080-integer-mixing-tier2/.staging/cold-capture-ldo3_q57/raw/cold-jvm/dumps",
+    "-Dprotos.diagnostic.stableRootIdentity=true"
+  ],
+  "harness": {
+    "dirty": false,
+    "git_head": "f3ba3c973b1ad465e29b0a0830ac1b816236d6e1",
+    "porcelain": "",
+    "source_sha256": {
+      "benchmark.py": "3b62080af51778ab611e2f349b48f8e01fdbac646cfaa9ddae21f0c32af69e39",
+      "cases/catalog.json": "182775457708b101ff565dd4336c4c4a5eb217f9bf879e4a1ed0264ba99e3d6e",
+      "cases/integer-mixing-loop/integer-mixing-loop.protos": "844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66",
+      "harness/bytecode_size_runtime.py": "6d4699a467267279f121ebadec175dc5ebe0520a0c7cdfcd36c675f28d1a84f7",
+      "harness/compiler_trace.py": "b7ec3d7d40c31de7214dd73b9e24159e678c0d93a42a489d8ba58bc15892853f",
+      "harness/graph_evidence.py": "131f204b8bcce4f2c1036668aed7bec118cdbaeb284b5ca403365082b1e73b7f",
+      "harness/igv_analyzer.sh": "3717bbda909afd3d61b9bd308efb66174bc63ec81fbd9de006a039b69e0a0d23",
+      "harness/instruments/BytecodeSizeInstrument.java": "dd94f8f5a1db8093464ce3af94f34fc9a97ab0d43da5ecf95d524de8ff3f6e4b",
+      "harness/measure/engine/com/guillermomolina/protos/benchmarks/measure/MeasurementEngine.java": "01dddf5c63a5ddd1ef226774b296be4a149957cfaac2e4b94425a55e165e2301",
+      "harness/measure/surfaces/canonical/ProtosCanonicalSurface.java": "9f1f3862998c54a55f8afdade2bac7bb07935cc8db32521f7303c4d02cedd535",
+      "harness/measure/surfaces/shared/PolyglotResultInvocation.java": "7b9163ad45a755ae14f09ae82291788172f990b7ecc99f2489c1050e417f4b0c",
+      "harness/measure_graphs.py": "3a2fdf90632cdaf395780e696c711600c35d5d813504f605ad9bd86d80c49669",
+      "harness/measure_protos.py": "fbd9bd1bcc83b7086068dc37b471b7635089c0f121b0ac6b6c4f5dbad32d666d",
+      "harness/measurement_support.py": "972fa0156bea0734ba94dd2fe8044262242209eb5746dcdf21291eb5d342ece8",
+      "harness/policy/cases.json": "44ab2bc57b5ee521a1c793ea2d0ad96b71401d098c89d4da1168904c340f26b6",
+      "harness/policy/graphs.json": "509ad4b095f36ed4aaa84a741a277479632133320212c6e03175a0dde7579477",
+      "harness/workload_catalog.py": "7b2aa048152c60bea0288a76957823c664ff01774c3f9723b6667522a4e1de7a"
+    }
+  },
+  "harness_after_source_sha256": {
+    "benchmark.py": "3b62080af51778ab611e2f349b48f8e01fdbac646cfaa9ddae21f0c32af69e39",
+    "cases/catalog.json": "182775457708b101ff565dd4336c4c4a5eb217f9bf879e4a1ed0264ba99e3d6e",
+    "cases/integer-mixing-loop/integer-mixing-loop.protos": "844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66",
+    "harness/bytecode_size_runtime.py": "6d4699a467267279f121ebadec175dc5ebe0520a0c7cdfcd36c675f28d1a84f7",
+    "harness/compiler_trace.py": "b7ec3d7d40c31de7214dd73b9e24159e678c0d93a42a489d8ba58bc15892853f",
+    "harness/graph_evidence.py": "131f204b8bcce4f2c1036668aed7bec118cdbaeb284b5ca403365082b1e73b7f",
+    "harness/igv_analyzer.sh": "3717bbda909afd3d61b9bd308efb66174bc63ec81fbd9de006a039b69e0a0d23",
+    "harness/instruments/BytecodeSizeInstrument.java": "dd94f8f5a1db8093464ce3af94f34fc9a97ab0d43da5ecf95d524de8ff3f6e4b",
+    "harness/measure/engine/com/guillermomolina/protos/benchmarks/measure/MeasurementEngine.java": "01dddf5c63a5ddd1ef226774b296be4a149957cfaac2e4b94425a55e165e2301",
+    "harness/measure/surfaces/canonical/ProtosCanonicalSurface.java": "9f1f3862998c54a55f8afdade2bac7bb07935cc8db32521f7303c4d02cedd535",
+    "harness/measure/surfaces/shared/PolyglotResultInvocation.java": "7b9163ad45a755ae14f09ae82291788172f990b7ecc99f2489c1050e417f4b0c",
+    "harness/measure_graphs.py": "3a2fdf90632cdaf395780e696c711600c35d5d813504f605ad9bd86d80c49669",
+    "harness/measure_protos.py": "fbd9bd1bcc83b7086068dc37b471b7635089c0f121b0ac6b6c4f5dbad32d666d",
+    "harness/measurement_support.py": "972fa0156bea0734ba94dd2fe8044262242209eb5746dcdf21291eb5d342ece8",
+    "harness/policy/cases.json": "44ab2bc57b5ee521a1c793ea2d0ad96b71401d098c89d4da1168904c340f26b6",
+    "harness/policy/graphs.json": "509ad4b095f36ed4aaa84a741a277479632133320212c6e03175a0dde7579477",
+    "harness/workload_catalog.py": "7b2aa048152c60bea0288a76957823c664ff01774c3f9723b6667522a4e1de7a"
+  },
+  "host": {
+    "affinity_policy": "taskset -c <cpu>",
+    "architecture": "x86_64",
+    "container": true,
+    "cpu": 0,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8362 CPU @ 2.80GHz",
+    "cpu_siblings": [
+      0
+    ],
+    "hostname": "b9b96940dab3",
+    "kernel": "7.3.7-arch1-1",
+    "os": "Linux",
+    "process_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "invocation_sequence": {
+    "cold_calls": 1,
+    "post_warmup_calls": 100,
+    "process": "fresh-jvm",
+    "setup": "before-cold-call",
+    "total_measured_invocations": 101,
+    "warmup_calls": 0
+  },
+  "java": {
+    "java.home": "/usr/lib64/graalvm/graalvm-community-java25i6",
+    "java.runtime.version": "25.0.5.1+2-jvmci-25.6-b29",
+    "java.vendor.version": "GraalVM CE 25.6.5.1+2.1",
+    "java.vm.name": "OpenJDK 64-Bit Server VM",
+    "java.vm.version": "25.0.5.1+2-jvmci-25.6-b29",
+    "version_output": "openjdk version \"25.0.5.1\" 2026-11-17\nOpenJDK Runtime Environment GraalVM CE 25.6.5.1+2.1 (build 25.0.5.1+2-jvmci-25.6-b29)\nOpenJDK 64-Bit Server VM GraalVM CE 25.6.5.1+2.1 (build 25.0.5.1+2-jvmci-25.6-b29, mixed mode, sharing)"
+  },
+  "language": "protos",
+  "mode": "cold-compilation",
+  "product_after": {
+    "clean": true,
+    "core_root": "/workspaces/protos/protos/lib/core",
+    "core_sha256": "0d63deb2d5b7b7f13178aec0cd6194a75cb1cd0ab375066a63bcf0a43938c299",
+    "directory": "/workspaces/protos",
+    "graalvm_version": "25.6.5.1",
+    "maven_compiler_release": "25",
+    "pom_sha256": "104eb79263a8f21d4b6a7418f53014d300de8eae3b3fbbc5bd9fc3e0a90c50ca",
+    "porcelain": "",
+    "revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+    "source_state_sha256": "ed6870fcacc5ad44eff3b6a4569ab71b383163ecaaecc56507edb35d2f04224e",
+    "version": "0.4.287-SNAPSHOT"
+  },
+  "product_before": {
+    "clean": true,
+    "core_root": "/workspaces/protos/protos/lib/core",
+    "core_sha256": "0d63deb2d5b7b7f13178aec0cd6194a75cb1cd0ab375066a63bcf0a43938c299",
+    "directory": "/workspaces/protos",
+    "graalvm_version": "25.6.5.1",
+    "maven_compiler_release": "25",
+    "pom_sha256": "104eb79263a8f21d4b6a7418f53014d300de8eae3b3fbbc5bd9fc3e0a90c50ca",
+    "porcelain": "",
+    "revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+    "source_state_sha256": "ed6870fcacc5ad44eff3b6a4569ab71b383163ecaaecc56507edb35d2f04224e",
+    "version": "0.4.287-SNAPSHOT"
+  },
+  "product_classes_sha256": "a95217cee32b8b22462844ddde749bac0b34ff8f8afdac3ecc6e9d5d24e475c5",
+  "protos_revision": "39ac84993e81eec7df8391a293b27286ac407c63",
+  "requested_root": "all",
+  "requested_tier": 2,
+  "retain_recompiled_tiers": false,
+  "root_inventory": {
+    "interpreted_roots_coverage": "NOT_ESTABLISHED",
+    "requested_tier": 2,
+    "roots": [
+      {
+        "compilation_ids": [
+          3958
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "org.graalvm.polyglot.Value<ProtosHostExecutableClosure>.execute",
+        "normalized_label": "org.graalvm.polyglot.Value<ProtosHostExecutableClosure>.execute",
+        "observed_tiers": [
+          1
+        ],
+        "reason": "REQUESTED_TIER_NOT_OBSERVED",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:381"
+      },
+      {
+        "compilation_ids": [
+          3453,
+          3555,
+          3579,
+          3633,
+          3648,
+          3680,
+          3688,
+          3702,
+          3713,
+          3728,
+          3738,
+          3741
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1304+351]",
+        "normalized_label": "protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1304+351]",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": null,
+        "requested_tier": 2,
+        "status": "AVAILABLE",
+        "target": "1:377"
+      },
+      {
+        "compilation_ids": [
+          3526,
+          3611,
+          3665,
+          3747,
+          3798,
+          3805,
+          3823,
+          3827,
+          3858,
+          3859,
+          3896,
+          3899,
+          3917,
+          3919,
+          3927,
+          3934,
+          3939,
+          3941
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1234+499]",
+        "normalized_label": "protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1234+499]",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": "TIER_COMPILATION_AMBIGUOUS",
+        "requested_tier": 2,
+        "status": "UNAVAILABLE",
+        "target": "1:378"
+      },
+      {
+        "compilation_ids": [
+          3787,
+          3848,
+          3884,
+          3904,
+          3911
+        ],
+        "cross_run_identity": "UNIQUE",
+        "label": "protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1050+703]",
+        "normalized_label": "protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1050+703]",
+        "observed_tiers": [
+          1,
+          2
+        ],
+        "reason": null,
+        "requested_tier": 2,
+        "status": "AVAILABLE",
+        "target": "1:379"
+      }
+    ],
+    "scope": "observed-compiled-call-targets-only"
+  },
+  "runs": [
+    {
+      "budget": 100,
+      "calls": 101,
+      "compilation_count": 36,
+      "dump_inventory": [
+        {
+          "bytes": 2223084,
+          "name": "TruffleHotSpotCompilation-3453[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "7f4c9009d4ff801ce00122da6febd2ad4e13fed49aa62af05e7ec28218a0828a"
+        },
+        {
+          "bytes": 1332633,
+          "name": "TruffleHotSpotCompilation-3526[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "a17041eca3f92d6991464296794970aa764a828a231943b5c864ff1b647b512e"
+        },
+        {
+          "bytes": 1383921,
+          "name": "TruffleHotSpotCompilation-3555[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "e53ef52202dd03f97138ef4bff82cb1859559983f995ed3e310365c8e01edfbb"
+        },
+        {
+          "bytes": 1392349,
+          "name": "TruffleHotSpotCompilation-3579[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "902085ad48570e0d3e9389dcdba20dbbfee14640cc165f81f954e0e954c86881"
+        },
+        {
+          "bytes": 795689,
+          "name": "TruffleHotSpotCompilation-3611[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "d54690ad147d8c7a2c7c6e3617488bbbe5810d1b379d7a25dd0e7e34ba023328"
+        },
+        {
+          "bytes": 1673836,
+          "name": "TruffleHotSpotCompilation-3633[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "a25722b30707f83571bd81b50ebcc0fa7a569593c16df00f17767adc972bcc35"
+        },
+        {
+          "bytes": 1696152,
+          "name": "TruffleHotSpotCompilation-3648[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "4ace8906dc3e6453a8d212607f3858e48d0abc4f56ea891cca4d8da850283286"
+        },
+        {
+          "bytes": 1235270,
+          "name": "TruffleHotSpotCompilation-3665[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "f08fec478ff188f24472a81b4824bfa1390925b764c564013ec02128c668989d"
+        },
+        {
+          "bytes": 1886412,
+          "name": "TruffleHotSpotCompilation-3680[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "468aed859b12cbd9dc090a420a4eb0fd2034b7c8f4d2fcaf6e51e9397f797b80"
+        },
+        {
+          "bytes": 1948012,
+          "name": "TruffleHotSpotCompilation-3688[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "a8aa5e46cf724506001ca7d3a6528feec3223b0d54d036bd812c841813865216"
+        },
+        {
+          "bytes": 2107456,
+          "name": "TruffleHotSpotCompilation-3702[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "65c36b6934f325c2010fd7e41f929f94a9d44e892132526063cdc41feb63b174"
+        },
+        {
+          "bytes": 2158990,
+          "name": "TruffleHotSpotCompilation-3713[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "714b3b2fea9082f512c76dcff2db9cb45934fde1ca63e7c1abd0cec11618e08a"
+        },
+        {
+          "bytes": 2441982,
+          "name": "TruffleHotSpotCompilation-3728[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "1d0f12ebb9df13290e38e987a92c5762e1fcb0e4072e39db68e58b0b4cfd8719"
+        },
+        {
+          "bytes": 2536448,
+          "name": "TruffleHotSpotCompilation-3738[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "800ca8e3fe36f32401ab50b4eaa93201e8330c856217afeefc4d23c3bd363a98"
+        },
+        {
+          "bytes": 2405721,
+          "name": "TruffleHotSpotCompilation-3741[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+          "sha256": "adf0e6fe169299a73dd9d436c5b182b1809c00c2e2714abae954b9ed81efa65e"
+        },
+        {
+          "bytes": 4622595,
+          "name": "TruffleHotSpotCompilation-3747[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "b51490d6b85f1cf9b6daee88f6bb597758cb4a7828aca688af8178106add12c9"
+        },
+        {
+          "bytes": 608102,
+          "name": "TruffleHotSpotCompilation-3787[protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1050+703]].bgv",
+          "sha256": "5cd6083a5d1227ad0ae95ba35ab2f88296c3219f526722dd4f697558254081c3"
+        },
+        {
+          "bytes": 1171203,
+          "name": "TruffleHotSpotCompilation-3798[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "8ce0642a177faa7323408155e11e2a9633b2528dd925428f14d66f332445a75b"
+        },
+        {
+          "bytes": 4706159,
+          "name": "TruffleHotSpotCompilation-3805[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "116c3c6e4804aa89533c91738d27ed147348cd709a8a9ba863f0dd3f1c96744c"
+        },
+        {
+          "bytes": 1171252,
+          "name": "TruffleHotSpotCompilation-3823[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "4ac4d4b9665ee15f052942b25f0159111c152a0a6a3840e4e49c3e048fa6e324"
+        },
+        {
+          "bytes": 4708090,
+          "name": "TruffleHotSpotCompilation-3827[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "c838c095fce808ce8e57c8d5d101b4e25cecadf7ff7732080b2a1fc4f1d457eb"
+        },
+        {
+          "bytes": 494237,
+          "name": "TruffleHotSpotCompilation-3848[protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1050+703]].bgv",
+          "sha256": "1cd994bee92801e8504e8676a1327fdfd5a7b3a325b6cb0098f38d12d7fe23f9"
+        },
+        {
+          "bytes": 1181154,
+          "name": "TruffleHotSpotCompilation-3858[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "505c2e9b473c536683fde8e83d8a48d13a34dad21d227a5acb88c08f499f82cb"
+        },
+        {
+          "bytes": 5712031,
+          "name": "TruffleHotSpotCompilation-3859[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "3e85e7b524b52a93fc3064cff288af2aa522b8fd5be23224077dbf5f3db768a6"
+        },
+        {
+          "bytes": 494359,
+          "name": "TruffleHotSpotCompilation-3884[protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1050+703]].bgv",
+          "sha256": "2de28689815be22785c509c8dc8d4edc36b1584dbccbe4f5a9592a22e01b125f"
+        },
+        {
+          "bytes": 1266254,
+          "name": "TruffleHotSpotCompilation-3896[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "350ce8c539b57bf39f23e75b409d48344cf9bbb601fd109ab22415b95250995c"
+        },
+        {
+          "bytes": 5855096,
+          "name": "TruffleHotSpotCompilation-3899[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "893ed93d14fcd51dfdee71327fcfa3b764df891ce17d77dfd8960c605b0b5887"
+        },
+        {
+          "bytes": 804351,
+          "name": "TruffleHotSpotCompilation-3904[protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1050+703]].bgv",
+          "sha256": "a5b7cc7957361db4f158ed3e2970ffbbcc8a36f6ff3037665c97d5bc3ae12194"
+        },
+        {
+          "bytes": 3278702,
+          "name": "TruffleHotSpotCompilation-3911[protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1050+703]].bgv",
+          "sha256": "256a36c413a946e34fa6ed3ba7521a53fa1a706f1eac73a1ed2fa94092ca7ccf"
+        },
+        {
+          "bytes": 1313309,
+          "name": "TruffleHotSpotCompilation-3917[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "e8732373aaa8f3a63794f22d06f1578f6f7f2b3069e58f5b508c9b6dd2503d17"
+        },
+        {
+          "bytes": 6560180,
+          "name": "TruffleHotSpotCompilation-3919[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "ae267c0bd15641e5574603eb13848d14df32b3aad95de31138713f9e5360ae23"
+        },
+        {
+          "bytes": 1353058,
+          "name": "TruffleHotSpotCompilation-3927[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "6ef32f7acdfc37cca3ada6da046d2700695e089154e60333537d8b272ab01d38"
+        },
+        {
+          "bytes": 7451501,
+          "name": "TruffleHotSpotCompilation-3934[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "892b6083eeca1fbde467f6331ae2be3f2b03881dbe959a7f3b588322be24b33b"
+        },
+        {
+          "bytes": 1563344,
+          "name": "TruffleHotSpotCompilation-3939[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "8a4f801688b5356cfc002d62e5f4f3b5651935657dfe314e27880747f58d4f05"
+        },
+        {
+          "bytes": 7507993,
+          "name": "TruffleHotSpotCompilation-3941[protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1234+499]].bgv",
+          "sha256": "d2c93e364bc926c3da1555eb06fd8cec9e0ba9d511be72c47ee0bf40a00b5aa1"
+        },
+        {
+          "bytes": 558563,
+          "name": "TruffleHotSpotCompilation-3958[org.graalvm.polyglot.Value<ProtosHostExecutableClosure>.execute].bgv",
+          "sha256": "6f746ef60bd97c24b3cd5ac84b6ec7a19bb19dca6aad308b98531ddc19cd7fd1"
+        }
+      ],
+      "exit_code": 0,
+      "failure_count": 0,
+      "invalidation_count": 22,
+      "resolution": {
+        "units": [
+          {
+            "ast_nodes": 3,
+            "attribution": [
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$CachedBytecodeNode",
+                "self": {
+                  "allocs": 6,
+                  "count": 385,
+                  "cycles": 390,
+                  "ifs": 17,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 537
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosNumericSelectionNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 85,
+                  "cycles": 54,
+                  "ifs": 15,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 65
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$SetItem_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 41,
+                  "cycles": 72,
+                  "ifs": 1,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 83
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosNumericSelectionNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 31,
+                  "cycles": 24,
+                  "ifs": 6,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 26
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosNumericSelectionNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 28,
+                  "cycles": 21,
+                  "ifs": 6,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 23
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosNumericSelectionNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 28,
+                  "cycles": 21,
+                  "ifs": 6,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 23
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosNumericSelectionNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 28,
+                  "cycles": 21,
+                  "ifs": 6,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 23
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$IntegerBitwise_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 22,
+                  "cycles": 31,
+                  "ifs": 1,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 48
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 19,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 19
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 19,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 0
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$BinarySubscript_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 19,
+                  "cycles": 41,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 35
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$BinarySubscript_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 19,
+                  "cycles": 41,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 35
+                }
+              }
+            ],
+            "bgv": [
+              "TruffleHotSpotCompilation-3741[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv"
+            ],
+            "comp_id": 3741,
+            "compilation_time_ms": 652,
+            "cross_run_identity": "UNIQUE",
+            "edge": null,
+            "expansion_truffle_tier": {
+              "allocs": 41,
+              "count": 1910,
+              "cycles": 1276,
+              "ifs": 58,
+              "invokes": 0,
+              "loops": 0,
+              "size": 2002
+            },
+            "graal_compilation_ms": 432,
+            "inlined": [],
+            "ir_after_truffle_tier": 2831,
+            "ir_final": 3577,
+            "label": "protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1304+351]",
+            "machine_code_bytes": 16652,
+            "normalized_label": "protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1304+351]",
+            "other_compilation_ids": [
+              3453,
+              3555,
+              3579,
+              3633,
+              3648,
+              3680,
+              3688,
+              3702,
+              3713,
+              3728,
+              3738
+            ],
+            "role": "selected",
+            "src": "n/a",
+            "superseded_comp_ids": [],
+            "target": "1:377",
+            "tier": 2,
+            "truffle_compilation_ms": 220,
+            "via": null
+          },
+          {
+            "ast_nodes": 3,
+            "attribution": [
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$MaterializeCurrentClosure_Node",
+                "self": {
+                  "allocs": 2,
+                  "count": 95,
+                  "cycles": 87,
+                  "ifs": 7,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 97
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosFunctionCallDispatchersFactory$FunctionCachedCallNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 66,
+                  "cycles": 68,
+                  "ifs": 7,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 57
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$CachedBytecodeNode",
+                "self": {
+                  "allocs": 7,
+                  "count": 54,
+                  "cycles": 55,
+                  "ifs": 3,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 74
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosFunctionCallDispatchersFactory$FunctionDirectInvokeNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 33,
+                  "cycles": 39,
+                  "ifs": 2,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 41
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "OptimizedDirectCallNode",
+                "self": {
+                  "allocs": 0,
+                  "count": 14,
+                  "cycles": 20,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 26
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosFunctionCallDispatchersFactory$FunctionDirectInvokeNodeGen$Inlined",
+                "self": {
+                  "allocs": 1,
+                  "count": 9,
+                  "cycles": 12,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 13
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$CallSelectedClosureBody_Node",
+                "self": {
+                  "allocs": 2,
+                  "count": 7,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 4
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$MakeConstantLongArray_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 7,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 5
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosFunctionCallDispatchersFactory$FunctionCachedCallNodeGen$Inlined",
+                "self": {
+                  "allocs": 0,
+                  "count": 6,
+                  "cycles": 11,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 11
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosFunctionCallDispatchersFactory$SelectedBodyCallNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 6,
+                  "cycles": 12,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 8
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen$RichCompareLt_Node",
+                "self": {
+                  "allocs": 0,
+                  "count": 5,
+                  "cycles": 13,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 27
+                }
+              },
+              {
+                "location": "null:-1:-1--1",
+                "name": "ProtosBytecodeRootNodeGen",
+                "self": {
+                  "allocs": 0,
+                  "count": 4,
+                  "cycles": 0,
+                  "ifs": 0,
+                  "invokes": 0,
+                  "loops": 0,
+                  "size": 4
+                }
+              }
+            ],
+            "bgv": [
+              "TruffleHotSpotCompilation-3911[protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1050+703]].bgv"
+            ],
+            "comp_id": 3911,
+            "compilation_time_ms": 529,
+            "cross_run_identity": "UNIQUE",
+            "edge": null,
+            "expansion_truffle_tier": {
+              "allocs": 21,
+              "count": 520,
+              "cycles": 652,
+              "ifs": 19,
+              "invokes": 0,
+              "loops": 1,
+              "size": 723
+            },
+            "graal_compilation_ms": 116,
+            "inlined": [],
+            "ir_after_truffle_tier": 520,
+            "ir_final": 1386,
+            "label": "protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1050+703]",
+            "machine_code_bytes": 7014,
+            "normalized_label": "protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1050+703]",
+            "other_compilation_ids": [
+              3787,
+              3848,
+              3884,
+              3904
+            ],
+            "role": "selected",
+            "src": "n/a",
+            "superseded_comp_ids": [],
+            "target": "1:379",
+            "tier": 2,
+            "truffle_compilation_ms": 413,
+            "via": null
+          }
+        ]
+      },
+      "result": "124195751",
+      "retained_bgv": [
+        "budget-100/bgv/TruffleHotSpotCompilation-3741[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv.gz",
+        "budget-100/bgv/TruffleHotSpotCompilation-3911[protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1050+703]].bgv.gz"
+      ],
+      "trace_log": "budget-100/trace.log.gz",
+      "trace_log_sha256": "e5caf1b992aa32f8dcaa804028a4085577053aaacad724ab75cab0cb3d4fff02"
+    }
+  ],
+  "schema_version": 1,
+  "selected_compilations": [
+    {
+      "bgv": "TruffleHotSpotCompilation-3741[protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1304+351]].bgv",
+      "comp_id": 3741,
+      "ir_final": 3577,
+      "ir_initial": 2831,
+      "machine_code_bytes": 16652,
+      "normalized_root": "protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1304+351]",
+      "root": "protos-root:570d8203f8a4dd16[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1304+351]",
+      "tier": 2
+    },
+    {
+      "bgv": "TruffleHotSpotCompilation-3911[protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66__workspaces_protos-benchmarks_cases_integer-mixing-loop_integer-mixing-loop.protos|1050+703]].bgv",
+      "comp_id": 3911,
+      "ir_final": 1386,
+      "ir_initial": 520,
+      "machine_code_bytes": 7014,
+      "normalized_root": "protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1050+703]",
+      "root": "protos-root:e87dfc7ff5eb6c0e[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1050+703]",
+      "tier": 2
+    }
+  ],
+  "selected_phase": "After TruffleTier",
+  "semantic_root_catalog": {
+    "roots": [
+      {
+        "kind": "TOP_LEVEL",
+        "length": 98,
+        "occurrences": 1,
+        "selector": "protos-root:6af481effb19efbc",
+        "source": "file:///workspaces/protos/protos/lib/core/Actor.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 37,
+        "occurrences": 1,
+        "selector": "protos-root:03294caf2f24a2be",
+        "source": "file:///workspaces/protos/protos/lib/core/Any.protos",
+        "start": 1015
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 4,
+        "occurrences": 1,
+        "selector": "protos-root:271de23a6f0d8bb3",
+        "source": "file:///workspaces/protos/protos/lib/core/Any.protos",
+        "start": 1046
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 9,
+        "occurrences": 1,
+        "selector": "protos-root:ede17c8287610dee",
+        "source": "file:///workspaces/protos/protos/lib/core/Array.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 22,
+        "occurrences": 1,
+        "selector": "protos-root:707b9c71207044d3",
+        "source": "file:///workspaces/protos/protos/lib/core/BigInteger.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 9,
+        "occurrences": 1,
+        "selector": "protos-root:6d5971b25375adc1",
+        "source": "file:///workspaces/protos/protos/lib/core/Bytes.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 46,
+        "occurrences": 1,
+        "selector": "protos-root:493523c4d9f37f8e",
+        "source": "file:///workspaces/protos/protos/lib/core/Capture.protos",
+        "start": 1015
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 9,
+        "occurrences": 1,
+        "selector": "protos-root:4ef13bcefd7d35d6",
+        "source": "file:///workspaces/protos/protos/lib/core/Capture.protos",
+        "start": 1050
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 1218,
+        "occurrences": 1,
+        "selector": "protos-root:bb9d2878bc32b503",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 1751
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 121,
+        "occurrences": 1,
+        "selector": "protos-root:3d1a0ee47a2aa0a4",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 1798
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:dcd3935119c52eb6",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 1851
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 125,
+        "occurrences": 1,
+        "selector": "protos-root:1dc0bb5a55900d30",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 2050
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:16f628a77dd92fe0",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 2103
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 126,
+        "occurrences": 1,
+        "selector": "protos-root:3cb5287d162bf6ce",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 2267
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:2a4a0a01a090952b",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 2320
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 126,
+        "occurrences": 1,
+        "selector": "protos-root:d06a9ec7b5721686",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 2485
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:19807df8842e1fc2",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 2538
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 127,
+        "occurrences": 1,
+        "selector": "protos-root:f464410b1f97c585",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 2810
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:83cdae5809c6cbed",
+        "source": "file:///workspaces/protos/protos/lib/core/Complex.protos",
+        "start": 2863
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 11,
+        "occurrences": 1,
+        "selector": "protos-root:7e167c137ac8ebbb",
+        "source": "file:///workspaces/protos/protos/lib/core/Context.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 12,
+        "occurrences": 1,
+        "selector": "protos-root:4abe5588f0bb8483",
+        "source": "file:///workspaces/protos/protos/lib/core/Encoding.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 9,
+        "occurrences": 1,
+        "selector": "protos-root:4be45f808e4d8125",
+        "source": "file:///workspaces/protos/protos/lib/core/Error.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 71,
+        "occurrences": 1,
+        "selector": "protos-root:62a680a223180d84",
+        "source": "file:///workspaces/protos/protos/lib/core/Float.protos",
+        "start": 1015
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 18,
+        "occurrences": 1,
+        "selector": "protos-root:2dec8ef76adb6661",
+        "source": "file:///workspaces/protos/protos/lib/core/Float.protos",
+        "start": 1060
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 3289,
+        "occurrences": 1,
+        "selector": "protos-root:669981c0a22e7773",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 1599
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 224,
+        "occurrences": 1,
+        "selector": "protos-root:507870b5ae09182c",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 1647
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:2af1009a4820f71c",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 1701
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 630,
+        "occurrences": 1,
+        "selector": "protos-root:e2e9707f026a6549",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2003
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:38f69bee7ad3cfe6",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2057
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 41,
+        "occurrences": 1,
+        "selector": "protos-root:16e3226eb16c0aa3",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2135
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 417,
+        "occurrences": 2,
+        "selector": "protos-root:870d2ceb7275c80f",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2206
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 36,
+        "occurrences": 2,
+        "selector": "protos-root:57088e99b897f382",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2254
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 281,
+        "occurrences": 3,
+        "selector": "protos-root:4736f8b4ad5b6d9c",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2328
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 631,
+        "occurrences": 1,
+        "selector": "protos-root:e57db647dee252f4",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2726
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:67796c0f89d5083f",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2780
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 41,
+        "occurrences": 1,
+        "selector": "protos-root:013584afc09deb58",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2858
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 418,
+        "occurrences": 2,
+        "selector": "protos-root:beb48c31148cb200",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2929
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 37,
+        "occurrences": 2,
+        "selector": "protos-root:a81cf9ec6363c22d",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 2977
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 281,
+        "occurrences": 3,
+        "selector": "protos-root:401df12ad59a90d9",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 3052
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 619,
+        "occurrences": 1,
+        "selector": "protos-root:4de37084ad82b5f1",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 3450
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:1576e3e63ff170ff",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 3504
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 41,
+        "occurrences": 1,
+        "selector": "protos-root:a4bf3ef15085a610",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 3582
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 406,
+        "occurrences": 2,
+        "selector": "protos-root:c4417b5b4a91fa38",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 3653
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 37,
+        "occurrences": 2,
+        "selector": "protos-root:304933031adf8daa",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 3701
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 269,
+        "occurrences": 3,
+        "selector": "protos-root:f5e7b60a665a8678",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 3776
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 620,
+        "occurrences": 1,
+        "selector": "protos-root:d31f9956fc3efe1e",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 4235
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:1b5ca0fdbebfc7cc",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 4289
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 41,
+        "occurrences": 1,
+        "selector": "protos-root:4f39fa7b19785380",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 4367
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 407,
+        "occurrences": 2,
+        "selector": "protos-root:120ca1713f168890",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 4438
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 38,
+        "occurrences": 2,
+        "selector": "protos-root:3a2f84b60a70ca58",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 4486
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 269,
+        "occurrences": 3,
+        "selector": "protos-root:80a60715f192a59b",
+        "source": "file:///workspaces/protos/protos/lib/core/Fraction.protos",
+        "start": 4562
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 10,
+        "occurrences": 1,
+        "selector": "protos-root:a61cf093b60769f4",
+        "source": "file:///workspaces/protos/protos/lib/core/Future.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 15,
+        "occurrences": 1,
+        "selector": "protos-root:9587a48bff43cc63",
+        "source": "file:///workspaces/protos/protos/lib/core/IdentityMap.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 142,
+        "occurrences": 1,
+        "selector": "protos-root:ccb7484bf858815d",
+        "source": "file:///workspaces/protos/protos/lib/core/Integer.protos",
+        "start": 1015
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 8,
+        "occurrences": 1,
+        "selector": "protos-root:0331599b1c726c58",
+        "source": "file:///workspaces/protos/protos/lib/core/Integer.protos",
+        "start": 1062
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 24,
+        "occurrences": 1,
+        "selector": "protos-root:fe4d39dc9ed02927",
+        "source": "file:///workspaces/protos/protos/lib/core/Integer.protos",
+        "start": 1125
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 23,
+        "occurrences": 1,
+        "selector": "protos-root:0a36d48e34accf31",
+        "source": "file:///workspaces/protos/protos/lib/core/InvalidReturn.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 7,
+        "occurrences": 1,
+        "selector": "protos-root:a7f95459b92ca8c2",
+        "source": "file:///workspaces/protos/protos/lib/core/Map.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 346,
+        "occurrences": 1,
+        "selector": "protos-root:9b2b9c47a6b5fa1c",
+        "source": "file:///workspaces/protos/protos/lib/core/Number.protos",
+        "start": 1261
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 92,
+        "occurrences": 1,
+        "selector": "protos-root:d738f2c950f0d817",
+        "source": "file:///workspaces/protos/protos/lib/core/Number.protos",
+        "start": 1364
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:0b3aaa5050e24413",
+        "source": "file:///workspaces/protos/protos/lib/core/Number.protos",
+        "start": 1399
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 97,
+        "occurrences": 1,
+        "selector": "protos-root:9d262615b7b8d688",
+        "source": "file:///workspaces/protos/protos/lib/core/Number.protos",
+        "start": 1502
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:444f6802ff071463",
+        "source": "file:///workspaces/protos/protos/lib/core/Number.protos",
+        "start": 1537
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 1352,
+        "occurrences": 1,
+        "selector": "protos-root:e68dd911baee7ff8",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 1161
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 72,
+        "occurrences": 1,
+        "selector": "protos-root:6d16927587986393",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 1197
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 25,
+        "occurrences": 1,
+        "selector": "protos-root:308e0009de93b30f",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 1232
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 14,
+        "occurrences": 1,
+        "selector": "protos-root:26837ee3fdcb6147",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 1309
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 15,
+        "occurrences": 1,
+        "selector": "protos-root:d2c2046d7677ba9c",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 1364
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 121,
+        "occurrences": 1,
+        "selector": "protos-root:0ec55efbb1a438ea",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 1590
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 25,
+        "occurrences": 1,
+        "selector": "protos-root:39b5f5cd3d245630",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 1634
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 121,
+        "occurrences": 1,
+        "selector": "protos-root:3b721d3ab461adf9",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 1915
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 25,
+        "occurrences": 1,
+        "selector": "protos-root:2c7a7fea1fce5edf",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 1959
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 130,
+        "occurrences": 1,
+        "selector": "protos-root:85f61d8d491c5e4b",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 2136
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 25,
+        "occurrences": 1,
+        "selector": "protos-root:36e0b8b108c6ada1",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 2171
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 7,
+        "occurrences": 1,
+        "selector": "protos-root:9d62567d1d7e7660",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 2243
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 4,
+        "occurrences": 1,
+        "selector": "protos-root:31b13d04ffc4aafa",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 2260
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 134,
+        "occurrences": 1,
+        "selector": "protos-root:82b1b3dbb6cae682",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 2377
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 25,
+        "occurrences": 1,
+        "selector": "protos-root:a02dc25b3298dd0a",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 2412
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 4,
+        "occurrences": 1,
+        "selector": "protos-root:1dcb0818e37ca98c",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 2484
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 11,
+        "occurrences": 1,
+        "selector": "protos-root:3b509c6d144e1b73",
+        "source": "file:///workspaces/protos/protos/lib/core/Object.protos",
+        "start": 2498
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 1895,
+        "occurrences": 1,
+        "selector": "protos-root:bc03f727921029b5",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 1363
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 26,
+        "occurrences": 1,
+        "selector": "protos-root:729bcd66d7c45830",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 1401
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 316,
+        "occurrences": 1,
+        "selector": "protos-root:a4dddc41c2554e1d",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 1466
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:8dbc846a7e853d5b",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 1612
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 13,
+        "occurrences": 1,
+        "selector": "protos-root:771cdf94c55c9173",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 1667
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 14,
+        "occurrences": 1,
+        "selector": "protos-root:61cd0ed03bb4bffb",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 1684
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:afe2e03ddde2eeb3",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 1714
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 493,
+        "occurrences": 1,
+        "selector": "protos-root:374372c9295f9a56",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 1913
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 14,
+        "occurrences": 1,
+        "selector": "protos-root:6404b5091888d42e",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 2122
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 229,
+        "occurrences": 1,
+        "selector": "protos-root:c2c660b39245d3b6",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 2152
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 14,
+        "occurrences": 1,
+        "selector": "protos-root:b24ed27c7d0600b4",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 2322
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 450,
+        "occurrences": 1,
+        "selector": "protos-root:6626889a16d297b6",
+        "source": "file:///workspaces/protos/protos/lib/core/Path.protos",
+        "start": 2664
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 11,
+        "occurrences": 1,
+        "selector": "protos-root:2261c09c2d1e2a4c",
+        "source": "file:///workspaces/protos/protos/lib/core/Process.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 5081,
+        "occurrences": 1,
+        "selector": "protos-root:bc1ad6d85ed8bfda",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 1567
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 543,
+        "occurrences": 1,
+        "selector": "protos-root:c5f5f6d09cb2382a",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 1722
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:29edbe6cf57714ca",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 1769
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:d9ee90dad81ddc36",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 1859
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:15553e75a9ad06ff",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 1996
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:7c7ffb50f52e78c1",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 2085
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 592,
+        "occurrences": 1,
+        "selector": "protos-root:114bd66128874f0d",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 2537
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 24,
+        "occurrences": 1,
+        "selector": "protos-root:286861c91bc786c3",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 2570
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 495,
+        "occurrences": 2,
+        "selector": "protos-root:4c403134cfcb3565",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 2624
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:bb302fa9cb61f55b",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 2675
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:56682be9b69a50fe",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 2832
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:1f450b13a8e12236",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 2933
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 23,
+        "occurrences": 1,
+        "selector": "protos-root:54e01a89f04b4bdd",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 3234
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 310,
+        "occurrences": 1,
+        "selector": "protos-root:1f90ae8294b93208",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 3414
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:1ff3e281f82c3f1f",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 3467
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 36,
+        "occurrences": 1,
+        "selector": "protos-root:c4b317271bdec4ed",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 3832
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 44,
+        "occurrences": 1,
+        "selector": "protos-root:dd79de9aa00cc479",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 4010
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 551,
+        "occurrences": 1,
+        "selector": "protos-root:a442c9b4c5ff2e01",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 4314
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:1104cb1e65f0d4d6",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 4361
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:1585ca75896dc613",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 4459
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:4717d9c06dca0072",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 4596
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:3d54378edd1c27bf",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 4685
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 592,
+        "occurrences": 1,
+        "selector": "protos-root:583846b4e8d094b3",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 5137
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 24,
+        "occurrences": 1,
+        "selector": "protos-root:349d5cbfcf01cd89",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 5178
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 487,
+        "occurrences": 2,
+        "selector": "protos-root:dc74adc6c2a66f83",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 5232
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:43de304d1e45a5c5",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 5283
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:aaf76149d0eaf76c",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 5440
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:f4d878a2d3c2e35b",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 5541
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 24,
+        "occurrences": 1,
+        "selector": "protos-root:230f802fdc18e76d",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 5835
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 310,
+        "occurrences": 1,
+        "selector": "protos-root:8b5cbd07e0aacedd",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 6016
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:0db99477c5fbbc1f",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 6069
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 28,
+        "occurrences": 1,
+        "selector": "protos-root:90b5683e1f86be6a",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 6434
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 36,
+        "occurrences": 1,
+        "selector": "protos-root:41ca03a6b71abab5",
+        "source": "file:///workspaces/protos/protos/lib/core/Range.protos",
+        "start": 6604
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 24,
+        "occurrences": 1,
+        "selector": "protos-root:4476252a471f8f81",
+        "source": "file:///workspaces/protos/protos/lib/core/SmallInteger.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 10,
+        "occurrences": 1,
+        "selector": "protos-root:c7b01e6354a6d2d9",
+        "source": "file:///workspaces/protos/protos/lib/core/String.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 14,
+        "occurrences": 1,
+        "selector": "protos-root:a01c5c01ad92b097",
+        "source": "file:///workspaces/protos/protos/lib/core/TextReader.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 14,
+        "occurrences": 1,
+        "selector": "protos-root:32742f32ab6b504b",
+        "source": "file:///workspaces/protos/protos/lib/core/TextWriter.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 201,
+        "occurrences": 1,
+        "selector": "protos-root:652b3109f764824b",
+        "source": "file:///workspaces/protos/protos/lib/core/clock/Clock.protos",
+        "start": 1098
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 139,
+        "occurrences": 1,
+        "selector": "protos-root:7a1e44d6fa076fc1",
+        "source": "file:///workspaces/protos/protos/lib/core/clock/Clock.protos",
+        "start": 1152
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 58,
+        "occurrences": 2,
+        "selector": "protos-root:76bfde3a6ffda926",
+        "source": "file:///workspaces/protos/protos/lib/core/clock/Clock.protos",
+        "start": 1187
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 857,
+        "occurrences": 1,
+        "selector": "protos-root:d5218c0a2dcc6cf9",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1216
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 545,
+        "occurrences": 1,
+        "selector": "protos-root:3e752a7d21049892",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1261
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 244,
+        "occurrences": 2,
+        "selector": "protos-root:c046a6cc59169a3e",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1352
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 147,
+        "occurrences": 3,
+        "selector": "protos-root:86d70cdd6cd3c353",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1435
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 88,
+        "occurrences": 3,
+        "selector": "protos-root:3e99a0e09f001e11",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1476
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 17,
+        "occurrences": 2,
+        "selector": "protos-root:0f8be99ad2ee8248",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1525
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 44,
+        "occurrences": 2,
+        "selector": "protos-root:a009f47fc833c699",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1670
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 37,
+        "occurrences": 1,
+        "selector": "protos-root:c22a0094f70fb130",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1744
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 217,
+        "occurrences": 1,
+        "selector": "protos-root:f54eaf8cdd5b18a1",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1848
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 27,
+        "occurrences": 1,
+        "selector": "protos-root:15e0f970b5decea2",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1939
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 44,
+        "occurrences": 2,
+        "selector": "protos-root:280ac64372caa180",
+        "source": "file:///workspaces/protos/protos/lib/core/entropy/Entropy.protos",
+        "start": 1996
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 498,
+        "occurrences": 1,
+        "selector": "protos-root:023ae07b6070dc20",
+        "source": "file:///workspaces/protos/protos/lib/core/error_taxonomy.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 326,
+        "occurrences": 1,
+        "selector": "protos-root:716442a6a12dffa9",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildOutput.protos",
+        "start": 1227
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 118,
+        "occurrences": 1,
+        "selector": "protos-root:db7046ef55e5f91a",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildOutput.protos",
+        "start": 1275
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:9e04e979ba9c6320",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildOutput.protos",
+        "start": 1310
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 110,
+        "occurrences": 1,
+        "selector": "protos-root:282b975cd449a591",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildOutput.protos",
+        "start": 1435
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:9082b53f694728bc",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildOutput.protos",
+        "start": 1470
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 771,
+        "occurrences": 1,
+        "selector": "protos-root:3445800d6ae937da",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 1386
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 107,
+        "occurrences": 1,
+        "selector": "protos-root:c1e97c5d4eb6eff0",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 1436
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:0bb741d67ede5c55",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 1471
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 108,
+        "occurrences": 1,
+        "selector": "protos-root:9327fc90d90fbc68",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 1586
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:9f66b38bf337dffe",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 1621
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 108,
+        "occurrences": 1,
+        "selector": "protos-root:d341aa2ecc85c6a1",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 1737
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:8cdb12827c5539dd",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 1772
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 106,
+        "occurrences": 1,
+        "selector": "protos-root:0981bd03848639b0",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 1886
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:a36953bf3e3bb152",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 1921
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 111,
+        "occurrences": 1,
+        "selector": "protos-root:01b8e6f3a7fa87aa",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 2038
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:4daff08cd5d7dbd6",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildProcess.protos",
+        "start": 2073
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 327,
+        "occurrences": 1,
+        "selector": "protos-root:4a38099da81bf76a",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildStdin.protos",
+        "start": 1170
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 119,
+        "occurrences": 1,
+        "selector": "protos-root:740e0a44e352ab73",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildStdin.protos",
+        "start": 1218
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:d3d651ea481bb728",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildStdin.protos",
+        "start": 1253
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 110,
+        "occurrences": 1,
+        "selector": "protos-root:f3e1ac84a0ea9485",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildStdin.protos",
+        "start": 1379
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:046f9915c0025192",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ChildStdin.protos",
+        "start": 1414
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 936,
+        "occurrences": 1,
+        "selector": "protos-root:1e5bf638cad59ff1",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 1628
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 881,
+        "occurrences": 1,
+        "selector": "protos-root:fa45e25bea064c65",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 1675
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:84ad6c44faa976eb",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 1747
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 27,
+        "occurrences": 1,
+        "selector": "protos-root:be1d7fed8845bdab",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 1960
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 179,
+        "occurrences": 2,
+        "selector": "protos-root:01e0fc7abcdb9496",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 2020
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 86,
+        "occurrences": 2,
+        "selector": "protos-root:ac0ec0b529e7166b",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 2099
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 13,
+        "occurrences": 3,
+        "selector": "protos-root:5ef0eef29316226d",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 2154
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 27,
+        "occurrences": 1,
+        "selector": "protos-root:727b9f862ce6b974",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 2230
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 43,
+        "occurrences": 1,
+        "selector": "protos-root:d1c897e0b8ab9436",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 2273
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 76,
+        "occurrences": 1,
+        "selector": "protos-root:352658e8f383ff21",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 2381
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 44,
+        "occurrences": 2,
+        "selector": "protos-root:15b3bcaaff7f67de",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/Execution.protos",
+        "start": 2487
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 478,
+        "occurrences": 1,
+        "selector": "protos-root:1dafbdd8e592a674",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ExitStatus.protos",
+        "start": 1281
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 109,
+        "occurrences": 1,
+        "selector": "protos-root:30bc6914078aca2b",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ExitStatus.protos",
+        "start": 1330
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:98664451563a46b0",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ExitStatus.protos",
+        "start": 1365
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 111,
+        "occurrences": 1,
+        "selector": "protos-root:cb900b126dde499b",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ExitStatus.protos",
+        "start": 1484
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:e3b62c3f693ae256",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ExitStatus.protos",
+        "start": 1519
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 111,
+        "occurrences": 1,
+        "selector": "protos-root:4b2f157df607ae81",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ExitStatus.protos",
+        "start": 1640
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:e347a79ec11d79ad",
+        "source": "file:///workspaces/protos/protos/lib/core/execution/ExitStatus.protos",
+        "start": 1675
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 317,
+        "occurrences": 1,
+        "selector": "protos-root:b18f678db214eec6",
+        "source": "file:///workspaces/protos/protos/lib/core/filesystem/Open.protos",
+        "start": 1977
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 170,
+        "occurrences": 1,
+        "selector": "protos-root:ee2f045ce9c761d1",
+        "source": "file:///workspaces/protos/protos/lib/core/filesystem/Open.protos",
+        "start": 2122
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 753,
+        "occurrences": 1,
+        "selector": "protos-root:fe39e5da4ccab5cc",
+        "source": "file:///workspaces/protos/protos/lib/core/import.protos",
+        "start": 1800
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 427,
+        "occurrences": 1,
+        "selector": "protos-root:db8186e673320457",
+        "source": "file:///workspaces/protos/protos/lib/core/import.protos",
+        "start": 1845
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 42,
+        "occurrences": 1,
+        "selector": "protos-root:5e929e711052c3f6",
+        "source": "file:///workspaces/protos/protos/lib/core/import.protos",
+        "start": 1910
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 48,
+        "occurrences": 1,
+        "selector": "protos-root:980fc64c96521add",
+        "source": "file:///workspaces/protos/protos/lib/core/import.protos",
+        "start": 1982
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 93,
+        "occurrences": 2,
+        "selector": "protos-root:3786c18c3d67b749",
+        "source": "file:///workspaces/protos/protos/lib/core/import.protos",
+        "start": 2153
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 155,
+        "occurrences": 1,
+        "selector": "protos-root:9c4aab537ba05907",
+        "source": "file:///workspaces/protos/protos/lib/core/import.protos",
+        "start": 2317
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:45e92e84c09279b3",
+        "source": "file:///workspaces/protos/protos/lib/core/import.protos",
+        "start": 2365
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 44,
+        "occurrences": 1,
+        "selector": "protos-root:87659146052aa916",
+        "source": "file:///workspaces/protos/protos/lib/core/import.protos",
+        "start": 2507
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 1795,
+        "occurrences": 1,
+        "selector": "protos-root:5cdf5486eff32a7a",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 1401
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 1003,
+        "occurrences": 1,
+        "selector": "protos-root:6150128fb9f8f843",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 1530
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:c9fb962a3a3d586b",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 1577
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:270cad9c35a17afb",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 1724
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:315ad3a8385bc011",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 1817
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:2768ac7f732ec4ae",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 1906
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 14,
+        "occurrences": 1,
+        "selector": "protos-root:06805b36ff382dd1",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 1975
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:46752b3b835d3670",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 2039
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 70,
+        "occurrences": 1,
+        "selector": "protos-root:3b55bc49075d5909",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 2170
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 99,
+        "occurrences": 1,
+        "selector": "protos-root:8a298a89b5b1b184",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 2291
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 314,
+        "occurrences": 1,
+        "selector": "protos-root:7c23ef8f1221f01b",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 2669
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:9a97df3306a02e8d",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 2738
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 101,
+        "occurrences": 1,
+        "selector": "protos-root:d6e317e641bfe2c2",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 2857
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 25,
+        "occurrences": 1,
+        "selector": "protos-root:6391908cbc6bcdd8",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 2933
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 135,
+        "occurrences": 1,
+        "selector": "protos-root:4cf95775b376aa35",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 3017
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:07c14c9ea34b4f35",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpAddress.protos",
+        "start": 3086
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 1446,
+        "occurrences": 1,
+        "selector": "protos-root:2217aec1b2fcd0db",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 1361
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 640,
+        "occurrences": 1,
+        "selector": "protos-root:50eab260287e729e",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 1491
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:61a371405d5d3e50",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 1538
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:6f88cb8526771a20",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 1686
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:80039d685ac19194",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 1795
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:06a9c11e51a05691",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 1885
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 14,
+        "occurrences": 1,
+        "selector": "protos-root:6694cd2ae24d9d4a",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 1939
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:3ad52191310353b5",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 1969
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 316,
+        "occurrences": 1,
+        "selector": "protos-root:2ddb80345f8b5949",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 2268
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:64a209de6649b5b7",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 2338
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 101,
+        "occurrences": 1,
+        "selector": "protos-root:f41d61db121f6872",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 2458
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 25,
+        "occurrences": 1,
+        "selector": "protos-root:1e20292e86c0befe",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 2534
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 143,
+        "occurrences": 1,
+        "selector": "protos-root:de8ed3d4db27c78f",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 2618
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:fba950739b8c9ec5",
+        "source": "file:///workspaces/protos/protos/lib/core/network/IpEndpoint.protos",
+        "start": 2688
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 557,
+        "occurrences": 1,
+        "selector": "protos-root:d77b2037a3b38950",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Network.protos",
+        "start": 2309
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 341,
+        "occurrences": 1,
+        "selector": "protos-root:889d7f45bb6f6872",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Network.protos",
+        "start": 2517
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 21,
+        "occurrences": 1,
+        "selector": "protos-root:b35ce5f979e339c0",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Network.protos",
+        "start": 2612
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 18,
+        "occurrences": 1,
+        "selector": "protos-root:b19b0ef88de829de",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Network.protos",
+        "start": 2637
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 122,
+        "occurrences": 2,
+        "selector": "protos-root:461cf5c3235cac16",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Network.protos",
+        "start": 2671
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 1306,
+        "occurrences": 1,
+        "selector": "protos-root:5374481c35479f45",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 2337
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 752,
+        "occurrences": 1,
+        "selector": "protos-root:f597f538853b8a73",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 2548
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 457,
+        "occurrences": 2,
+        "selector": "protos-root:7f8859ffaf3af1b3",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 2638
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 394,
+        "occurrences": 3,
+        "selector": "protos-root:35a91c0317be3363",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 2687
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 197,
+        "occurrences": 4,
+        "selector": "protos-root:564379cf11463220",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 2866
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 26,
+        "occurrences": 5,
+        "selector": "protos-root:610e3ab6e0cfcb70",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 3015
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 44,
+        "occurrences": 2,
+        "selector": "protos-root:a1e92a283c824abc",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 3167
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 34,
+        "occurrences": 1,
+        "selector": "protos-root:711bec4525871a4d",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 3241
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 218,
+        "occurrences": 1,
+        "selector": "protos-root:7b92d2ed65f9b3f0",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 3417
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 27,
+        "occurrences": 1,
+        "selector": "protos-root:8b14afcc3dbb3669",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 3509
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 44,
+        "occurrences": 2,
+        "selector": "protos-root:d80a01b5b3364435",
+        "source": "file:///workspaces/protos/protos/lib/core/network/Resolver.protos",
+        "start": 3566
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 29,
+        "occurrences": 1,
+        "selector": "protos-root:4b7e22c153a4b185",
+        "source": "file:///workspaces/protos/protos/lib/core/network/TcpAcceptor.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 250,
+        "occurrences": 1,
+        "selector": "protos-root:c3f666382465e5dd",
+        "source": "file:///workspaces/protos/protos/lib/core/network/TcpConnection.protos",
+        "start": 1015
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 81,
+        "occurrences": 1,
+        "selector": "protos-root:24fca67711396448",
+        "source": "file:///workspaces/protos/protos/lib/core/network/TcpConnection.protos",
+        "start": 1176
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:09bd62579d68c627",
+        "source": "file:///workspaces/protos/protos/lib/core/network/TcpConnection.protos",
+        "start": 1199
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 29,
+        "occurrences": 1,
+        "selector": "protos-root:2f7491a5bdba5fe2",
+        "source": "file:///workspaces/protos/protos/lib/core/network/TcpListener.protos",
+        "start": 1015
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 1542,
+        "occurrences": 1,
+        "selector": "protos-root:daae7e53f5d653f0",
+        "source": "file:///workspaces/protos/protos/lib/core/prelude.protos",
+        "start": 1015
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 79,
+        "occurrences": 1,
+        "selector": "protos-root:fada205850060a06",
+        "source": "file:///workspaces/protos/protos/lib/core/prelude.protos",
+        "start": 1412
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 16,
+        "occurrences": 1,
+        "selector": "protos-root:1f998061c38e724b",
+        "source": "file:///workspaces/protos/protos/lib/core/prelude.protos",
+        "start": 1447
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 1337,
+        "occurrences": 1,
+        "selector": "protos-root:2cb848c30149695f",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 1350
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 142,
+        "occurrences": 1,
+        "selector": "protos-root:3f1c7fcb72ccef4f",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 1409
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 58,
+        "occurrences": 2,
+        "selector": "protos-root:e45d8648c87c7dff",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 1444
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 479,
+        "occurrences": 1,
+        "selector": "protos-root:65138824c212cd25",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 1601
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 176,
+        "occurrences": 2,
+        "selector": "protos-root:c12f3c3bb60cceb6",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 1694
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 79,
+        "occurrences": 3,
+        "selector": "protos-root:9f3ad3c70d3aa399",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 1777
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 20,
+        "occurrences": 2,
+        "selector": "protos-root:9e4c4d7a780562dd",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 1818
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 44,
+        "occurrences": 2,
+        "selector": "protos-root:ad70bf29e734825f",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 1947
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 34,
+        "occurrences": 1,
+        "selector": "protos-root:bfad01e5a6553966",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 2021
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 550,
+        "occurrences": 1,
+        "selector": "protos-root:3f654ab71023ccf2",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 2129
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 213,
+        "occurrences": 2,
+        "selector": "protos-root:63341316d86b4bc5",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 2243
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 116,
+        "occurrences": 3,
+        "selector": "protos-root:2645401a61ca0b96",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 2326
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 57,
+        "occurrences": 2,
+        "selector": "protos-root:3ddab6f9e5c7918b",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 2367
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 44,
+        "occurrences": 2,
+        "selector": "protos-root:e7163311930eaf02",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 2533
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 47,
+        "occurrences": 1,
+        "selector": "protos-root:865dc10c54106163",
+        "source": "file:///workspaces/protos/protos/lib/core/timing/Timing.protos",
+        "start": 2607
+      },
+      {
+        "kind": "TOP_LEVEL",
+        "length": 722,
+        "occurrences": 1,
+        "selector": "protos-root:f528dea037d92f57",
+        "source": "truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos",
+        "start": 1033
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 703,
+        "occurrences": 2,
+        "selector": "protos-root:e87dfc7ff5eb6c0e",
+        "source": "truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos",
+        "start": 1050
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 499,
+        "occurrences": 2,
+        "selector": "protos-root:b9d5f448fa7988ab",
+        "source": "truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos",
+        "start": 1234
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 351,
+        "occurrences": 2,
+        "selector": "protos-root:570d8203f8a4dd16",
+        "source": "truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos",
+        "start": 1304
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 24,
+        "occurrences": 2,
+        "selector": "protos-root:c136c9679cec463e",
+        "source": "truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos",
+        "start": 1378
+      },
+      {
+        "kind": "CLOSURE",
+        "length": 34,
+        "occurrences": 2,
+        "selector": "protos-root:979cf32fa69e1fcc",
+        "source": "truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos",
+        "start": 1440
+      }
+    ],
+    "schema": 1,
+    "scope": "all-catalogued-semantic-roots",
+    "status": "AVAILABLE"
+  },
+  "surface": "canonical",
+  "timing_evidence": "NONE",
+  "timing_explanation": "Compilation instrumentation changes execution cost; sample timings are not benchmark measurements.",
+  "unavailable_roots": [
+    {
+      "compilation_ids": [
+        3958
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "org.graalvm.polyglot.Value<ProtosHostExecutableClosure>.execute",
+      "normalized_label": "org.graalvm.polyglot.Value<ProtosHostExecutableClosure>.execute",
+      "observed_tiers": [
+        1
+      ],
+      "reason": "REQUESTED_TIER_NOT_OBSERVED",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:381"
+    },
+    {
+      "compilation_ids": [
+        3526,
+        3611,
+        3665,
+        3747,
+        3798,
+        3805,
+        3823,
+        3827,
+        3858,
+        3859,
+        3896,
+        3899,
+        3917,
+        3919,
+        3927,
+        3934,
+        3939,
+        3941
+      ],
+      "cross_run_identity": "UNIQUE",
+      "label": "protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1234+499]",
+      "normalized_label": "protos-root:b9d5f448fa7988ab[CLOSURE|truffle:844b54812fa8035cf68596e670097933fc61794e793e6a9d776cdf90822a7e66//workspaces/protos-benchmarks/cases/integer-mixing-loop/integer-mixing-loop.protos|1234+499]",
+      "observed_tiers": [
+        1,
+        2
+      ],
+      "reason": "TIER_COMPILATION_AMBIGUOUS",
+      "requested_tier": 2,
+      "status": "UNAVAILABLE",
+      "target": "1:378"
+    }
+  ],
+  "workload": "integer-mixing-loop"
+}

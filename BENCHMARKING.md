@@ -25,6 +25,71 @@ The active surface definitions reside in `harness/policy/cases.json`:
 The adapters share result normalization and the measurement engine. The
 retired `dynamic` and `prepared` Protos adapters are not selectable.
 
+### Mixed integer execution workloads
+
+`integer-mixing-loop`, `integer-mixing-loop-staged` and
+`integer-mixing-closure` each construct a fresh four-element Array per
+invocation and execute 256 blocks of 64 rounds (16,384 inner iterations).
+Each has the catalog expected result `124195751`. They are small numeric
+kernels motivated by the PERF080 SHA-256 investigation, without implementing
+SHA-256, encoding, asynchronous suspension or Task scheduling.
+
+The principal `integer-mixing-loop` preserves nested numeric expressions,
+conditional results, indexed reads/writes and declarations inside the loops.
+The staged companion preserves the operation and Array-access order, both
+branches and all loop bounds, but names intermediate numeric values and
+indexed operands where they are evaluated. Existing Protos declarations keep
+their lexical ownership; new declarations stay in the corresponding loop or
+conditional body. This comparison does not isolate boxing: explicit lexical
+bindings can also affect compiler admission and physical root selection.
+The closure companion keeps the principal's nested expressions and moves the
+inner round loop into an explicit closure created inside each outer iteration
+and invoked once. It captures and updates `a` and uses the captured Array,
+mask and block index. Python uses `nonlocal a`; Ruby uses a capturing lambda.
+Python and Ruby follow their native local-variable scope rules, which do not
+provide the same loop/conditional block scopes as Protos and JavaScript.
+Declarations/assignments remain at corresponding execution locations; lexical
+cell representations are not asserted to be identical across languages.
+
+All implementations retain the additions, XOR, masks and both shifts,
+including the unmasked left-shift intermediate above 32 bits. Protos uses
+integer operators; Python and Ruby use exact integer arithmetic. JavaScript
+uses BigInt constants, counters, Array elements and arithmetic throughout:
+Number bitwise operators would truncate to 32 bits, and Number arithmetic
+cannot represent all intermediate integers exactly. Only exact indexes in
+the range 0–3 are converted to Number for Array access, and the masked final
+checksum is converted to Number at the return boundary for the existing
+adapter. This is an algorithm-equivalent comparison with different numeric
+representations, not a comparison of identical primitive storage.
+
+These cases inherit the existing policies without overrides: catalog
+`jvm_sample_calls` defaults to 1; smoke timing uses 2 warmup and 3 steady
+samples of one call; reference timing uses 60 warmup and 10 steady samples
+of one call. Reference JFR inherits 20 warmup and 10 steady samples of 1,000
+calls; smoke JFR inherits one warmup and one steady sample of one call.
+The million-call primitive policies do not apply.
+
+Source constructs do not prove that boxing, closure allocations, lexical
+cells, physical roots or continuation composition survive lowering or partial
+evaluation, or that OSR activates. Later correctness-gated timing, JFR and
+graph analysis through the existing harness must establish those facts.
+No result from these kernels alone establishes whole-language performance.
+
+With the existing local runtime images and prepared dependencies available,
+the initial checks are catalog/policy validation and correctness across all
+four languages:
+
+```sh
+make validate
+make correctness CASE=integer-mixing-loop LANGUAGE=all
+make correctness CASE=integer-mixing-loop-staged LANGUAGE=all
+make correctness CASE=integer-mixing-closure LANGUAGE=all
+```
+
+Require all twelve correctness checks to report PASS before any smoke,
+reference timing or profiling. These editing-only additions have not been
+executed or measured.
+
 ## Source, runtime and host identity
 
 Reference evidence identifies the exact source state and Git revision of

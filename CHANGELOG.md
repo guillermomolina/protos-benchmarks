@@ -6,6 +6,9 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- `benchmark.py measure` forwards repeated `--jvm-option` values to the
+  measured JVM. Runs with options keep their own result identity and are
+  never reference-eligible. Default behavior is unchanged.
 - Replaced retained compilation graphs with compact, validated structural
   metrics. Migrated 936 graph pairs, preserving 1,195 original JSON reports
   byte-for-byte and verifying 916 graph references. Recovered metrics for

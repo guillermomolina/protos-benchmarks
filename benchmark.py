@@ -379,6 +379,10 @@ def run_measurement(args, command):
             if command == "correctness":
                 arguments.append("--correctness-only")
 
+            if command == "measure":
+                for option in args.jvm_option:
+                    arguments.append(f"--jvm-option={option}")
+
             if args.remeasure:
                 arguments.append("--remeasure")
 

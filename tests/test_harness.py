@@ -904,3 +904,64 @@ class ColdJvmOptionForwardingTest(unittest.TestCase):
             1,
         )
         self.assertNotIn("--jvm-option", forwarded)
+
+
+class MeasureJvmOptionForwardingTest(unittest.TestCase):
+    def forwarded(self, command, *options):
+        args = h.parse_args([
+            command,
+            "--case", "method-call",
+            "--language", "protos",
+            *(f"--jvm-option={option}" for option in options),
+        ])
+
+        with (
+            mock.patch.object(
+                h, "podman_binary", return_value="podman"
+            ),
+            mock.patch.object(h, "require_image"),
+            mock.patch.object(
+                h, "image_identity", return_value="sha256:fake"
+            ),
+            mock.patch.object(
+                h, "product_directory",
+                return_value=ROOT / "fake-product"
+            ),
+            mock.patch.object(
+                h, "run_container", return_value=0
+            ) as runner,
+        ):
+            self.assertEqual(h.run_measurement(args, command), 0)
+
+        return runner.call_args.args[3]
+
+    def test_repeated_options_reach_measure_in_order(self):
+        first = "-Dpolyglot.engine.MultiTier=false"
+        second = "-Dpolyglot.engine.TraceCompilation=true"
+
+        forwarded = self.forwarded("measure", first, second)
+
+        options = [
+            item for item in forwarded
+            if item.startswith("--jvm-option")
+        ]
+        self.assertEqual(
+            options,
+            [f"--jvm-option={first}", f"--jvm-option={second}"],
+        )
+
+    def test_measure_without_options_forwards_none(self):
+        forwarded = self.forwarded("measure")
+
+        self.assertFalse(
+            any(item.startswith("--jvm-option") for item in forwarded)
+        )
+
+    def test_correctness_does_not_forward_options(self):
+        forwarded = self.forwarded(
+            "correctness", "-Dpolyglot.engine.MultiTier=false"
+        )
+
+        self.assertFalse(
+            any(item.startswith("--jvm-option") for item in forwarded)
+        )

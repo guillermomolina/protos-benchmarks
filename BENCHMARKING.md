@@ -137,6 +137,22 @@ evidence still fail the correctness and validity checks. Optional JFR
 and compilation diagnostics can perturb timing and are separate from
 uninstrumented reference measurements.
 
+Reference timing runs three independent timing JVM processes per
+measurement (`forks` in the timing policy; smoke uses one), after a single
+correctness check in the same container. Some runtimes settle per process
+into different stable levels: GraalPy primitives were observed at about
+31 ns or about 335 ns per call for the same source, and other runtimes vary
+by roughly 7-27% between processes. Each process applies the per-process
+minimum above; the reported value is the process whose minimum is the lower
+median of all process minima. `summary.json` retains every process under
+`forks` (per-process minima, spread ratio, cold values and full samples),
+and each process keeps its raw log (`raw/timing.log`,
+`raw/timing-fork-N.log`). A workload may raise `forks` in its policy;
+`--forks`/`FORKS=` is a command-line override and therefore never
+reference-eligible. JFR profiles and diagnostics always use one timing
+process. Cold is reported from the selected process; `forks.cold_median_ns`
+gives the median across processes.
+
 Cold and hot are distinct phases, not the `smoke` and `reference` stages:
 `--temperature cold|hot|both` selects the requested reported phase. Cold
 is the first guest invocation after Polyglot context setup; it is not

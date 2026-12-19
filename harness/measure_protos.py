@@ -234,6 +234,20 @@ def resolve_policy(
     if kind == "timing":
         result["selection"] = "minimum-observed-steady-v1"
 
+        # Independent timing JVM processes per measurement. Each process
+        # applies the per-process selection above; with more than one, the
+        # reported value is the process whose minimum is the lower median of
+        # all process minima, so process-level variation stays visible.
+        forks = merged.get("forks", 1)
+
+        if not isinstance(forks, int) or isinstance(forks, bool) or forks < 1:
+            raise UsageError(f"invalid {kind} policy forks={forks!r}")
+
+        result["forks"] = forks
+
+        if forks > 1:
+            result["fork_selection"] = "lower-median-fork-minimum-v1"
+
     return result
 
 
@@ -1217,6 +1231,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--steady", type=int, help="diagnostic override")
     parser.add_argument("--sample-calls", type=int, help="diagnostic override")
     parser.add_argument(
+        "--forks",
+        type=int,
+        help="override the number of timing JVM processes (never "
+        "reference-eligible)",
+    )
+    parser.add_argument(
         "--jvm-option",
         action="append",
         default=[],
@@ -1543,7 +1563,27 @@ def measure(args: argparse.Namespace) -> int:
         "steady_iterations": args.steady,
         "sample_calls": args.sample_calls,
     }
-    timing_policy = resolve_policy(cases, args.workload, args.stage, "timing", overrides)
+    timing_overrides = {**overrides, "forks": args.forks}
+    timing_policy = resolve_policy(
+        cases, args.workload, args.stage, "timing", timing_overrides
+    )
+    single_process = (
+        args.profile != "none"
+        or args.diagnostic
+        or args.diagnostic_jit
+        or args.diagnostic_affinity
+    )
+
+    if single_process and timing_policy["forks"] > 1:
+        if args.forks is not None:
+            raise UsageError(
+                "--forks cannot be combined with profiling or diagnostics"
+            )
+
+        timing_policy["forks"] = 1
+        timing_policy.pop("fork_selection", None)
+        timing_policy["forks_reason"] = "single-process-profile-or-diagnostic"
+
     jfr_policy = (
         resolve_policy(cases, args.workload, args.stage, "jfr", overrides)
         if args.profile == "jfr"
@@ -1985,6 +2025,74 @@ def measure(args: argparse.Namespace) -> int:
             "ns_per_call": timing["steady_amortized_min_ns_per_call"],
             "convergence_required": False,
         }
+        timing["fork_index"] = 1
+        fork_timings = [timing]
+
+        # Further independent timing processes, after the single
+        # correctness check. Profiles and diagnostics always use one.
+        for fork in range(2, timing_policy["forks"] + 1):
+            fork_log = raw / f"timing-fork-{fork}.log"
+            code, out = run_logged(
+                java_command(
+                    runtime_cp,
+                    main_class,
+                    system_properties,
+                    timing_jvm_options,
+                    [
+                        "measure",
+                        core_arg,
+                        str(workload_source),
+                        str(timing_policy["warmup_iterations"]),
+                        str(timing_policy["steady_iterations"]),
+                        str(timing_policy["sample_calls"]),
+                        "-",
+                    ],
+                    timing_cpu,
+                ),
+                fork_log,
+            )
+            parsed = jvm_matrix.parse_output(out) if code == 0 else None
+
+            if parsed is None or parsed["result"] != expected:
+                raise InvalidMeasurement("TIMING_RUN_FAILED", str(fork_log))
+
+            fork_timing = timing_summary(parsed)
+            fork_min = fork_timing["steady_min_ns"]
+            fork_timing["selection"] = {
+                **timing["selection"],
+                "sample_index": fork_timing["steady_ns"].index(fork_min) + 1,
+                "elapsed_ns": fork_min,
+                "sample_calls": fork_timing["sample_calls"],
+                "ns_per_call": fork_timing["steady_amortized_min_ns_per_call"],
+            }
+            fork_timing["fork_index"] = fork
+            fork_timings.append(fork_timing)
+
+        if len(fork_timings) > 1:
+            minima = [
+                item["steady_amortized_min_ns_per_call"]
+                for item in fork_timings
+            ]
+            colds = [item["cold_ns"] for item in fork_timings]
+            selected_min = statistics.median_low(minima)
+            timing = fork_timings[minima.index(selected_min)]
+            summary["forks"] = {
+                "count": len(fork_timings),
+                "selection": "lower-median-fork-minimum-v1",
+                "selected_fork_index": timing["fork_index"],
+                "steady_min_ns_per_call": minima,
+                "steady_min_spread_ratio": (
+                    max(minima) / min(minima) if min(minima) > 0 else None
+                ),
+                "cold_ns": colds,
+                "cold_median_ns": statistics.median(colds),
+                "processes": fork_timings,
+            }
+            emit("FORKS", len(fork_timings))
+            emit(
+                "FORK_STEADY_MIN_NS_PER_CALL",
+                ",".join(f"{value:.3f}" for value in minima),
+            )
 
         summary["timing"] = timing
 

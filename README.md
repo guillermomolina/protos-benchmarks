@@ -76,7 +76,9 @@ compilation units: do not combine their graph totals without call evidence.
 Use `--temperature cold|hot|both` independently of `--stage smoke|reference`.
 Cold is the first guest invocation after context initialization, not JVM
 startup; hot selects the minimum observed per-call time among the steady
-samples, without a convergence gate. Both phases and all raw samples are
+samples, without a convergence gate. Reference timing repeats this in three
+separate JVM processes and reports the lower-median process (see
+`BENCHMARKING.md`). Both phases and all raw samples are
 captured together. Existing valid results are reused when the exact
 implementation version, source/producer, immutable container image, Java,
 host/CPU, case and measurement policy identities match, unless

@@ -41,6 +41,7 @@ BYTECODE_VERSION ?=
 FIRST_THRESHOLD ?= 100
 LAST_THRESHOLD ?=
 JVM_OPTION ?=
+FORKS ?=
 SURFACE ?= canonical
 CPU ?=
 OUTPUT ?=
@@ -59,6 +60,7 @@ ARGS = --case "$(CASE)" --language "$(LANGUAGE)" --stage "$(STAGE)" \
        $(if $(strip $(GRAALPY_VERSION)),--python-version "$(GRAALPY_VERSION)",) \
        $(if $(strip $(TRUFFLERUBY_VERSION)),--ruby-version "$(TRUFFLERUBY_VERSION)",) \
        $(if $(strip $(CPU)),--cpu "$(CPU)",) \
+       $(if $(strip $(FORKS)),--forks "$(FORKS)",) \
        $(if $(strip $(OUTPUT)),--output "$(OUTPUT)",)
 
 .PHONY: image-build-ruby image-status-ruby case-index case-index-check

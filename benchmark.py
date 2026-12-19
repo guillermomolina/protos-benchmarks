@@ -113,6 +113,13 @@ def validate():
                     raise HarnessError(
                         f"Invalid {stage}/{kind}/{key}"
                     )
+            forks = values.get("forks", 1)
+            if (
+                not isinstance(forks, int)
+                or isinstance(forks, bool)
+                or forks < 1
+            ):
+                raise HarnessError(f"Invalid {stage}/{kind}/forks")
 
     for identifier in policy.get("workloads", {}):
         if identifier not in ids:
@@ -382,6 +389,9 @@ def run_measurement(args, command):
             if command == "measure":
                 for option in args.jvm_option:
                     arguments.append(f"--jvm-option={option}")
+
+                if args.forks is not None:
+                    arguments.extend(["--forks", str(args.forks)])
 
             if args.remeasure:
                 arguments.append("--remeasure")
@@ -871,6 +881,7 @@ def parse_args(argv=None):
     parser.add_argument("--first-threshold", type=int, default=100)
     parser.add_argument("--last-threshold", type=int)
     parser.add_argument("--jvm-option", action="append", default=[])
+    parser.add_argument("--forks", type=int)
     parser.add_argument("--image", default=DEFAULT_IMAGE)
     parser.add_argument("--protos-image", default=DEFAULT_PROTOS_IMAGE)
     parser.add_argument("--ruby-image", default=DEFAULT_RUBY_IMAGE)

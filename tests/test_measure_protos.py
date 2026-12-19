@@ -983,6 +983,129 @@ class DriverTest(unittest.TestCase):
         self.assertTrue(any(o.startswith("-XX:FlightRecorderOptions") for o in measure_calls[1]))
         self.assertFalse(any(o.startswith("-XX:FlightRecorderOptions") for o in measure_calls[0]))
 
+    def timing_calls(self):
+        return [
+            call for call in self.fakes.java_calls
+            if "measure" in call
+        ]
+
+    def test_reference_runs_three_timing_processes_after_one_correctness(self):
+        code, lines = self.run_driver("--stage", "reference")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(lines["FORKS"], "3")
+        self.assertEqual(len(self.timing_calls()), 3)
+        self.assertEqual(
+            1,
+            sum("correctness" in call for call in self.fakes.java_calls),
+        )
+
+        record = Path(lines["RESULT"])
+        summary = json.loads((record / "summary.json").read_text())
+        metadata = json.loads((record / "metadata.json").read_text())
+
+        self.assertTrue((record / "raw/timing.log").is_file())
+        self.assertTrue((record / "raw/timing-fork-2.log").is_file())
+        self.assertTrue((record / "raw/timing-fork-3.log").is_file())
+        self.assertEqual(3, summary["forks"]["count"])
+        self.assertEqual(3, len(summary["forks"]["processes"]))
+        self.assertEqual(3, metadata["timing_policy"]["forks"])
+        self.assertTrue(metadata["reference_eligible"])
+
+    def test_reported_process_is_lower_median_of_process_minima(self):
+        original = self.fakes.run_logged
+        minima = iter((300, 30, 90))
+
+        def varied(command, log):
+            code, out = original(command, log)
+
+            if "measure" in command:
+                value = next(minima)
+                before = "sample phase=steady iteration=10 elapsed_ns=100"
+                out = out.replace(
+                    before,
+                    f"sample phase=steady iteration=10 elapsed_ns={value}",
+                    1,
+                )
+                out = out.replace("elapsed_ns=100", f"elapsed_ns={value * 2}")
+                log.write_text(out)
+
+            return code, out
+
+        mp.run_logged = varied
+
+        code, lines = self.run_driver("--stage", "reference")
+
+        self.assertEqual(code, 0)
+
+        summary = json.loads(
+            (Path(lines["RESULT"]) / "summary.json").read_text()
+        )
+        forks = summary["forks"]
+        calls = summary["timing"]["sample_calls"]
+
+        self.assertEqual(
+            [300 / calls, 30 / calls, 90 / calls],
+            forks["steady_min_ns_per_call"],
+        )
+        self.assertEqual(3, forks["selected_fork_index"])
+        self.assertEqual(3, summary["timing"]["fork_index"])
+        self.assertEqual(90, summary["timing"]["steady_min_ns"])
+        self.assertAlmostEqual(10.0, forks["steady_min_spread_ratio"])
+
+    def test_smoke_uses_one_timing_process(self):
+        code, lines = self.run_driver()
+
+        self.assertEqual(code, 0)
+        self.assertNotIn("FORKS", lines)
+        self.assertEqual(len(self.timing_calls()), 1)
+
+        summary = json.loads(
+            (Path(lines["RESULT"]) / "summary.json").read_text()
+        )
+
+        self.assertNotIn("forks", summary)
+
+    def test_fork_override_is_not_reference_eligible(self):
+        code, lines = self.run_driver("--stage", "reference", "--forks", "2")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(len(self.timing_calls()), 2)
+        self.assertFalse(self.metadata(lines)["reference_eligible"])
+
+    def test_profile_keeps_single_timing_process(self):
+        code, lines = self.run_driver(
+            "--stage", "reference", "--profile", "jfr"
+        )
+
+        self.assertEqual(code, 0)
+
+        timing = [
+            call for call in self.timing_calls()
+            if not any(
+                option.startswith("-XX:FlightRecorderOptions")
+                for option in call
+            )
+        ]
+
+        self.assertEqual(len(timing), 1)
+        self.assertEqual(
+            "single-process-profile-or-diagnostic",
+            self.metadata(lines)["timing_policy"]["forks_reason"],
+        )
+
+    def test_fork_override_rejected_with_profile(self):
+        with self.assertRaises(mp.UsageError):
+            with contextlib.redirect_stdout(io.StringIO()):
+                mp.measure(mp.parse_args([
+                    "--dir", str(self.product),
+                    "--workload", WORKLOAD,
+                    "--stage", "reference",
+                    "--profile", "jfr",
+                    "--forks", "3",
+                    "--output", str(self.output),
+                ]))
+
     def test_reference_policy_comes_from_case_data(self):
         cases = mp.load_cases()
         timing = mp.resolve_policy(cases, WORKLOAD, "reference", "timing", {})

@@ -6,6 +6,12 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- Reference timing now runs three independent timing JVM processes per
+  measurement after one correctness check, retains all of them, and reports
+  the process with the lower-median minimum. Added the `forks` timing policy
+  key, `--forks`/`FORKS=` (diagnostic override) and a single-process rule for
+  JFR profiles and diagnostics. Motivated by GraalPy process-level
+  bimodality. Results measured with one process are not reused.
 - Added `harness/case_index.py` (`make case-index`, `make case-index-check`)
   to regenerate `results/current-case-index.json.gz` from tracked results.
   It reproduces the original PERF051 index byte-for-byte; the index now also

@@ -61,7 +61,7 @@ ARGS = --case "$(CASE)" --language "$(LANGUAGE)" --stage "$(STAGE)" \
        $(if $(strip $(CPU)),--cpu "$(CPU)",) \
        $(if $(strip $(OUTPUT)),--output "$(OUTPUT)",)
 
-.PHONY: image-build-ruby image-status-ruby
+.PHONY: image-build-ruby image-status-ruby case-index case-index-check
 .PHONY: help validate correctness measure smoke graphs-capture graphs-analyze graphs-summarize graphs-verify image-status image-build peer-prepare cold-capture cold-analyze cold-summarize bytecode-capture structural-report bytecode-prepare product-prepare runtime-prepare
 
 help:
@@ -69,6 +69,12 @@ help:
 
 validate:
 	@$(PYTHON) $(HARNESS) validate
+
+case-index:
+	@$(PYTHON) harness/case_index.py
+
+case-index-check:
+	@$(PYTHON) harness/case_index.py --check
 
 correctness:
 	@$(PYTHON) $(HARNESS) correctness $(ARGS)

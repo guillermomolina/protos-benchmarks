@@ -107,8 +107,10 @@ with the 25.6 peers.
 Retained results are measurements, detailed structural metrics and their
 provenance, not compiler graphs. Existing reports remain at their original
 paths under `results/reference/` and `results/peer-baselines/`.
-`results/current-case-index.json.gz` indexes the migrated cases and
-`results/history/` contains recovered historical metrics and the migration
+`results/current-case-index.json.gz` indexes the retained cases by
+campaign, workload and language. After staging newly retained evidence,
+regenerate it with `make case-index`; `make case-index-check` fails when it
+is out of date. `results/history/` contains recovered historical metrics and the migration
 manifest, including original producer revisions and artifact digests.
 
 Use `graphs-analyze` or `cold-analyze` to turn temporary BGV captures into

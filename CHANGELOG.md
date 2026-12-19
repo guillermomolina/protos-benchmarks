@@ -6,6 +6,10 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- Added `harness/case_index.py` (`make case-index`, `make case-index-check`)
+  to regenerate `results/current-case-index.json.gz` from tracked results.
+  It reproduces the original PERF051 index byte-for-byte; the index now also
+  covers PERF080 and the 2026-12-19 cross-language comparison.
 - The Makefile no longer inherits `LANGUAGE` from the environment, where it
   is the gettext locale variable; only a command-line value selects the
   benchmark language (default `all`).

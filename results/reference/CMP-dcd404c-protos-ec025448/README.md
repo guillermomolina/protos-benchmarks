@@ -15,6 +15,20 @@ convergence is not required by the measurement policy, so the minimum is not a
 statistically established steady state. These kernels do not establish
 whole-language performance.
 
+## Known limitation: GraalPy process-level bimodality
+
+A post-campaign diagnostic (2026-12-19, same host, not retained as evidence)
+found that GraalPy primitive workloads settle per JVM process into one of two
+stable levels, about 31 ns or about 335 ns per call, for the same source: six
+separate `primitive-if-true` processes gave three of each. The level holds
+through warmup and steady state, so the per-process minimum does not reveal it.
+This campaign measures one process per workload, so the GraalPy primitive rows
+are single draws from that distribution: differences between them (for
+example `primitive-if-false` 324.8 ns vs `primitive-if-true` 31.2 ns) are not
+workload effects and must not be compared. Whether other runtimes show
+process-level variation has not yet been checked. The retained data are
+unchanged.
+
 ## Hot steady state, minimum ns per call
 
 | Workload | protos | js | python | ruby | protos / best peer |

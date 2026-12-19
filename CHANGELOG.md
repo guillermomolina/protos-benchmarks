@@ -6,6 +6,10 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- Raised the default reference timing warmup from 1,000 to 10,000 calls for
+  the nine one-call-per-sample workloads. Even with two cores, a Protos
+  `integer-mixing-loop` root Tier 2 compilation queued behind a loop OSR
+  compilation outlasted 1,000 calls in one of three processes (PERF082).
 - Measurement JVMs now run on the selected CPU plus a CPU on a different
   physical core (`host.jvm_cpus`), instead of one CPU. With one CPU,
   background JIT compilation competed with the measured guest, and queued

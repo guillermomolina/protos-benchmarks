@@ -6,6 +6,9 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- The Makefile no longer inherits `LANGUAGE` from the environment, where it
+  is the gettext locale variable; only a command-line value selects the
+  benchmark language (default `all`).
 - Updated the Ruby peer to TruffleRuby 40.1.1 on the same digest-pinned
   GraalVM CE 25.6.5.1 base as the other runners (previously 40.0.0 on
   25.3.4.1). Existing Ruby measurements remain historical evidence.

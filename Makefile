@@ -17,7 +17,11 @@ PYTHON ?= python3
 HARNESS := benchmark.py
 
 CASE ?= primitive-return-literal
-LANGUAGE ?= all
+# LANGUAGE is also the gettext locale variable; never inherit it from the
+# environment. Only a command-line value selects the benchmark language.
+ifneq ($(origin LANGUAGE),command line)
+LANGUAGE := all
+endif
 PROTOS_VERSION ?=
 GRAALJS_VERSION ?=
 GRAALPY_VERSION ?=

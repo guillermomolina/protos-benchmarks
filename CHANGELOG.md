@@ -6,6 +6,11 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- Measurement JVMs now run on the selected CPU plus a CPU on a different
+  physical core (`host.jvm_cpus`), instead of one CPU. With one CPU,
+  background JIT compilation competed with the measured guest, and queued
+  root Tier 2 compilations waited behind OSR compilations (PERF082,
+  protos#1558). Results measured on one CPU are not reused.
 - Raised the default reference timing warmup from 60 to 1,000 calls. It
   applies to the nine one-call-per-sample workloads (`bubble-sort`,
   `factorial`, `fibonacci`, `integer-loop`, `integer-switch`, `method-call`

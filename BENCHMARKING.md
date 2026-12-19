@@ -155,6 +155,19 @@ reference-eligible. JFR profiles and diagnostics always use one timing
 process. Cold is reported from the selected process; `forks.cold_median_ns`
 gives the median across processes.
 
+Measurement JVMs run on two CPUs of different physical cores: the selected
+CPU (`--cpu`/`CPU=`) and the lowest other allowed CPU that is not its SMT
+sibling (`taskset -c <cpu>,<second-core-cpu>`, recorded as
+`host.jvm_cpus`). Pinning the whole JVM to one CPU made background JIT
+compilation compete with the measured guest: in PERF082 (protos#1558) a
+queued root Tier 2 compilation waited behind a loop OSR compilation for
+hundreds of calls, so most Protos `integer-mixing-loop` processes stayed at
+Tier 1 (about 255 µs vs 39 µs per call). The measured thread is not pinned
+inside the JVM, because Truffle creates compiler threads on demand and they
+would inherit its single-CPU mask. Diagnostic affinity profiles A and C keep
+their own layouts. Measurement fails when no second physical core is
+available.
+
 Cold and hot are distinct phases, not the `smoke` and `reference` stages:
 `--temperature cold|hot|both` selects the requested reported phase. Cold
 is the first guest invocation after Polyglot context setup; it is not

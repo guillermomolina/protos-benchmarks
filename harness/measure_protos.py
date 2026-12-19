@@ -457,7 +457,44 @@ def choose_cpu(requested: int | None) -> tuple[int, list[int], list[int]]:
     return cpu, siblings, allowed
 
 
-def host_identity(cpu: int, siblings: list[int], allowed: list[int]) -> dict[str, object]:
+def choose_second_core_cpu(
+    cpu: int, siblings: list[int], allowed: list[int]
+) -> int:
+    """Lowest allowed CPU on a different physical core than ``cpu``.
+
+    Measurement JVMs run on ``cpu`` plus this CPU, so JIT compiler, GC and
+    other runtime threads do not have to share one core with the measured
+    guest. An SMT sibling of ``cpu`` would still share that core.
+    """
+    for candidate in allowed:
+        if candidate in siblings:
+            continue
+
+        siblings_file = Path(
+            f"/sys/devices/system/cpu/cpu{candidate}/topology/thread_siblings_list"
+        )
+
+        if siblings_file.exists() and cpu in jvm_matrix.parse_cpu_list(
+            siblings_file.read_text()
+        ):
+            continue
+
+        return candidate
+
+    raise UsageError(
+        f"measurement needs a second physical core besides CPU {cpu}; "
+        f"allowed CPUs: {allowed}"
+    )
+
+
+def host_identity(
+    cpu: int,
+    siblings: list[int],
+    allowed: list[int],
+    second_core_cpu: int | None = None,
+) -> dict[str, object]:
+    jvm_cpus = [cpu] if second_core_cpu is None else [cpu, second_core_cpu]
+
     return {
         "os": platform.system(),
         "kernel": platform.release(),
@@ -467,7 +504,12 @@ def host_identity(cpu: int, siblings: list[int], allowed: list[int]) -> dict[str
         "cpu": cpu,
         "cpu_siblings": siblings,
         "process_affinity": allowed,
-        "affinity_policy": "taskset -c <cpu>",
+        "jvm_cpus": jvm_cpus,
+        "affinity_policy": (
+            "taskset -c <cpu>"
+            if second_core_cpu is None
+            else "taskset -c <cpu>,<second-core-cpu>"
+        ),
         "container": Path("/.dockerenv").exists()
         or Path("/run/.containerenv").exists(),
     }
@@ -932,7 +974,7 @@ def java_command(
     system_properties: list[str],
     jvm_options: list[str],
     arguments: list[str],
-    cpu: int | None,
+    cpu: int | str | None,
 ) -> list[str]:
     command = [
         "java",
@@ -1637,8 +1679,19 @@ def measure(args: argparse.Namespace) -> int:
     # Resolve the execution identity before result reuse. A changed JVM,
     # container image, host, affinity or CPU cannot reuse older timing.
     cpu, siblings, allowed = choose_cpu(args.cpu)
+    # Diagnostic affinity profiles own their CPU layout. Every other
+    # measurement JVM gets a second physical core, so background JIT
+    # compilation does not compete with the measured guest for one CPU.
+    second_core_cpu = (
+        None
+        if args.diagnostic_affinity
+        else choose_second_core_cpu(cpu, siblings, allowed)
+    )
+    jvm_cpus = (
+        str(cpu) if second_core_cpu is None else f"{cpu},{second_core_cpu}"
+    )
     runtime_java = java_identity()
-    runtime_host = host_identity(cpu, siblings, allowed)
+    runtime_host = host_identity(cpu, siblings, allowed, second_core_cpu)
 
     # Podman's container hostname is not the Linux host identity.
     # The host launcher passes the stable host hostname explicitly.
@@ -1922,7 +1975,7 @@ def measure(args: argparse.Namespace) -> int:
             ])
 
         timing_cpu = (
-            "0,1" if args.diagnostic_affinity == "C" else cpu
+            "0,1" if args.diagnostic_affinity == "C" else jvm_cpus
         )
 
         code, out = run_logged(
@@ -2123,7 +2176,7 @@ def measure(args: argparse.Namespace) -> int:
                         str(jfr_policy["sample_calls"]),
                         str(recording),
                     ],
-                    cpu,
+                    jvm_cpus,
                 ),
                 raw / "jfr.log",
             )

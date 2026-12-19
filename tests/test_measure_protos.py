@@ -1744,6 +1744,45 @@ class DriverTest(unittest.TestCase):
                         timing,
                     )
 
+    def test_second_core_cpu_skips_smt_siblings(self):
+        with mock.patch.object(mp.Path, "exists", return_value=False):
+            self.assertEqual(
+                1, mp.choose_second_core_cpu(0, [0, 8], [0, 8, 1, 9])
+            )
+            self.assertEqual(
+                3, mp.choose_second_core_cpu(2, [2, 10], [2, 10, 3])
+            )
+
+            with self.assertRaises(mp.UsageError):
+                mp.choose_second_core_cpu(0, [0, 8], [0, 8])
+
+    def test_measurement_jvm_gets_a_second_physical_core(self):
+        with mock.patch.object(
+            mp.os, "sched_getaffinity", return_value={0, 1}
+        ), mock.patch.object(
+            mp, "choose_second_core_cpu", return_value=1
+        ):
+            code, lines = self.run_driver(
+                "--stage", "reference", "--cpu", "0"
+            )
+
+        self.assertEqual(code, 0)
+
+        timing = [
+            call for call in self.fakes.java_calls if "measure" in call
+        ]
+
+        self.assertTrue(timing)
+        for call in timing:
+            self.assertEqual(call[:3], ["taskset", "-c", "0,1"])
+
+        host = self.metadata(lines)["host"]
+
+        self.assertEqual([0, 1], host["jvm_cpus"])
+        self.assertEqual(
+            "taskset -c <cpu>,<second-core-cpu>", host["affinity_policy"]
+        )
+
     def test_affinity_c_requires_both_cpus(self):
         with mock.patch.object(
             mp.os, "sched_getaffinity", return_value={0}

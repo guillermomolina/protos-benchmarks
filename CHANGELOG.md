@@ -6,6 +6,12 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- Raised the default reference timing warmup from 60 to 1,000 calls. It
+  applies to the nine one-call-per-sample workloads (`bubble-sort`,
+  `factorial`, `fibonacci`, `integer-loop`, `integer-switch`, `method-call`
+  and the three `integer-mixing-*`). TruffleRuby compiled `integer-loop`
+  between calls 40 and beyond 70, so some processes measured the interpreter
+  as steady state. Results measured with the previous policy are not reused.
 - Reference timing now runs three independent timing JVM processes per
   measurement after one correctness check, retains all of them, and reports
   the process with the lower-median minimum. Added the `forks` timing policy

@@ -64,8 +64,10 @@ representations, not a comparison of identical primitive storage.
 
 These cases inherit the existing policies without overrides: catalog
 `jvm_sample_calls` defaults to 1; smoke timing uses 2 warmup and 3 steady
-samples of one call; reference timing uses 60 warmup and 10 steady samples
-of one call. Reference JFR inherits 20 warmup and 10 steady samples of 1,000
+samples of one call; reference timing uses 1,000 warmup and 10 steady
+samples of one call (raised from 60: TruffleRuby compiled `integer-loop`
+between calls 40 and beyond 70, so some processes measured the
+interpreter as steady state). Reference JFR inherits 20 warmup and 10 steady samples of 1,000
 calls; smoke JFR inherits one warmup and one steady sample of one call.
 The million-call primitive policies do not apply.
 

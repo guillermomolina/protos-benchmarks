@@ -1119,7 +1119,7 @@ class DriverTest(unittest.TestCase):
         default = mp.resolve_policy(cases, "fibonacci", "reference", "timing", {})
         self.assertEqual(
             (default["warmup_iterations"], default["sample_calls"], default["selection"]),
-            (60, 1, "minimum-observed-steady-v1"),
+            (1000, 1, "minimum-observed-steady-v1"),
         )
         jfr = mp.resolve_policy(cases, WORKLOAD, "reference", "jfr", {})
         self.assertEqual(jfr["sample_calls"], 1_000_000)
@@ -1294,10 +1294,10 @@ class DriverTest(unittest.TestCase):
 
             if "measure" in command:
                 before = (
-                    "sample phase=warmup iteration=60 elapsed_ns=100"
+                    "sample phase=warmup iteration=1000 elapsed_ns=100"
                 )
                 after = (
-                    "sample phase=warmup iteration=60 elapsed_ns=900"
+                    "sample phase=warmup iteration=1000 elapsed_ns=900"
                 )
                 self.assertIn(before, out)
                 out = out.replace(before, after, 1)

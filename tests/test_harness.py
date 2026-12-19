@@ -965,3 +965,53 @@ class MeasureJvmOptionForwardingTest(unittest.TestCase):
         self.assertFalse(
             any(item.startswith("--jvm-option") for item in forwarded)
         )
+
+
+class MeasureDiagnosticForwardingTest(unittest.TestCase):
+    def forwarded(self, command, *extra):
+        args = h.parse_args([
+            command,
+            "--case", "fibonacci",
+            "--language", "protos",
+            *extra,
+        ])
+
+        with (
+            mock.patch.object(
+                h, "podman_binary", return_value="podman"
+            ),
+            mock.patch.object(h, "require_image"),
+            mock.patch.object(
+                h, "image_identity", return_value="sha256:fake"
+            ),
+            mock.patch.object(
+                h, "product_directory",
+                return_value=ROOT / "fake-product"
+            ),
+            mock.patch.object(
+                h, "run_container", return_value=0
+            ) as runner,
+        ):
+            self.assertEqual(h.run_measurement(args, command), 0)
+
+        return runner.call_args.args[3]
+
+    def test_diagnostic_affinity_reaches_measure(self):
+        forwarded = self.forwarded(
+            "measure", "--diagnostic", "--diagnostic-affinity", "C"
+        )
+
+        self.assertIn("--diagnostic", forwarded)
+        index = forwarded.index("--diagnostic-affinity")
+        self.assertEqual("C", forwarded[index + 1])
+
+    def test_plain_measure_forwards_no_diagnostic(self):
+        forwarded = self.forwarded("measure")
+
+        self.assertNotIn("--diagnostic", forwarded)
+        self.assertNotIn("--diagnostic-affinity", forwarded)
+
+    def test_correctness_does_not_forward_diagnostic(self):
+        forwarded = self.forwarded("correctness", "--diagnostic")
+
+        self.assertNotIn("--diagnostic", forwarded)

@@ -37,11 +37,13 @@ import math
 import os
 import platform
 import re
+import resource
 import shutil
 import statistics
 import subprocess
 import sys
 import tempfile
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -455,6 +457,68 @@ def choose_cpu(requested: int | None) -> tuple[int, list[int], list[int]]:
     )
 
     return cpu, siblings, allowed
+
+
+# Host CPU time used by other processes during timing, in CPUs averaged
+# over the timing wall time. Above this the host was busy: the measurement
+# stays valid but is not reference-eligible and is never reused.
+FOREIGN_CPU_LIMIT = 0.75
+
+
+def host_busy_cpu_seconds() -> float | None:
+    """Host-wide non-idle CPU seconds from /proc/stat (None if unavailable)."""
+    try:
+        fields = Path("/proc/stat").read_text(encoding="ascii").split("\n", 1)[0].split()
+    except OSError:
+        return None
+
+    if not fields or fields[0] != "cpu" or len(fields) < 5:
+        return None
+
+    # user nice system idle iowait irq softirq steal; guest time is already
+    # included in user and nice.
+    values = [int(value) for value in fields[1:9]]
+    idle = values[3] + (values[4] if len(values) > 4 else 0)
+    return (sum(values) - idle) / os.sysconf("SC_CLK_TCK")
+
+
+def children_cpu_seconds() -> float:
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return usage.ru_utime + usage.ru_stime
+
+
+def host_load_start() -> dict[str, float | None]:
+    return {
+        "wall": time.monotonic(),
+        "host": host_busy_cpu_seconds(),
+        "own": children_cpu_seconds(),
+    }
+
+
+def host_load_finish(start: dict[str, float | None]) -> dict[str, object]:
+    wall = time.monotonic() - float(start["wall"])
+    host_end = host_busy_cpu_seconds()
+    own = children_cpu_seconds() - float(start["own"])
+
+    if start["host"] is None or host_end is None or wall <= 0:
+        return {
+            "method": "proc-stat-minus-child-rusage-v1",
+            "status": "UNAVAILABLE",
+            "limit_cpus": FOREIGN_CPU_LIMIT,
+        }
+
+    host = host_end - float(start["host"])
+    foreign = max(0.0, host - own) / wall
+
+    return {
+        "method": "proc-stat-minus-child-rusage-v1",
+        "wall_seconds": wall,
+        "host_busy_cpu_seconds": host,
+        "measurement_cpu_seconds": own,
+        "foreign_cpus": foreign,
+        "limit_cpus": FOREIGN_CPU_LIMIT,
+        "status": "IDLE" if foreign <= FOREIGN_CPU_LIMIT else "BUSY",
+    }
 
 
 def choose_second_core_cpu(
@@ -1129,6 +1193,13 @@ def find_existing(
         recorded_producer = metadata.get("harness")
 
         if not isinstance(recorded_producer, dict):
+            continue
+
+        host_load = metadata.get("host_load")
+
+        # A measurement taken on a busy host is never reused: rerunning on
+        # an idle host must measure again.
+        if isinstance(host_load, dict) and host_load.get("status") == "BUSY":
             continue
 
         if (
@@ -1951,6 +2022,7 @@ def measure(args: argparse.Namespace) -> int:
             return EXIT_OK
 
         # 2. Timing. Explicit diagnostics use a separate result identity.
+        load_start = host_load_start()
         timing_jvm_options = list(args.jvm_option)
         if args.diagnostic:
             timing_jvm_options.extend([
@@ -2148,6 +2220,19 @@ def measure(args: argparse.Namespace) -> int:
             )
 
         summary["timing"] = timing
+
+        # Other host processes competing for CPU during timing (builds,
+        # tests, other agents) change the measured speed of identical code.
+        host_load = host_load_finish(load_start)
+        metadata["host_load"] = host_load
+        summary["host_load_status"] = host_load["status"]
+
+        if host_load["status"] != "IDLE":
+            metadata["reference_eligible"] = False
+
+        emit("HOST_LOAD", host_load["status"])
+        if "foreign_cpus" in host_load:
+            emit("HOST_FOREIGN_CPUS", f"{host_load['foreign_cpus']:.3f}")
 
         emit(
             "STEADY_MIN_NS_PER_CALL",

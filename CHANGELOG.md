@@ -6,6 +6,13 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- Timed runs record foreign host CPU use during timing (`/proc/stat` minus
+  the measurement's own child CPU time). Above 0.75 CPUs the host is
+  `BUSY`: the measurement is not reference-eligible and is never reused.
+  An unrelated build had made identical compiled code 65-70% slower.
+- `benchmark.py measure` forwards `--diagnostic` and `--diagnostic-affinity
+  A|C` to the measurement driver. Both remain diagnostic-only and never
+  reference-eligible.
 - Raised the default reference timing warmup from 1,000 to 10,000 calls for
   the nine one-call-per-sample workloads. Even with two cores, a Protos
   `integer-mixing-loop` root Tier 2 compilation queued behind a loop OSR

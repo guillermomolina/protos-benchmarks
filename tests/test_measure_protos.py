@@ -200,8 +200,11 @@ class DriverTest(unittest.TestCase):
         self.fakes = Fakes(self)
         self.saved = {
             name: getattr(mp, name)
-            for name in ("EMBEDDED_CACHE", "build_product", "run_javac", "run_logged", "java_identity", "producer_files", "peer_classpath")
+            for name in ("EMBEDDED_CACHE", "build_product", "run_javac", "run_logged", "java_identity", "producer_files", "peer_classpath", "host_busy_cpu_seconds")
         }
+        # Host load is measured from /proc/stat; keep tests independent of
+        # whatever else runs on the test machine (an idle host by default).
+        mp.host_busy_cpu_seconds = lambda: 0.0
         mp.EMBEDDED_CACHE = self.tmp / "cache" / "embedded"
         mp.build_product = self.fakes.build_product
         mp.run_javac = self.fakes.run_javac
@@ -1743,6 +1746,57 @@ class DriverTest(unittest.TestCase):
                         + profile,
                         timing,
                     )
+
+    def busy_host(self):
+        readings = iter((0.0, 1000.0))
+        return mock.patch.object(
+            mp, "host_busy_cpu_seconds", side_effect=lambda: next(readings)
+        )
+
+    def test_idle_host_load_is_recorded_and_eligible(self):
+        code, lines = self.run_driver("--stage", "reference")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(lines["HOST_LOAD"], "IDLE")
+
+        metadata = self.metadata(lines)
+
+        self.assertEqual("IDLE", metadata["host_load"]["status"])
+        self.assertEqual(0.0, metadata["host_load"]["foreign_cpus"])
+        self.assertTrue(metadata["reference_eligible"])
+
+    def test_busy_host_is_not_eligible_and_not_reused(self):
+        with self.busy_host():
+            code, first = self.run_driver("--stage", "reference")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(first["MEASUREMENT_VALID"], "YES")
+        self.assertEqual(first["HOST_LOAD"], "BUSY")
+
+        metadata = self.metadata(first)
+
+        self.assertEqual("BUSY", metadata["host_load"]["status"])
+        self.assertGreater(
+            metadata["host_load"]["foreign_cpus"], mp.FOREIGN_CPU_LIMIT
+        )
+        self.assertFalse(metadata["reference_eligible"])
+
+        code, second = self.run_driver("--stage", "reference")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(second["RESULT_ALREADY_EXISTS"], "NO")
+        self.assertEqual(second["HOST_LOAD"], "IDLE")
+        self.assertTrue(self.metadata(second)["reference_eligible"])
+
+    def test_unavailable_host_load_is_not_eligible(self):
+        with mock.patch.object(
+            mp, "host_busy_cpu_seconds", return_value=None
+        ):
+            code, lines = self.run_driver("--stage", "reference")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(lines["HOST_LOAD"], "UNAVAILABLE")
+        self.assertFalse(self.metadata(lines)["reference_eligible"])
 
     def test_second_core_cpu_skips_smt_siblings(self):
         with mock.patch.object(mp.Path, "exists", return_value=False):

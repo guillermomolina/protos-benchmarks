@@ -393,6 +393,14 @@ def run_measurement(args, command):
                 if args.forks is not None:
                     arguments.extend(["--forks", str(args.forks)])
 
+                if args.diagnostic:
+                    arguments.append("--diagnostic")
+
+                if args.diagnostic_affinity is not None:
+                    arguments.extend(
+                        ["--diagnostic-affinity", args.diagnostic_affinity]
+                    )
+
             if args.remeasure:
                 arguments.append("--remeasure")
 
@@ -882,6 +890,17 @@ def parse_args(argv=None):
     parser.add_argument("--last-threshold", type=int)
     parser.add_argument("--jvm-option", action="append", default=[])
     parser.add_argument("--forks", type=int)
+    parser.add_argument(
+        "--diagnostic",
+        action="store_true",
+        help="diagnostic timing capture (never reference-eligible)",
+    )
+    parser.add_argument(
+        "--diagnostic-affinity",
+        choices=("A", "C"),
+        help="with --diagnostic: A all JVM threads on CPU0; C JVM on CPUs "
+        "0,1 with the measured thread pinned to CPU0",
+    )
     parser.add_argument("--image", default=DEFAULT_IMAGE)
     parser.add_argument("--protos-image", default=DEFAULT_PROTOS_IMAGE)
     parser.add_argument("--ruby-image", default=DEFAULT_RUBY_IMAGE)

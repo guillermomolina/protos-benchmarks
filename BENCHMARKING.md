@@ -170,6 +170,18 @@ would inherit its single-CPU mask. Diagnostic affinity profiles A and C keep
 their own layouts. Measurement fails when no second physical core is
 available.
 
+Timed runs also record how much host CPU other processes used during
+timing (`host_load` in metadata): host-wide non-idle CPU time from
+`/proc/stat` minus the CPU time of the measurement's own JVMs, divided by
+the timing wall time. Above 0.75 CPUs on average the host was busy
+(`HOST_LOAD=BUSY`). The measurement stays valid, but is not
+reference-eligible and is never reused, so rerunning on an idle host
+measures again. If the reading is unavailable it is not reference-eligible
+either. Identical compiled code ran 65-70% slower on a CPU whose physical
+core was shared with an unrelated Maven build, with no compilation events
+and thread CPU time equal to wall time. Run reference campaigns on an idle
+host: no builds, tests or agents.
+
 Cold and hot are distinct phases, not the `smoke` and `reference` stages:
 `--temperature cold|hot|both` selects the requested reported phase. Cold
 is the first guest invocation after Polyglot context setup; it is not

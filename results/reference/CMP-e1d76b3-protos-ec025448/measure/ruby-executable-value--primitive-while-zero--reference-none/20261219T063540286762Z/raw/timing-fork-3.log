@@ -1,0 +1,186 @@
+$ taskset -c 0 java -Dprotos.benchmarks.peer.language=ruby -cp /workspaces/protos-benchmarks/.work/embedded/peer-ruby-40.1.1-graal-25.6.5.1/executable-value/25424f56219054532a677d5774519bb5b904d665d76bbdae7c879c6d71e6e41f/classes:/opt/protos-ruby-runtime/m2/org/graalvm/polyglot/polyglot/25.6.5.1/polyglot-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/sdk/collections/25.6.5.1/collections-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/sdk/nativeimage/25.6.5.1/nativeimage-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/sdk/word/25.6.5.1/word-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/dev/truffleruby/truffleruby/40.1.1/truffleruby-40.1.1.pom:/opt/protos-ruby-runtime/m2/dev/truffleruby/internal/runtime/40.1.1/runtime-40.1.1.jar:/opt/protos-ruby-runtime/m2/dev/truffleruby/internal/annotations/40.1.1/annotations-40.1.1.jar:/opt/protos-ruby-runtime/m2/dev/truffleruby/internal/shared/40.1.1/shared-40.1.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/truffle/truffle-api/25.6.5.1/truffle-api-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/sdk/jniutils/25.6.5.1/jniutils-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/truffle/truffle-nfi/25.6.5.1/truffle-nfi-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/regex/regex/25.6.5.1/regex-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/shadowed/icu4j/25.6.5.1/icu4j-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/shadowed/xz/25.6.5.1/xz-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/shadowed/jcodings/25.6.5.1/jcodings-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/dev/truffleruby/shadowed/joni/40.1.1/joni-40.1.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/truffle/truffle-nfi-libffi/25.6.5.1/truffle-nfi-libffi-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/truffle/truffle-nfi-panama/25.6.5.1/truffle-nfi-panama-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/dev/truffleruby/internal/resources/40.1.1/resources-40.1.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/truffle/truffle-runtime/25.6.5.1/truffle-runtime-25.6.5.1.jar:/opt/protos-ruby-runtime/m2/org/graalvm/truffle/truffle-compiler/25.6.5.1/truffle-compiler-25.6.5.1.jar com.guillermomolina.protos.benchmarks.measure.peer.PeerExecutableSurface measure - /workspaces/protos-benchmarks/cases/primitive-while-zero/primitive-while-zero.rb 150 10 1000000 -
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.oracle.truffle.polyglot.JDKSupport in an unnamed module (file:/opt/protos-ruby-runtime/m2/org/graalvm/truffle/truffle-api/25.6.5.1/truffle-api-25.6.5.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.oracle.truffle.runtime.hotspot.HotSpotTruffleRuntime (file:/opt/protos-ruby-runtime/m2/org/graalvm/truffle/truffle-runtime/25.6.5.1/truffle-runtime-25.6.5.1.jar)
+WARNING: Please consider reporting this to the maintainers of class com.oracle.truffle.runtime.hotspot.HotSpotTruffleRuntime
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[ruby] WARNING: Encoding.find('locale') is US-ASCII (due to nl_langinfo(CODESET) which returned ANSI_X3.4-1968), this often indicates that the system locale is not set properly. Set LANG=en_US.UTF-8 and see https://www.graalvm.org/dev/reference-manual/ruby/UTF8Locale/ for details.
+mode=jvm
+surface=executable-value
+language=ruby
+run_mode=executable-value
+source=/workspaces/protos-benchmarks/cases/primitive-while-zero/primitive-while-zero.rb
+warmup_iterations=150
+steady_iterations=10
+sample_calls=1000000
+setup_ns=3220823203
+sample phase=cold iteration=1 elapsed_ns=9061242
+sample phase=warmup iteration=1 elapsed_ns=210862829
+sample phase=warmup iteration=2 elapsed_ns=35920651
+sample phase=warmup iteration=3 elapsed_ns=29865695
+sample phase=warmup iteration=4 elapsed_ns=46270963
+sample phase=warmup iteration=5 elapsed_ns=25667269
+sample phase=warmup iteration=6 elapsed_ns=25562759
+sample phase=warmup iteration=7 elapsed_ns=22107212
+sample phase=warmup iteration=8 elapsed_ns=12342430
+sample phase=warmup iteration=9 elapsed_ns=12666340
+sample phase=warmup iteration=10 elapsed_ns=12343350
+sample phase=warmup iteration=11 elapsed_ns=12646890
+sample phase=warmup iteration=12 elapsed_ns=12379050
+sample phase=warmup iteration=13 elapsed_ns=12369520
+sample phase=warmup iteration=14 elapsed_ns=12666000
+sample phase=warmup iteration=15 elapsed_ns=12338510
+sample phase=warmup iteration=16 elapsed_ns=12821560
+sample phase=warmup iteration=17 elapsed_ns=12464280
+sample phase=warmup iteration=18 elapsed_ns=12409800
+sample phase=warmup iteration=19 elapsed_ns=12734130
+sample phase=warmup iteration=20 elapsed_ns=12413670
+sample phase=warmup iteration=21 elapsed_ns=12439820
+sample phase=warmup iteration=22 elapsed_ns=12692850
+sample phase=warmup iteration=23 elapsed_ns=12371730
+sample phase=warmup iteration=24 elapsed_ns=12675840
+sample phase=warmup iteration=25 elapsed_ns=12463820
+sample phase=warmup iteration=26 elapsed_ns=12403840
+sample phase=warmup iteration=27 elapsed_ns=12734849
+sample phase=warmup iteration=28 elapsed_ns=12530000
+sample phase=warmup iteration=29 elapsed_ns=12783960
+sample phase=warmup iteration=30 elapsed_ns=12480720
+sample phase=warmup iteration=31 elapsed_ns=12459040
+sample phase=warmup iteration=32 elapsed_ns=12743260
+sample phase=warmup iteration=33 elapsed_ns=12444230
+sample phase=warmup iteration=34 elapsed_ns=12714130
+sample phase=warmup iteration=35 elapsed_ns=12432500
+sample phase=warmup iteration=36 elapsed_ns=12455800
+sample phase=warmup iteration=37 elapsed_ns=12763300
+sample phase=warmup iteration=38 elapsed_ns=12482630
+sample phase=warmup iteration=39 elapsed_ns=12730029
+sample phase=warmup iteration=40 elapsed_ns=12443430
+sample phase=warmup iteration=41 elapsed_ns=12408750
+sample phase=warmup iteration=42 elapsed_ns=12990399
+sample phase=warmup iteration=43 elapsed_ns=12556840
+sample phase=warmup iteration=44 elapsed_ns=12873000
+sample phase=warmup iteration=45 elapsed_ns=12505679
+sample phase=warmup iteration=46 elapsed_ns=12502460
+sample phase=warmup iteration=47 elapsed_ns=12817810
+sample phase=warmup iteration=48 elapsed_ns=12463331
+sample phase=warmup iteration=49 elapsed_ns=12765530
+sample phase=warmup iteration=50 elapsed_ns=12500120
+sample phase=warmup iteration=51 elapsed_ns=12556130
+sample phase=warmup iteration=52 elapsed_ns=12824929
+sample phase=warmup iteration=53 elapsed_ns=12600650
+sample phase=warmup iteration=54 elapsed_ns=12869279
+sample phase=warmup iteration=55 elapsed_ns=12580620
+sample phase=warmup iteration=56 elapsed_ns=12489730
+sample phase=warmup iteration=57 elapsed_ns=12776330
+sample phase=warmup iteration=58 elapsed_ns=12469649
+sample phase=warmup iteration=59 elapsed_ns=12769710
+sample phase=warmup iteration=60 elapsed_ns=12560180
+sample phase=warmup iteration=61 elapsed_ns=12519350
+sample phase=warmup iteration=62 elapsed_ns=12808289
+sample phase=warmup iteration=63 elapsed_ns=12466880
+sample phase=warmup iteration=64 elapsed_ns=12834139
+sample phase=warmup iteration=65 elapsed_ns=12494840
+sample phase=warmup iteration=66 elapsed_ns=12462960
+sample phase=warmup iteration=67 elapsed_ns=12762600
+sample phase=warmup iteration=68 elapsed_ns=12484770
+sample phase=warmup iteration=69 elapsed_ns=12817610
+sample phase=warmup iteration=70 elapsed_ns=12461010
+sample phase=warmup iteration=71 elapsed_ns=12439760
+sample phase=warmup iteration=72 elapsed_ns=12770810
+sample phase=warmup iteration=73 elapsed_ns=12562510
+sample phase=warmup iteration=74 elapsed_ns=12829639
+sample phase=warmup iteration=75 elapsed_ns=12452540
+sample phase=warmup iteration=76 elapsed_ns=12468920
+sample phase=warmup iteration=77 elapsed_ns=12789550
+sample phase=warmup iteration=78 elapsed_ns=12444010
+sample phase=warmup iteration=79 elapsed_ns=12752690
+sample phase=warmup iteration=80 elapsed_ns=12466450
+sample phase=warmup iteration=81 elapsed_ns=12470190
+sample phase=warmup iteration=82 elapsed_ns=12763170
+sample phase=warmup iteration=83 elapsed_ns=12637760
+sample phase=warmup iteration=84 elapsed_ns=12792080
+sample phase=warmup iteration=85 elapsed_ns=12500249
+sample phase=warmup iteration=86 elapsed_ns=12452790
+sample phase=warmup iteration=87 elapsed_ns=12779330
+sample phase=warmup iteration=88 elapsed_ns=12482720
+sample phase=warmup iteration=89 elapsed_ns=12760689
+sample phase=warmup iteration=90 elapsed_ns=12463560
+sample phase=warmup iteration=91 elapsed_ns=12386470
+sample phase=warmup iteration=92 elapsed_ns=12766140
+sample phase=warmup iteration=93 elapsed_ns=12486010
+sample phase=warmup iteration=94 elapsed_ns=12726320
+sample phase=warmup iteration=95 elapsed_ns=12437380
+sample phase=warmup iteration=96 elapsed_ns=12439770
+sample phase=warmup iteration=97 elapsed_ns=12732660
+sample phase=warmup iteration=98 elapsed_ns=12456669
+sample phase=warmup iteration=99 elapsed_ns=12736230
+sample phase=warmup iteration=100 elapsed_ns=12447840
+sample phase=warmup iteration=101 elapsed_ns=12433790
+sample phase=warmup iteration=102 elapsed_ns=12744599
+sample phase=warmup iteration=103 elapsed_ns=12583960
+sample phase=warmup iteration=104 elapsed_ns=12826839
+sample phase=warmup iteration=105 elapsed_ns=12475200
+sample phase=warmup iteration=106 elapsed_ns=12514870
+sample phase=warmup iteration=107 elapsed_ns=12989559
+sample phase=warmup iteration=108 elapsed_ns=12505660
+sample phase=warmup iteration=109 elapsed_ns=13186139
+sample phase=warmup iteration=110 elapsed_ns=12493520
+sample phase=warmup iteration=111 elapsed_ns=12495010
+sample phase=warmup iteration=112 elapsed_ns=12774260
+sample phase=warmup iteration=113 elapsed_ns=12449890
+sample phase=warmup iteration=114 elapsed_ns=12822240
+sample phase=warmup iteration=115 elapsed_ns=12442920
+sample phase=warmup iteration=116 elapsed_ns=12561320
+sample phase=warmup iteration=117 elapsed_ns=12763189
+sample phase=warmup iteration=118 elapsed_ns=12477000
+sample phase=warmup iteration=119 elapsed_ns=12800910
+sample phase=warmup iteration=120 elapsed_ns=12474039
+sample phase=warmup iteration=121 elapsed_ns=12570730
+sample phase=warmup iteration=122 elapsed_ns=12833570
+sample phase=warmup iteration=123 elapsed_ns=12554410
+sample phase=warmup iteration=124 elapsed_ns=12849940
+sample phase=warmup iteration=125 elapsed_ns=12543010
+sample phase=warmup iteration=126 elapsed_ns=12489960
+sample phase=warmup iteration=127 elapsed_ns=13046849
+sample phase=warmup iteration=128 elapsed_ns=12632510
+sample phase=warmup iteration=129 elapsed_ns=12861400
+sample phase=warmup iteration=130 elapsed_ns=12437820
+sample phase=warmup iteration=131 elapsed_ns=12536180
+sample phase=warmup iteration=132 elapsed_ns=12837669
+sample phase=warmup iteration=133 elapsed_ns=12484410
+sample phase=warmup iteration=134 elapsed_ns=13361269
+sample phase=warmup iteration=135 elapsed_ns=12881850
+sample phase=warmup iteration=136 elapsed_ns=12483389
+sample phase=warmup iteration=137 elapsed_ns=12852910
+sample phase=warmup iteration=138 elapsed_ns=12593200
+sample phase=warmup iteration=139 elapsed_ns=12861269
+sample phase=warmup iteration=140 elapsed_ns=12586100
+sample phase=warmup iteration=141 elapsed_ns=12593950
+sample phase=warmup iteration=142 elapsed_ns=12930249
+sample phase=warmup iteration=143 elapsed_ns=12593050
+sample phase=warmup iteration=144 elapsed_ns=12901589
+sample phase=warmup iteration=145 elapsed_ns=12602530
+sample phase=warmup iteration=146 elapsed_ns=12596960
+sample phase=warmup iteration=147 elapsed_ns=12904180
+sample phase=warmup iteration=148 elapsed_ns=12476469
+sample phase=warmup iteration=149 elapsed_ns=12784720
+sample phase=warmup iteration=150 elapsed_ns=12469410
+sample phase=steady iteration=1 elapsed_ns=12512360
+sample phase=steady iteration=2 elapsed_ns=12814159
+sample phase=steady iteration=3 elapsed_ns=12504940
+sample phase=steady iteration=4 elapsed_ns=12743930
+sample phase=steady iteration=5 elapsed_ns=12468200
+sample phase=steady iteration=6 elapsed_ns=12437860
+sample phase=steady iteration=7 elapsed_ns=12770770
+sample phase=steady iteration=8 elapsed_ns=12475810
+sample phase=steady iteration=9 elapsed_ns=12818149
+sample phase=steady iteration=10 elapsed_ns=12460840
+result=1

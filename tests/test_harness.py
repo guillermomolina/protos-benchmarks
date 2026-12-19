@@ -22,7 +22,7 @@ import benchmark as h
 class CatalogTest(unittest.TestCase):
     def test_catalog_is_complete(self):
         data = h.load_catalog()
-        self.assertEqual(len(data["workloads"]), 26)
+        self.assertEqual(len(data["workloads"]), 29)
 
         for item in data["workloads"]:
             self.assertEqual(
@@ -226,7 +226,7 @@ class PodmanContractTest(unittest.TestCase):
             "--protos-version", "0.3.1-SNAPSHOT",
             "--js-version", "25.4.4.1.1",
             "--python-version", "25.3.0",
-            "--ruby-version", "40.0.0",
+            "--ruby-version", "40.1.1",
         ])
 
         with (
@@ -255,7 +255,7 @@ class PodmanContractTest(unittest.TestCase):
             "protos": "0.3.1-SNAPSHOT",
             "js": "25.4.4.1.1",
             "python": "25.3.0",
-            "ruby": "40.0.0",
+            "ruby": "40.1.1",
         }
 
         seen_languages = set()
@@ -451,7 +451,7 @@ class PodmanContractTest(unittest.TestCase):
             "--language", "all",
             "--js-version", "25.4.4.1.1",
             "--python-version", "25.4.4.1.1",
-            "--ruby-version", "40.0.0",
+            "--ruby-version", "40.1.1",
         ])
 
         with (
@@ -471,7 +471,7 @@ class PodmanContractTest(unittest.TestCase):
         expected_versions = {
             "js": "25.4.4.1.1",
             "python": "25.4.4.1.1",
-            "ruby": "40.0.0",
+            "ruby": "40.1.1",
         }
         seen_languages = set()
         for call in run.call_args_list:

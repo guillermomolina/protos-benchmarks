@@ -144,9 +144,9 @@ def ruby_runtime_spec() -> dict[str, str]:
         raise RuntimeError("Invalid runtime policy schema")
     ruby = spec["ruby"]
     if (
-        ruby["version"] != "40.0.0"
-        or ruby["graalvm_version"] != "25.3.4.1"
-        or ruby["truffle_version"] != "25.3.4.1"
+        ruby["version"] != "40.1.1"
+        or ruby["graalvm_version"] != "25.6.5.1"
+        or ruby["truffle_version"] != "25.6.5.1"
         or ruby["maven_coordinate"] != "dev.truffleruby:truffleruby"
         or ruby["packaging"] != "pom"
         or ruby["classpath_source"] != "image-baked"

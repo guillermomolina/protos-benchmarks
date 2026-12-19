@@ -53,8 +53,9 @@ Protos. Build the Protos image explicitly with `make image-build LANGUAGE=protos
 and the shared peer image with `make image-build LANGUAGE=js` before preparing
 or measuring their respective runtimes.
 
-The Ruby image is independent because TruffleRuby `40.0.0` requires
-GraalVM/Truffle `25.3.4.1`, while the other implementations use `25.6.5.1`.
+The Ruby image is independent so the TruffleRuby `40.1.1` Maven distribution
+is baked into it; it uses the same GraalVM/Truffle `25.6.5.1` base as the
+other implementations.
 No manual host Ruby installation is used. Build and validate explicitly:
 
 ```sh

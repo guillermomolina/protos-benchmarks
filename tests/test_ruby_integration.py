@@ -25,8 +25,8 @@ import workload_catalog
 
 class RubyIntegrationContractTest(unittest.TestCase):
 
-    def test_all_twenty_six_workloads_are_catalogued(self):
-        self.assertEqual(26, len(workload_catalog.workload_ids()))
+    def test_all_twenty_nine_workloads_are_catalogued(self):
+        self.assertEqual(29, len(workload_catalog.workload_ids()))
         self.assertEqual(
             ("protos", "js", "python", "ruby"),
             workload_catalog.LANGUAGES,
@@ -48,9 +48,9 @@ class RubyIntegrationContractTest(unittest.TestCase):
 
     def test_ruby_version_matches_pinned_truffle(self):
         spec = mp.jvm_runtime.ruby_runtime_spec()
-        self.assertEqual("40.0.0", spec["version"])
+        self.assertEqual("40.1.1", spec["version"])
         self.assertEqual(
-            "25.3.4.1",
+            "25.6.5.1",
             spec["truffle_version"],
         )
         self.assertEqual(
@@ -216,10 +216,10 @@ class RubyStructuralComparisonTest(unittest.TestCase):
             "--tier", "1",
             "--last-threshold", "1000000",
             "--root", "all",
-            "--version", "40.0.0",
+            "--version", "40.1.1",
         ])
         self.assertEqual("ruby", args.language)
-        self.assertEqual("40.0.0", args.version)
+        self.assertEqual("40.1.1", args.version)
         self.assertEqual("all", args.root)
 
     def test_graph_capture_accepts_ruby_version(self):
@@ -227,10 +227,10 @@ class RubyStructuralComparisonTest(unittest.TestCase):
             "capture",
             "--output", "/tmp/graph-ruby",
             "--language", "ruby",
-            "--ruby-version", "40.0.0",
+            "--ruby-version", "40.1.1",
             "--workload", "primitive-closure-call",
         ])
-        self.assertEqual("40.0.0", args.ruby_version)
+        self.assertEqual("40.1.1", args.ruby_version)
 
 if __name__ == "__main__":
     unittest.main()

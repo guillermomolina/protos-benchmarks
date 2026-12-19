@@ -27,7 +27,7 @@ CONTAINER_PRODUCT = "/workspaces/protos"
 
 LANGUAGES = workload_catalog.LANGUAGES
 DEFAULT_PROTOS_IMAGE = "localhost/protos-bench-runner:protos-graal25.6.5.1-standalone"
-DEFAULT_RUBY_IMAGE = "localhost/protos-bench-runner:ruby-40.0.0-graal25.3.4.1"
+DEFAULT_RUBY_IMAGE = "localhost/protos-bench-runner:ruby-40.1.1-graal25.6.5.1"
 DEFAULT_IMAGE = (
     "localhost/protos-bench-runner:"
     "graal25.6.5.1-standalone"

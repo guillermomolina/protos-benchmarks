@@ -6,6 +6,9 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- Updated the Ruby peer to TruffleRuby 40.1.1 on the same digest-pinned
+  GraalVM CE 25.6.5.1 base as the other runners (previously 40.0.0 on
+  25.3.4.1). Existing Ruby measurements remain historical evidence.
 - `benchmark.py measure` forwards repeated `--jvm-option` values to the
   measured JVM. Runs with options keep their own result identity and are
   never reference-eligible. Default behavior is unchanged.

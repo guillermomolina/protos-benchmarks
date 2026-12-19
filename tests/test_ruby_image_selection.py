@@ -21,7 +21,7 @@ import measurement_support as runtime
 class RubyImageSelectionTest(unittest.TestCase):
     def test_each_language_uses_one_pinned_image(self):
         args = benchmark.parse_args(['correctness', '--language', 'all'])
-        self.assertEqual('localhost/protos-bench-runner:ruby-40.0.0-graal25.3.4.1',
+        self.assertEqual('localhost/protos-bench-runner:ruby-40.1.1-graal25.6.5.1',
                          benchmark.runtime_image(args, 'ruby'))
         self.assertEqual(args.protos_image,
                          benchmark.runtime_image(args, 'protos'))
@@ -78,11 +78,11 @@ class RubyImageSelectionTest(unittest.TestCase):
 
     def test_ruby_image_is_frozen_to_compatible_toolchain(self):
         spec = runtime.ruby_runtime_spec()
-        self.assertEqual('40.0.0', spec['version'])
-        self.assertEqual('25.3.4.1', spec['graalvm_version'])
-        self.assertEqual('25.3.4.1', spec['truffle_version'])
-        self.assertNotEqual(runtime.harness_graalvm_version(),
-                            spec['graalvm_version'])
+        self.assertEqual('40.1.1', spec['version'])
+        self.assertEqual('25.6.5.1', spec['graalvm_version'])
+        self.assertEqual('25.6.5.1', spec['truffle_version'])
+        self.assertEqual(runtime.harness_graalvm_version(),
+                         spec['graalvm_version'])
         self.assertEqual('image-baked', spec['classpath_source'])
 
     def test_maven_pom_matches_baked_image(self):

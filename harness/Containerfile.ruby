@@ -2,10 +2,10 @@
 # ("LICENSE") AS FIRST COMPLETED BY: Guillermo Adrián Molina.
 # See LICENSE.TXT at the repository root.
 #
-# Official GraalVM Community 25.3.4.1, independently pinned from the 25.6
+# Official GraalVM Community 25.6.5.1, the same digest-pinned base as the
 # Protos and JS/Python runners. The Ruby Maven embedding distribution is baked
 # into this image during the explicit Podman build (never during measurement).
-FROM ghcr.io/graalvm/graalvm-community:25i3-25.0.4.1-ol10@sha256:636592a38dbd6461e71aaf019ed1ff1f389c171540bc2cb632fd73e6ec7848d7
+FROM ghcr.io/graalvm/jdk-community:25i6-25.0.5.1-ol10@sha256:5016769f3f06c9f19fb96b46cd7cae7a401c9d8661a22dcc4400b84cc3906fcd
 
 USER root
 
@@ -30,15 +30,15 @@ RUN mkdir -p /opt/protos-ruby-runtime/m2 && \
       dependency:build-classpath \
       -Dmdep.outputFile=/opt/protos-ruby-runtime/classpath.txt
 
-RUN java -version 2>&1 | grep -F 'GraalVM CE 25.3.4.1' && \
+RUN java -version 2>&1 | grep -F 'GraalVM CE 25.6.5.1' && \
     mvn -version | grep -F 'Apache Maven' && \
     command -v taskset && \
     test -s /opt/protos-ruby-runtime/classpath.txt && \
-    grep -F '/dev/truffleruby/internal/runtime/40.0.0/' \
+    grep -F '/dev/truffleruby/internal/runtime/40.1.1/' \
       /opt/protos-ruby-runtime/classpath.txt && \
-    grep -F '/dev/truffleruby/internal/resources/40.0.0/' \
+    grep -F '/dev/truffleruby/internal/resources/40.1.1/' \
       /opt/protos-ruby-runtime/classpath.txt && \
-    grep -F '/org/graalvm/truffle/truffle-api/25.3.4.1/' \
+    grep -F '/org/graalvm/truffle/truffle-api/25.6.5.1/' \
       /opt/protos-ruby-runtime/classpath.txt
 
 ENV PROTOS_RUBY_IMAGE_CLASSPATH=/opt/protos-ruby-runtime/classpath.txt

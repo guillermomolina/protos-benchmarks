@@ -150,8 +150,8 @@ validated run can be reused for either phase without repeating timing.
 Podman with networking disabled and Maven in offline mode; it never pulls
 or builds an image automatically. `peer-prepare` is an explicit separate
 operation that may use the network to resolve a chosen GraalJS or GraalPy
-version before measurement. The Ruby image uses a separate GraalVM
-25.3.4.1 compiler and resolves TruffleRuby 40.0.0 (including standard library
+version before measurement. The Ruby image uses the same GraalVM
+25.6.5.1 base and resolves TruffleRuby 40.1.1 (including standard library
 resources) at explicit Podman image-build time. Its dependencies are baked
 under `/opt/protos-ruby-runtime/m2`, and the immutable image identity and
 actual artifact SHA-256 hashes are retained. Measurements remain offline. Use `make help` for commands and `make validate`
@@ -171,7 +171,7 @@ results for a different version or host.
 Protos is measured in its own digest-pinned GraalVM CE 25.6.5.1
 container (`harness/Containerfile.protos`), using JDK 25.0.5.1 on Oracle Linux 10.
 GraalJS and GraalPy use a separate shared GraalVM 25.6.5.1 image pinned to the
-same base as Protos, while Ruby retains its separate GraalVM 25.3.4.1 image.
+same base as Protos; the separate Ruby image is built on that same base.
 Existing results captured with older toolchains remain historical evidence;
 the updated runner does not relabel or replace them.
 
@@ -183,8 +183,8 @@ must not be represented as same-toolchain comparisons.
 
 ## Ruby container and semantics
 
-`harness/Containerfile.ruby` creates a separate Community GraalVM 25.3.4.1
-Podman image and resolves the published `dev.truffleruby:truffleruby:40.0.0`
+`harness/Containerfile.ruby` creates a separate Community GraalVM 25.6.5.1
+Podman image and resolves the published `dev.truffleruby:truffleruby:40.1.1`
 POM into the image itself. `harness/policy/ruby-peer.pom.xml` pins the Ruby
 and Polyglot libraries, while `harness/policy/runtimes.json` pins the toolchain
 identities. This is the official TruffleRuby Maven embedding distribution

@@ -6,6 +6,9 @@ All notable changes to Protos Benchmarks are documented in this file.
 
 ### Changed
 
+- `benchmark.py` forwards `--allow-dirty-product` to the measurement
+  driver, so an uncommitted Protos candidate can be measured. Such runs
+  are never reference-eligible.
 - Timed runs record foreign host CPU use during timing (`/proc/stat` minus
   the measurement's own child CPU time). Above 0.75 CPUs the host is
   `BUSY`: the measurement is not reference-eligible and is never reused.

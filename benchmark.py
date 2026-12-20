@@ -401,6 +401,9 @@ def run_measurement(args, command):
                         ["--diagnostic-affinity", args.diagnostic_affinity]
                     )
 
+            if args.allow_dirty_product:
+                arguments.append("--allow-dirty-product")
+
             if args.remeasure:
                 arguments.append("--remeasure")
 
@@ -900,6 +903,12 @@ def parse_args(argv=None):
         choices=("A", "C"),
         help="with --diagnostic: A all JVM threads on CPU0; C JVM on CPUs "
         "0,1 with the measured thread pinned to CPU0",
+    )
+    parser.add_argument(
+        "--allow-dirty-product",
+        action="store_true",
+        help="measure an uncommitted Protos checkout (diagnostic; never "
+        "reference-eligible)",
     )
     parser.add_argument("--image", default=DEFAULT_IMAGE)
     parser.add_argument("--protos-image", default=DEFAULT_PROTOS_IMAGE)

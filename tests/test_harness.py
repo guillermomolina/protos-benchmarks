@@ -1011,6 +1011,15 @@ class MeasureDiagnosticForwardingTest(unittest.TestCase):
         self.assertNotIn("--diagnostic", forwarded)
         self.assertNotIn("--diagnostic-affinity", forwarded)
 
+    def test_dirty_product_flag_reaches_measure_and_correctness(self):
+        for command in ("measure", "correctness"):
+            forwarded = self.forwarded(command, "--allow-dirty-product")
+
+            self.assertIn("--allow-dirty-product", forwarded)
+
+    def test_plain_measure_does_not_allow_dirty_product(self):
+        self.assertNotIn("--allow-dirty-product", self.forwarded("measure"))
+
     def test_correctness_does_not_forward_diagnostic(self):
         forwarded = self.forwarded("correctness", "--diagnostic")
 

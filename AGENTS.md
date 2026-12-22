@@ -1,6 +1,6 @@
 # Repository instructions
 
-These instructions apply to the entire `guillermomolina/protos-benchmarks`
+These instructions apply to the entire `protoslang/protos-benchmarks`
 repository.
 
 ## Role of this repository
@@ -8,10 +8,10 @@ repository.
 This repository is the companion benchmark harness and evidence store for the
 Protos project. The canonical Protos implementation, normative specification,
 and formal `PERFxxx` live work-item lifecycle remain owned by
-`guillermomolina/protos`.
+`protoslang/protos`.
 
 Canonical durable, non-normative Protos project records live in
-`guillermomolina/protos-project-docs:docs/project/**`.
+`protoslang/protos-project-docs:docs/project/**`.
 
 Benchmark source, raw measurements, generated reports/artifacts, harness-local
 reproducibility evidence, and benchmark implementation remain owned by this
@@ -20,15 +20,15 @@ repository.
 Do not create an independent formal Protos lifecycle here that can contradict
 the canonical Protos project Issue. When work is performed for a formal Protos
 `PERFxxx` item, use the identifier and live state published by
-`guillermomolina/protos`. When durable Protos project evidence is required,
-publish the project record in `guillermomolina/protos-project-docs` and reference
+`protoslang/protos`. When durable Protos project evidence is required,
+publish the project record in `protoslang/protos-project-docs` and reference
 the exact benchmark-repository revision or immutable artifact identity rather
 than copying product-local evidence merely for convenience.
 
 ## Human-executor mode
 
 This repository uses a human-executor workflow, matching the model already
-established in `guillermomolina/protos`.
+established in `protoslang/protos`.
 
 The agent investigates, reasons, and edits: it reads the applicable
 instructions, inspects the repository, and creates or changes files.
@@ -47,7 +47,7 @@ governed exception under an explicit `AGENTS.work/` coordination instruction;
 this repository does not currently define one. There is no standing
 autonomous exception for repository-content publication: commit, push, and
 publication are human-executed for every repository this work touches,
-including `guillermomolina/protos-project-docs`.
+including `protoslang/protos-project-docs`.
 
 ## Semantic firewall
 

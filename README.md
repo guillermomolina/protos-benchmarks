@@ -1,7 +1,7 @@
 # Protos Benchmarks
 
 Single GraalVM benchmarking harness for
-[Protos](https://github.com/guillermomolina/protos), GraalJS, GraalPy,
+[Protos](https://github.com/protoslang/protos), GraalJS, GraalPy,
 and TruffleRuby (GraalRuby).
 
 The host entry point is `benchmark.py`; the root `Makefile` forwards to

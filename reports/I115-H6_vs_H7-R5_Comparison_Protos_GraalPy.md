@@ -6,10 +6,10 @@
 
 ## 1. Identidad, alcance y validación
 
-- **H6 Protos:** [`493cf1394fd88efa07c5740541a5873d1ba45e44`](https://github.com/guillermomolina/protos/commit/493cf1394fd88efa07c5740541a5873d1ba45e44), `0.3.403-SNAPSHOT`, experimental. La referencia H6 reúne capturas inicialmente admitidas y ocho BGV recuperados *post hoc* cuyo rechazo original sigue vigente.
-- **H7-R5 Protos:** [`cb51532254d177dac909021cefb47283f8331a69`](https://github.com/guillermomolina/protos/commit/cb51532254d177dac909021cefb47283f8331a69), rama `I115`, producto preparado como `0.3.403-SNAPSHOT` (no se incrementó la versión del experimento).
+- **H6 Protos:** [`493cf1394fd88efa07c5740541a5873d1ba45e44`](https://github.com/protoslang/protos/commit/493cf1394fd88efa07c5740541a5873d1ba45e44), `0.3.403-SNAPSHOT`, experimental. La referencia H6 reúne capturas inicialmente admitidas y ocho BGV recuperados *post hoc* cuyo rechazo original sigue vigente.
+- **H7-R5 Protos:** [`cb51532254d177dac909021cefb47283f8331a69`](https://github.com/protoslang/protos/commit/cb51532254d177dac909021cefb47283f8331a69), rama `I115`, producto preparado como `0.3.403-SNAPSHOT` (no se incrementó la versión del experimento).
 - **GraalPy:** 25.4.4.1.1, referencia estructural por workload. Para R5 se volvió a capturar GraalPy en el mismo directorio de campaña.
-- **Campaña R5:** `results/local/i115-h7-r5-all-graphs/` del repositorio `guillermomolina/protos-benchmarks`; **17 Protos + 17 GraalPy**, todos con `CORRECTNESS=PASS`, `CAPTURE valid=YES` y `stabilization=STABLE`.
+- **Campaña R5:** `results/local/i115-h7-r5-all-graphs/` del repositorio `protoslang/protos-benchmarks`; **17 Protos + 17 GraalPy**, todos con `CORRECTNESS=PASS`, `CAPTURE valid=YES` y `stabilization=STABLE`.
 - **Análisis R5:** `ANALYZE_FAILURES=0`, `CASES=34`, `WORKING_TREE_MATCHES_PRODUCER=YES`, `HEAD_MATCHES_PRODUCER=YES`, `INVALID_UNITS=0`.
 - **Política:** `STAGE=reference`, fase `After TruffleTier`, presupuesto estable observado Tier 2. Se suman solo las unidades *language-owned* retenidas en **una misma** captura válida por caso y lenguaje; las raíces interpretadas no compiladas quedan fuera.
 - **Identidad del harness:** el resultado de verificación confirma coincidencia con el productor; el SHA completo de HEAD, metadatos del host, imagen, CPU y SHA-256 individuales de BGV están en los `capture.json` / `unit.json` **locales**. No se han recibido ni publicado esos archivos, por lo que este documento no inventa sus valores.
@@ -123,10 +123,10 @@ El problema de alternar mejoras y empeoramientos entre `method-call` y `fibonacc
 
 ## 8. Fuentes y rutas
 
-- [Informe histórico H6](https://github.com/guillermomolina/protos-benchmarks/blob/026a2bd2ed83b42dbe86cf3038661bcd59617833/reports/I115-H6_Comparacion_completa_Protos_GraalPy.md) y [CSV histórico](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/comparison.csv).
-- [Recuperaciones H6 y sus histogramas](https://github.com/guillermomolina/protos-benchmarks/tree/ca393f1/results/experiments/i115-h6-2026-10-29/recovery).
-- [Commit I115-H7-R5](https://github.com/guillermomolina/protos/commit/cb51532254d177dac909021cefb47283f8331a69).
-- [Evidencia duradera de R5 en protos-project-docs](https://github.com/guillermomolina/protos-project-docs/blob/87b4e4276336cefb101150abafd25ce00ac1cabf/docs/project/evidence/I115/I115_H7_R5_METHOD_CALL_COLD_GRAPH_CONVERGENCE_2026_10_30.md).
+- [Informe histórico H6](https://github.com/protoslang/protos-benchmarks/blob/026a2bd2ed83b42dbe86cf3038661bcd59617833/reports/I115-H6_Comparacion_completa_Protos_GraalPy.md) y [CSV histórico](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/comparison.csv).
+- [Recuperaciones H6 y sus histogramas](https://github.com/protoslang/protos-benchmarks/tree/ca393f1/results/experiments/i115-h6-2026-10-29/recovery).
+- [Commit I115-H7-R5](https://github.com/protoslang/protos/commit/cb51532254d177dac909021cefb47283f8331a69).
+- [Evidencia duradera de R5 en protos-project-docs](https://github.com/protoslang/protos-project-docs/blob/87b4e4276336cefb101150abafd25ce00ac1cabf/docs/project/evidence/I115/I115_H7_R5_METHOD_CALL_COLD_GRAPH_CONVERGENCE_2026_10_30.md).
 - **Datos R5 locales:** `results/local/i115-h7-r5-all-graphs/matrix.json` y `results/local/i115-h7-r5-all-graphs/<workload>/<language>/unit.json` para cada una de las 34 unidades; capturas y grafos comprimidos en los directorios de cada caso. `results/local/` se ignora en Git.
 
 ---

@@ -334,10 +334,10 @@ The closure target `ProtosStandardObjectProtocol.rebuildCanonicalRootCallCertifi
 ## 8. Sources, retained evidence, and reproducibility
 
 - **Measured input:** `i115-c6-head-evidence.zip` (85 JSON files), supplied directly for this report. Directory groups: `reference/<workload>/protos/{capture.json,unit.json}`, `dsl/<workload>/protos/capture.json`, and `tier{1,2}/<workload>/protos/cold-summary.json`.
-- **Protos source:** [`guillermomolina/protos` at `a185d7b1f3e9`](https://github.com/guillermomolina/protos/commit/a185d7b1f3e9d2d7c8b98929db48ced02108337e).
-- **Harness source:** [`guillermomolina/protos-benchmarks` at `b77efb62c25a`](https://github.com/guillermomolina/protos-benchmarks/commit/b77efb62c25a9a6b05c6ec4d2c9f31721dd059f6).
+- **Protos source:** [`protoslang/protos` at `a185d7b1f3e9`](https://github.com/protoslang/protos/commit/a185d7b1f3e9d2d7c8b98929db48ced02108337e).
+- **Harness source:** [`protoslang/protos-benchmarks` at `b77efb62c25a`](https://github.com/protoslang/protos-benchmarks/commit/b77efb62c25a9a6b05c6ec4d2c9f31721dd059f6).
 - **Historical H10 source:** *I115-H10 — Comparación completa de Protos y GraalPy*, shared earlier in this conversation (30 October 2026); Tier 2 reference table only. The H10 producer SHA is not asserted here because it was not present in the historical summary.
-- **Historical GraalPy:** GraalPy 25.4.4.1.1 Tier 2 table reproduced from the same H10 report; that report in turn cites [the reference campaign comparison](https://github.com/guillermomolina/protos-benchmarks/blob/main/reports/I115-H6_vs_H7-R5_Comparacion_completa_Protos_GraalPy.md). No fresh GraalPy work was run.
+- **Historical GraalPy:** GraalPy 25.4.4.1.1 Tier 2 table reproduced from the same H10 report; that report in turn cites [the reference campaign comparison](https://github.com/protoslang/protos-benchmarks/blob/main/reports/I115-H6_vs_H7-R5_Comparacion_completa_Protos_GraalPy.md). No fresh GraalPy work was run.
 - **Audit CSVs in accompanying bundle:** `I115-C6_HEAD_case_matrix.csv`, `I115-C6_HEAD_compiled_roots.csv`, `I115-C6_HEAD_graal_node_classes.csv`, `I115-C6_HEAD_DSL_opcodes_by_root.csv`, `I115-C6_HEAD_DSL_opcodes_aggregate.csv`, `I115-C6_HEAD_bytecode_sizes.csv`. Every CSV row is derived exclusively from the supplied HEAD JSON records, except the explicitly labeled historical H10/GraalPy comparator columns in the case matrix.
 
 ---

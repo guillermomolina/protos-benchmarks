@@ -9,7 +9,7 @@
 
 ## 1. Alcance, identidad y criterios
 
-- **Protos H10:** campaña en `results/local/i115-h10-all-graphs/` de `guillermomolina/protos-benchmarks`, con `LANGUAGE=protos`, `CASE=all` y `STAGE=reference`. Se ha registrado el total de nodos `relevant_graph_nodes_total_after_truffle_tier`. Los resultados comunicados corresponden a Tier 2.
+- **Protos H10:** campaña en `results/local/i115-h10-all-graphs/` de `protoslang/protos-benchmarks`, con `LANGUAGE=protos`, `CASE=all` y `STAGE=reference`. Se ha registrado el total de nodos `relevant_graph_nodes_total_after_truffle_tier`. Los resultados comunicados corresponden a Tier 2.
 - **GraalPy:** 25.4.4.1.1. Los totales son los 17 resultados validados de su campaña anterior. No se extrapolan cifras de Protos de revisiones anteriores.
 - **Admisión Protos H10:** `VALID_WORKLOADS=17`, `EXPECTED_WORKLOADS=17`, `I115_H10_COMPLETE=True`; los 17 `unit.json` están marcados como válidos y con estabilización `STABLE`. `PRODUCT_IDENTITIES=1`: las capturas comparten revisión y estado de fuentes.
 - **Topología de unidades compiladas:** `factorial` y `fibonacci` tienen dos raíces retenidas; los otros 15 casos, una. Se cuenta la suma de unidades *language-owned* que selecciona el harness en cada workload.
@@ -145,10 +145,10 @@ Además, la comparación es bilateral: si el harness indica `peer=UNRESOLVED` po
 
 ## 8. Fuentes y procedencia
 
-- **Protos H10 (campaña completa local):** `results/local/i115-h10-all-graphs/matrix.json` y `results/local/i115-h10-all-graphs/<workload>/protos/{capture.json,unit.json}` en `guillermomolina/protos-benchmarks`. Los valores de este documento reproducen la tabla `I115_H10_COMPLETE=True` entregada por el mantenedor.
+- **Protos H10 (campaña completa local):** `results/local/i115-h10-all-graphs/matrix.json` y `results/local/i115-h10-all-graphs/<workload>/protos/{capture.json,unit.json}` en `protoslang/protos-benchmarks`. Los valores de este documento reproducen la tabla `I115_H10_COMPLETE=True` entregada por el mantenedor.
 - **Protos H10 (histogramas de atributos):** `results/local/i115-h10-diagnostic/<workload>/protos/unit.json`, junto a BGV, trazas y análisis por unidad, en el mismo repositorio local. Las clases e `invoke_targets` se han tomado del extracto facilitado.
-- **GraalPy 25.4.4.1.1:** datos Tier 2 de los 17 casos del [informe completo de la campaña de referencia](https://github.com/guillermomolina/protos-benchmarks/blob/main/reports/I115-H6_vs_H7-R5_Comparacion_completa_Protos_GraalPy.md). Se extrae exclusivamente la **columna de GraalPy**, no cifras de otras revisiones de Protos.
-- **Código:** [guillermomolina/protos](https://github.com/guillermomolina/protos). SHA preciso de H10 pendiente de incorporar desde los manifiestos locales.
+- **GraalPy 25.4.4.1.1:** datos Tier 2 de los 17 casos del [informe completo de la campaña de referencia](https://github.com/protoslang/protos-benchmarks/blob/main/reports/I115-H6_vs_H7-R5_Comparacion_completa_Protos_GraalPy.md). Se extrae exclusivamente la **columna de GraalPy**, no cifras de otras revisiones de Protos.
+- **Código:** [protoslang/protos](https://github.com/protoslang/protos). SHA preciso de H10 pendiente de incorporar desde los manifiestos locales.
 
 ---
 

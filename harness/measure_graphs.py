@@ -1047,7 +1047,7 @@ def analyzer_identity() -> dict[str, str]:
         "graal_version": version,
         "image": os.environ.get(
             "PROTOS_IGV_ANALYZER_IMAGE",
-            f"ghcr.io/guillermomolina/protos-benchmarks/igv-analyzer:graal-{version}",
+            f"ghcr.io/protoslang/protos-benchmarks/igv-analyzer:graal-{version}",
         ),
         "command": "filter",
     }

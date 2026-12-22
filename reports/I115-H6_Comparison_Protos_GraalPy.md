@@ -10,7 +10,7 @@
 - **Protos:** `0.3.403-SNAPSHOT`, revisión `493cf1394fd88efa07c5740541a5873d1ba45e44` (I115-H6, experimental).
 - **GraalPy:** `25.4.4.1.1`; entorno GraalVM/JDK registrado en las capturas originales y los manifiestos de recuperación.
 - **Harness de la campaña inicial:** `b41c60cd368a1fac7509305ea255150d8560a03d`. **Harness de siete recuperaciones posteriores:** `98c9e169ddc0fe3e5b231a4500027157aaa0ae5b` (solo añadía artefactos de publicación, sin cambios del productor). Una recuperación Tier 2 reutiliza la captura inicial.
-- **Publicación original:** [I115-H6, commit de publicación `98c9e16`](https://github.com/guillermomolina/protos-benchmarks/tree/98c9e169ddc0fe3e5b231a4500027157aaa0ae5b/results/experiments/i115-h6-2026-10-29). **Recuperaciones:** [commit `ca393f1`](https://github.com/guillermomolina/protos-benchmarks/tree/ca393f1/results/experiments/i115-h6-2026-10-29/recovery).
+- **Publicación original:** [I115-H6, commit de publicación `98c9e16`](https://github.com/protoslang/protos-benchmarks/tree/98c9e169ddc0fe3e5b231a4500027157aaa0ae5b/results/experiments/i115-h6-2026-10-29). **Recuperaciones:** [commit `ca393f1`](https://github.com/protoslang/protos-benchmarks/tree/ca393f1/results/experiments/i115-h6-2026-10-29/recovery).
 - **DSL:** número estático de instrucciones Bytecode DSL del `run` guest; no es un contador dinámico de operaciones ejecutadas. **AT:** nodos del IR en la fase `After TruffleTier`; **IR:** nodos `Final IR`. **Tier:** compilación observada; **guest roots:** raíces realmente compiladas, no totalidad de raíces interpretadas.
 - **O:** resultado originalmente publicado y admitido para esa(s) raíz(ces). **R:** BGV recuperado *post hoc*, con nodos comprobados contra la traza, pero procedente de captura cuya admisión original fue negativa. Una celda no marcada se obtiene de los CSV originales. Las cifras `O + R` son **observaciones separadas, no una suma válida**.
 
@@ -61,7 +61,7 @@ Cada recuperación tiene conteo de nodos concordante con el BGV analizado, ID de
 | `primitive-while-once` | Protos | 1 | `1:2` | `2683` | 4.652 | 9.706 | 44.093 | `TIER_COMPILATION_AMBIGUOUS` |
 | `primitive-while-counted` | Protos | 1 | `1:2` | `2687` | 4.652 | 9.707 | 44.717 | `TIER_COMPILATION_AMBIGUOUS` |
 
-**Integridad:** [recovered-nodes.csv](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/recovered-nodes.csv) contiene los SHA-256 de los BGV y trazas y las revisiones productoras; [node-histograms.csv](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/node-histograms.csv) detalla **467** filas de clases de nodos. Los archivos originales siguen en almacenamiento local. Todos los BGV se verificaron contra las trazas; sus capturas continúan marcadas como inválidas por los criterios de admisión originales.
+**Integridad:** [recovered-nodes.csv](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/recovered-nodes.csv) contiene los SHA-256 de los BGV y trazas y las revisiones productoras; [node-histograms.csv](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/node-histograms.csv) detalla **467** filas de clases de nodos. Los archivos originales siguen en almacenamiento local. Todos los BGV se verificaron contra las trazas; sus capturas continúan marcadas como inválidas por los criterios de admisión originales.
 
 ## 4. Lectura comparativa de todos los casos
 
@@ -132,11 +132,11 @@ La regla original del harness exigía una única compilación por CallTarget/tie
 
 ## 8. Fuentes y procedencia
 
-- [Resultados originales: `comparison.csv`](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/comparison.csv).
-- [Métricas originales de Protos: `protos/nodes.csv`](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/protos/nodes.csv).
-- [Métricas originales de GraalPy: `graalpy/nodes.csv`](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/graalpy/nodes.csv).
-- [Nodos recuperados: `recovery/recovered-nodes.csv`](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/recovered-nodes.csv).
-- [Histogramas recuperados: `recovery/node-histograms.csv`](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/node-histograms.csv).
-- [Manifiesto de recuperación: `recovery/manifest.json`](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/manifest.json).
-- [README de metodología y limitaciones de la campaña](https://github.com/guillermomolina/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/README.md).
+- [Resultados originales: `comparison.csv`](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/comparison.csv).
+- [Métricas originales de Protos: `protos/nodes.csv`](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/protos/nodes.csv).
+- [Métricas originales de GraalPy: `graalpy/nodes.csv`](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/graalpy/nodes.csv).
+- [Nodos recuperados: `recovery/recovered-nodes.csv`](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/recovered-nodes.csv).
+- [Histogramas recuperados: `recovery/node-histograms.csv`](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/node-histograms.csv).
+- [Manifiesto de recuperación: `recovery/manifest.json`](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/recovery/manifest.json).
+- [README de metodología y limitaciones de la campaña](https://github.com/protoslang/protos-benchmarks/blob/ca393f1/results/experiments/i115-h6-2026-10-29/README.md).
 

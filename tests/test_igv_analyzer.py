@@ -7,7 +7,7 @@
 # OF THE LICENSE IS LOCATED IN THE TEXT FILE ENTITLED "LICENSE.TXT" ACCOMPANYING
 # THE CONTENTS OF THIS FILE. IF A COPY OF THE LICENSE DOES NOT ACCOMPANY THIS
 # FILE, A COPY OF THE LICENSE MAY ALSO BE OBTAINED AT THE FOLLOWING WEB SITE:
-# https://github.com/guillermomolina/protos-benchmarks
+# https://github.com/protoslang/protos-benchmarks
 #
 # Software distributed under the License is distributed on an "AS IS" basis,
 # WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License for
@@ -24,7 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "harness" / "igv_analyzer.sh"
 GRAAL_VERSION = "25.4.4.1.1"
 DEFAULT_IMAGE = (
-    "ghcr.io/guillermomolina/protos-benchmarks/igv-analyzer:graal-"
+    "ghcr.io/protoslang/protos-benchmarks/igv-analyzer:graal-"
     + GRAAL_VERSION
 )
 SELECTOR = "protos-root:0123456789abcdef"
@@ -303,7 +303,7 @@ class IgvAnalyzerContractTest(unittest.TestCase):
         self.assertNotIn("harness/igv-analyzer/**", workflow)
         self.assertIn("file: harness/igv-analyzer/Containerfile", workflow)
         self.assertIn(
-            "IMAGE: ghcr.io/guillermomolina/protos-benchmarks/igv-analyzer",
+            "IMAGE: ghcr.io/protoslang/protos-benchmarks/igv-analyzer",
             workflow,
         )
         self.assertIn(f"ANALYZER_GRAAL_VERSION: {GRAAL_VERSION}", workflow)

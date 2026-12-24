@@ -23,7 +23,7 @@
     }
   },
   "engine_sources": [
-    "measure/engine/com/protoslang/protos/benchmarks/measure/MeasurementEngine.java"
+    "measure/engine/com/guillermomolina/protos/benchmarks/measure/MeasurementEngine.java"
   ],
   "policy": {
     "default": {
@@ -282,6 +282,44 @@
             "warmup_iterations": 50,
             "steady_iterations": 10,
             "sample_calls": 10000
+          }
+        }
+      },
+      "loop-branch-stack-varied": {
+        "reference": {
+          "timing": {
+            "warmup_iterations": 5,
+            "steady_iterations": 5
+          },
+          "jfr": {
+            "warmup_iterations": 5,
+            "steady_iterations": 5,
+            "sample_calls": 1
+          }
+        },
+        "smoke": {
+          "timing": {
+            "warmup_iterations": 0,
+            "steady_iterations": 1
+          }
+        }
+      },
+      "loop-branch-stack-uniform": {
+        "reference": {
+          "timing": {
+            "warmup_iterations": 5,
+            "steady_iterations": 5
+          },
+          "jfr": {
+            "warmup_iterations": 5,
+            "steady_iterations": 5,
+            "sample_calls": 1
+          }
+        },
+        "smoke": {
+          "timing": {
+            "warmup_iterations": 0,
+            "steady_iterations": 1
           }
         }
       }

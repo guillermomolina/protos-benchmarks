@@ -94,6 +94,30 @@ Require all twelve correctness checks to report PASS before any smoke,
 reference timing or profiling. These editing-only additions have not been
 executed or measured.
 
+### Loop OSR entry workloads
+
+`loop-branch-stack-varied` and `loop-branch-stack-uniform` each run one loop
+of 40,000,000 iterations per invocation, long enough to be a candidate for
+on-stack replacement (OSR) during the first call. Each iteration calls a
+seven-argument function and then takes one of six branches. In `varied` the
+branches evaluate additions of increasing nesting depth, which can leave
+different dead values above the operand stack pointer of a bytecode
+interpreter. `uniform` is the control: all six branches use the deepest
+expression. Expected results are `998` and `995`. The two cases do different
+amounts of arithmetic, so their timings are not directly comparable.
+
+They were added to investigate whether OSR entries are rejected because of
+such dead values. Protos and GraalPy use Truffle Bytecode DSL interpreters;
+the pinned GraalJS and TruffleRuby are AST interpreters without
+`BytecodeOSRNode`, so an absence of bytecode OSR rejections there is not
+applicable, not a zero.
+
+Reference timing overrides the default with 5 warmup and 5 steady samples of
+one call, because each call is long. Prefer the cold phase for the OSR
+question: the hot minimum can hide a rejected first entry. Timing alone
+proves neither OSR activation nor rejection; that requires a separate
+diagnostic capture with compilation and transfer tracing.
+
 ## Source, runtime and host identity
 
 Reference evidence identifies the exact source state and Git revision of

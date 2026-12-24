@@ -22,7 +22,7 @@ import benchmark as h
 class CatalogTest(unittest.TestCase):
     def test_catalog_is_complete(self):
         data = h.load_catalog()
-        self.assertEqual(len(data["workloads"]), 29)
+        self.assertEqual(len(data["workloads"]), 31)
 
         for item in data["workloads"]:
             self.assertEqual(

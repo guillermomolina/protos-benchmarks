@@ -25,8 +25,8 @@ import workload_catalog
 
 class RubyIntegrationContractTest(unittest.TestCase):
 
-    def test_all_twenty_nine_workloads_are_catalogued(self):
-        self.assertEqual(29, len(workload_catalog.workload_ids()))
+    def test_all_thirty_one_workloads_are_catalogued(self):
+        self.assertEqual(31, len(workload_catalog.workload_ids()))
         self.assertEqual(
             ("protos", "js", "python", "ruby"),
             workload_catalog.LANGUAGES,

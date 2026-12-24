@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "harness"))
 import measure_protos as mp  # noqa: E402
 
 WORKLOAD = "primitive-return-literal"
+LOOP_OSR_WORKLOADS = ("loop-branch-stack-varied", "loop-branch-stack-uniform")
 EXPECTED = "1"
 
 
@@ -1168,7 +1169,7 @@ class DriverTest(unittest.TestCase):
     def test_other_primitive_reference_policies_unchanged(self):
         cases = mp.load_cases()
         for workload in cases["policy"]["workloads"]:
-            if workload == WORKLOAD:
+            if workload == WORKLOAD or workload in LOOP_OSR_WORKLOADS:
                 continue
             timing = mp.resolve_policy(cases, workload, "reference", "timing", {})
             expected_warmup = (
@@ -1188,6 +1189,22 @@ class DriverTest(unittest.TestCase):
                 (expected_warmup, 10, expected_calls, "minimum-observed-steady-v1"),
                 workload,
             )
+
+    def test_loop_osr_policies_stay_short_and_equal(self):
+        cases = mp.load_cases()
+        expected = {
+            ("reference", "timing"): (5, 5, 1),
+            ("reference", "jfr"): (5, 5, 1),
+            ("smoke", "timing"): (0, 1, 1),
+        }
+        for workload in LOOP_OSR_WORKLOADS:
+            for (stage, kind), values in expected.items():
+                with self.subTest(workload=workload, stage=stage, kind=kind):
+                    policy = mp.resolve_policy(cases, workload, stage, kind, {})
+                    self.assertEqual(
+                        (policy["warmup_iterations"], policy["steady_iterations"], policy["sample_calls"]),
+                        values,
+                    )
 
     def test_reference_selects_minimum_without_convergence(self):
         code, lines = self.run_driver("--stage", "reference")
